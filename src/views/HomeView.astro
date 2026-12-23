@@ -15,7 +15,7 @@ import Faq from '../components/ui/Faq.astro';
 import Icon from '../components/ui/Icon.astro';
 import ProblemCard from '../components/ui/ProblemCard.astro';
 import WhatsAppIcon from '../components/ui/WhatsAppIcon.astro';
-import { SITE, PRICES, formatPrice, WHATSAPP_BY_LOCALE, FREE_CALL_BY_LOCALE } from '../consts';
+import { SITE, INDIVIDUAL_MINUTES, PRICES, formatPrice, WHATSAPP_BY_LOCALE, FREE_CALL_BY_LOCALE } from '../consts';
 import { PAGE_TITLES, HOME_SUBTITLE } from '../data/page-titles';
 import type { Locale } from '../i18n/config';
 import { pathFor } from '../i18n/routes';
@@ -30,7 +30,7 @@ const to = (key: Parameters<typeof pathFor>[0]) => pathFor(key, locale);
 const first = formatPrice(PRICES.firstSession.amount);
 const online = formatPrice(PRICES.online.amount);
 const inPerson = formatPrice(PRICES.inPerson.amount);
-const minutes = PRICES.online.minutes;
+const minutes = INDIVIDUAL_MINUTES;
 const couple = formatPrice(PRICES.couple.amount);
 
 const COPY = {
@@ -46,8 +46,8 @@ const COPY = {
     whatsapp: 'Escríbeme por WhatsApp',
     doubts: '¿Tienes dudas?',
     preferCall: '¿Prefieres llamar?',
-    freeCall: 'Pide una llamada gratuita de 15 minutos',
-    chips: [`Online desde casa · ${online}`, `Sesiones de ${minutes} min`, 'Castellano y català', `Presencial en Barcelona · ${inPerson}`, `Terapia de pareja · ${couple}`, 'Adultos y adolescentes desde 12 años'],
+    freeCall: `Pide una llamada gratuita de ${SITE.freeCallMinutes} minutos`,
+    chips: [`Online desde casa · ${online}`, `Sesiones de ${minutes} min`, 'Castellano y català', `Presencial en Barcelona · ${inPerson}`, `Terapia de pareja · ${couple}`, `Adultos y adolescentes desde ${SITE.minimumAge} años`],
     recogniseTitle: '¿Te reconoces en algo de esto?',
     recogniseIntro:
       'A veces sientes malestar físico y/o mental. Puede aparecer como estrés, tristeza, inseguridad, dificultad para poner límites, ansiedad o sensación de estar bloqueado/a. Si te reconoces en alguna de estas situaciones, **la terapia puede ayudarte**:',
@@ -79,7 +79,7 @@ const COPY = {
     steps: [
       {
         title: 'Llamada gratuita o reserva directa',
-        text: 'Si tienes dudas, pide una llamada gratuita de 15 minutos por WhatsApp o al {phone}. Si ya lo tienes claro, reserva directamente en Doctoralia.',
+        text: `Si tienes dudas, pide una llamada gratuita de ${SITE.freeCallMinutes} minutos por WhatsApp o al {phone}. Si ya lo tienes claro, reserva directamente en Doctoralia.`,
       },
       { title: `Primera sesión, ${first}`, text: `${PRICES.firstSession.minutes} minutos para conocernos y ver qué necesitas. Online o en Barcelona.` },
       { title: 'Seguimos a tu ritmo', text: 'Acordamos cada cuánto nos vemos y lo vamos revisando sobre la marcha.' },
@@ -93,7 +93,7 @@ const COPY = {
       { q: '¿Necesito saber qué me pasa para empezar?', a: 'No. Muchas personas llegan sintiendo malestar, bloqueo o confusión, sin tener todavía claro qué les ocurre. Ese también es un buen punto de partida.' },
       { q: '¿Qué pasa en la primera sesión?', a: 'Nos conocemos, me cuentas qué te trae y vemos qué necesitas. También resolvemos tus dudas sobre el proceso.' },
       { q: '¿Cuánto dura la terapia?', a: 'Depende de cada persona y de lo que quiera trabajar. Lo vamos revisando sobre la marcha.' },
-      { q: '¿Atiendes a adolescentes?', a: 'Sí, a partir de 12 años. También a adultos, online o en Barcelona.' },
+      { q: '¿Atiendes a adolescentes?', a: `Sí, a partir de ${SITE.minimumAge} años. También a adultos, online o en Barcelona.` },
       { q: '¿En qué idioma son las sesiones?', a: 'En castellano o en catalán, como prefieras.' },
     ],
   },
@@ -109,8 +109,8 @@ const COPY = {
     whatsapp: 'Escriu-me per WhatsApp',
     doubts: 'Tens dubtes?',
     preferCall: 'Prefereixes trucar?',
-    freeCall: 'Demana una trucada gratuïta de 15 minuts',
-    chips: [`En línia des de casa · ${online}`, `Sessions de ${minutes} min`, 'Català i castellà', `Presencial a Barcelona · ${inPerson}`, `Teràpia de parella · ${couple}`, 'Adults i adolescents des de 12 anys'],
+    freeCall: `Demana una trucada gratuïta de ${SITE.freeCallMinutes} minuts`,
+    chips: [`En línia des de casa · ${online}`, `Sessions de ${minutes} min`, 'Català i castellà', `Presencial a Barcelona · ${inPerson}`, `Teràpia de parella · ${couple}`, `Adults i adolescents des de ${SITE.minimumAge} anys`],
     recogniseTitle: "T'hi reconeixes en alguna cosa d'això?",
     recogniseIntro:
       "De vegades sents malestar físic i/o mental. Pot aparèixer com a estrès, tristesa, inseguretat, dificultat per posar límits, ansietat o sensació d'estar bloquejat/da. Si et reconeixes en alguna d'aquestes situacions, **la teràpia et pot ajudar**:",
@@ -142,7 +142,7 @@ const COPY = {
     steps: [
       {
         title: 'Trucada gratuïta o reserva directa',
-        text: 'Si tens dubtes, demana una trucada gratuïta de 15 minuts per WhatsApp o al {phone}. Si ja ho tens clar, reserva directament a Doctoralia.',
+        text: `Si tens dubtes, demana una trucada gratuïta de ${SITE.freeCallMinutes} minuts per WhatsApp o al {phone}. Si ja ho tens clar, reserva directament a Doctoralia.`,
       },
       { title: `Primera sessió, ${first}`, text: `${PRICES.firstSession.minutes} minuts per conèixer-nos i veure què necessites. En línia o a Barcelona.` },
       { title: 'Continuem al teu ritme', text: 'Acordem cada quan ens veiem i ho anem revisant sobre la marxa.' },
@@ -156,7 +156,7 @@ const COPY = {
       { q: 'He de saber què em passa per començar?', a: 'No. Moltes persones arriben amb malestar, bloqueig o confusió, sense tenir encara clar què els passa. Aquest també és un bon punt de partida.' },
       { q: 'Què passa a la primera sessió?', a: "Ens coneixem, m'expliques què t'hi porta i veiem què necessites. També resolem els teus dubtes sobre el procés." },
       { q: 'Quant dura la teràpia?', a: 'Depèn de cada persona i del que vulgui treballar. Ho anem revisant sobre la marxa.' },
-      { q: 'Atens adolescents?', a: 'Sí, a partir de 12 anys. També adults, en línia o a Barcelona.' },
+      { q: 'Atens adolescents?', a: `Sí, a partir de ${SITE.minimumAge} anys. També adults, en línia o a Barcelona.` },
       { q: 'En quina llengua són les sessions?', a: 'En català o en castellà, com prefereixis.' },
     ],
   },

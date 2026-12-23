@@ -13,7 +13,7 @@ import type { Service } from '../data/services';
 import type { Locale } from '../i18n/config';
 import { pathFor } from '../i18n/routes';
 import type { Post } from '../lib/posts';
-import { SITE, PRICES, formatPrice, WHATSAPP_BY_LOCALE, FREE_CALL_BY_LOCALE } from '../consts';
+import { SITE, INDIVIDUAL_MINUTES, PRICES, formatPrice, WHATSAPP_BY_LOCALE, FREE_CALL_BY_LOCALE } from '../consts';
 
 interface Props {
   service: Service;
@@ -29,9 +29,9 @@ const COPY = {
     online: 'Online',
     inPerson: 'Presencial en Barcelona',
     first: 'Primera sesión',
-    length: `Sesiones de ${PRICES.online.minutes} minutos, en castellano o en catalán.`,
+    length: `Sesiones de ${INDIVIDUAL_MINUTES} minutos, en castellano o en catalán.`,
     book: 'Reservar primera sesión',
-    freeCall: 'Pedir llamada gratuita de 15 min',
+    freeCall: `Pedir llamada gratuita de ${SITE.freeCallMinutes} min`,
     faq: 'Dudas',
     approaches: 'Ver todos los enfoques que utilizo',
   },
@@ -40,9 +40,9 @@ const COPY = {
     online: 'En línia',
     inPerson: 'Presencial a Barcelona',
     first: 'Primera sessió',
-    length: `Sessions de ${PRICES.online.minutes} minuts, en català o en castellà.`,
+    length: `Sessions de ${INDIVIDUAL_MINUTES} minuts, en català o en castellà.`,
     book: 'Reservar la primera sessió',
-    freeCall: 'Demanar trucada gratuïta de 15 min',
+    freeCall: `Demanar trucada gratuïta de ${SITE.freeCallMinutes} min`,
     faq: 'Dubtes',
     approaches: 'Veure tots els enfocaments que faig servir',
   },

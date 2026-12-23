@@ -4,8 +4,9 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 import { LOCALES } from './src/i18n/config.ts';
 import { alternatesOf } from './src/i18n/routes.ts';
+import { PRODUCTION_HOST } from './src/config.ts';
 
-const SITE_URL = 'https://psicomariamorales.com';
+const SITE_URL = `https://${PRODUCTION_HOST}`;
 
 // https://astro.build/config
 export default defineConfig({

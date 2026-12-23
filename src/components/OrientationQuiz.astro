@@ -284,8 +284,8 @@ const config = {
     const state = { start: '', topic: '', format: '', previous: 'start' };
     let started = false;
 
-    const track = (name: string, data?: Record<string, string | number>) =>
-      document.dispatchEvent(new CustomEvent('site:event', { detail: { name, data } }));
+    const track = (name: string) =>
+      document.dispatchEvent(new CustomEvent('site:event', { detail: { name } }));
 
     const show = (name: string) => {
       root.querySelectorAll<HTMLElement>('.quiz-step').forEach((s) => s.classList.toggle('hidden', s.dataset.step !== name));
@@ -330,15 +330,12 @@ const config = {
         state.start = btn.dataset.start;
         state.topic = '';
         state.previous = btn.dataset.next === 'format' ? 'start' : btn.dataset.next ?? 'start';
-        track('quiz_step', { step: 1 });
         show(btn.dataset.next ?? 'format');
       } else if (btn.dataset.topic) {
         state.topic = btn.dataset.topic;
-        track('quiz_step', { step: 2 });
         show('format');
       } else if (btn.dataset.format) {
         state.format = btn.dataset.format;
-        track('quiz_step', { step: 3 });
         buildResult();
       } else if (btn.dataset.back) {
         show(btn.dataset.back === 'previous' ? state.previous : btn.dataset.back);

@@ -1,8 +1,4 @@
 ---
-// Umami Cloud. It sets no cookies, stores no visitor identifier and only keeps
-// aggregated statistics, so no consent banner is needed (relevant for a health
-// website).
-//
 // Only production is measured. On any other host the tracker is not even
 // loaded, so test visits and clicks never reach the statistics.
 //
@@ -24,9 +20,42 @@
   // click is not lost.
   const queue: Array<[string, EventData | undefined]> = [];
 
+  // Keep the same reporting labels across the Spanish and Catalan sites.
+  const eventLabels = new Map<string, string>([
+    ['booking_click', 'Reservar cita'],
+    ['whatsapp_click', 'Contactar por WhatsApp'],
+    ['phone_click', 'Llamar por teléfono'],
+    ['email_click', 'Enviar correo'],
+    ['free_call_click', 'Solicitar llamada gratuita'],
+    ['contact_page_click', 'Ir a la página de contacto'],
+    ['phone_copy', 'Copiar teléfono'],
+    ['email_copy', 'Copiar correo'],
+    ['doctoralia_widget_open', 'Abrir calendario u opiniones de Doctoralia'],
+    ['reviews_click', 'Consultar opiniones'],
+    ['faq_open', 'Consultar pregunta frecuente'],
+    ['article_read', 'Artículo al 75 %'],
+    ['blog_list_click', 'Abrir artículo desde el blog'],
+    ['related_post_click', 'Abrir artículo relacionado'],
+    ['post_service_click', 'Ver servicio desde un artículo'],
+    ['quiz_link_click', 'Ir al cuestionario'],
+    ['quiz_start', 'Cuestionario iniciado'],
+    ['quiz_complete', 'Cuestionario completado'],
+    ['quiz_result_link', 'Abrir enlace del resultado'],
+    ['gad7_start', 'Test de ansiedad iniciado'],
+    ['gad7_complete', 'Test de ansiedad completado'],
+    ['language_switch', 'Cambiar idioma'],
+    ['map_click', 'Abrir mapa'],
+    ['license_click', 'Consultar colegiación'],
+    ['instagram_click', 'Abrir Instagram'],
+    ['linkedin_click', 'Abrir LinkedIn'],
+    ['outbound_click', 'Abrir enlace externo'],
+  ]);
+
   const track = (name: string, data?: EventData) => {
     const u = umami();
-    if (u) u.track(name, data);
+    const label = eventLabels.get(name);
+    if (!label) return;
+    if (u) u.track(label, data);
     else queue.push([name, data]);
   };
 
@@ -103,26 +132,6 @@
     });
   };
 
-  // ── Sections reached ─────────────────────────────────────────────────────
-  // Sections marked with data-track-section="name" report once per page view
-  // when half of them is on screen, to see how far people get before leaving.
-  const initSections = () => {
-    const sections = document.querySelectorAll<HTMLElement>('[data-track-section]');
-    if (!sections.length || !('IntersectionObserver' in window)) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          const el = entry.target as HTMLElement;
-          track('section_view', { section: el.dataset.trackSection || 'unnamed' });
-          observer.unobserve(el);
-        }
-      },
-      { threshold: 0.5 }
-    );
-    sections.forEach((s) => observer.observe(s));
-  };
-
   // ── FAQ questions opened ─────────────────────────────────────────────────
   // Only the position is sent, never the question: on a service page the text
   // would repeat the topic. The page URL gives the context.
@@ -138,7 +147,7 @@
   };
 
   // ── Reading depth on blog posts ──────────────────────────────────────────
-  const MILESTONES = [25, 50, 75, 100];
+  const READ_DEPTH = 75;
 
   const initReading = () => {
     const article = document.querySelector<HTMLElement>('[data-article]');
@@ -146,17 +155,14 @@
 
     const slug = article.dataset.article || window.location.pathname;
     const ac = new AbortController();
-    let next = 0;
 
     const measure = () => {
       const box = article.getBoundingClientRect();
       if (box.height <= 0) return;
       const pct = Math.max(0, Math.min(100, ((window.innerHeight - box.top) / box.height) * 100));
-      while (next < MILESTONES.length && pct >= MILESTONES[next]) {
-        track('article_read', { article: slug, depth: MILESTONES[next] });
-        next++;
-      }
-      if (next >= MILESTONES.length) ac.abort();
+      if (pct < READ_DEPTH || ac.signal.aborted) return;
+      ac.abort();
+      track('article_read', { article: slug, depth: READ_DEPTH });
     };
 
     window.addEventListener('scroll', measure, { passive: true, signal: ac.signal });
@@ -169,7 +175,6 @@
     loadTracker();
     initClicks();
     initCopy();
-    initSections();
     initFaq();
     initReading();
   }

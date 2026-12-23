@@ -241,8 +241,6 @@ const panelLinkClass = 'whitespace-nowrap rounded-xl px-3 py-2.5 font-semibold t
       const open = menu.classList.toggle('hidden') === false;
       toggle.setAttribute('aria-expanded', String(open));
       toggle.setAttribute('aria-label', (open ? toggle.dataset.labelClose : toggle.dataset.labelOpen) ?? '');
-      if (open)
-        document.dispatchEvent(new CustomEvent('site:event', { detail: { name: 'mobile_menu_open' } }));
       toggle.querySelector('.icon-open')?.classList.toggle('hidden', open);
       toggle.querySelector('.icon-close')?.classList.toggle('hidden', !open);
     });

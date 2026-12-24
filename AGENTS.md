@@ -2,16 +2,22 @@
 
 ## Before starting any task
 
-1. **Analyse the task in depth.** Before writing or changing code, explore the repository,
-   understand the context, review the existing conventions and locate the files involved.
-2. **Run a short interview.** If any **functional** or **non-functional** requirement is
-   still undefined (scope, acceptance criteria, output format, branch and commit strategy,
-   performance, accessibility, SEO, compatibility, security, test data…), ask before you
-   act. A short, concrete interview is better than silent defaults.
-3. **Define the plan and get it confirmed.** Present a brief plan with the steps, the files
-   to be touched and the expected result. Do not start until the plan is clear and accepted.
-4. **Execute the plan.** Only then implement, and report any relevant deviation from the
-   plan.
+1. Read the shared guide at `../psicomariamorales-platform/docs/issue-workflow.md`
+   or [open it in the private repository](https://github.com/Nerconer/psicomariamorales-platform/blob/main/docs/issue-workflow.md).
+   Use the [private queue](https://github.com/Nerconer/psicomariamorales-platform/issues)
+   for all tasks, including website-only changes. If access is missing, tell David.
+   Keep private issue text, identifiers and business details out of public PRs and commits.
+2. Check the scope, dependencies, current assignment and risk in the shared guide.
+   Inspect the code before asking David about unresolved decisions. Reserve human
+   review for critical changes. Respect separate authorization for external actions.
+3. Branch from `develop` into `feature/<short-name>`. Submit a PR to `develop`.
+   Promote via a separate PR from `develop` to `main`. Never push directly to either.
+   Feature branches run checks. Merges to `develop` deploy to Cloudflare development.
+   Merges to `main` publish production on GitHub Pages. Check the actual workflows
+   on older branches before pushing, as they may deploy on any push.
+4. Run `npm ci`, `npm run check` and `npm run build` with Node 24.
+   Record the public PR link and evidence in the private issue. Follow the shared
+   guide for handoff, escalation and closure.
 
 ## Language policy
 
@@ -86,22 +92,6 @@ introduces exactly the tic these rules try to avoid, and puts it in someone else
 Read it out loud. If it sounds like a corporate brochure or a report, rewrite it. When a
 person writes, sentences have uneven lengths, some start with a conjunction and not every
 paragraph ends with a conclusion.
-
-## When a task is finished
-
-- **Never close the GitHub issue** or mark it as done, even if the work is finished and
-  verified on your side. A person always decides when to close it.
-- Instead, **add the `verificar` label to the issue**, which signals that the work is
-  ready for review.
-- For the same reason, **do not use auto-closing keywords** in commit messages or pull
-  request descriptions: no `Closes #N`, `Fixes #N`, `Resolves #N` or their variants,
-  because GitHub closes the issue on merge. Reference the issue with `Refs #N`.
-
-## Working branches
-
-- By default, work directly on `main`. Do not create a new branch for a task unless the
-  person explicitly asks for one. When they do, all the commits for that task go on that
-  single branch.
 
 ## Git commits
 

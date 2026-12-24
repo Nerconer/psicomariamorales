@@ -14,7 +14,7 @@ import { Picture } from 'astro:assets';
 import Icon, { type IconName } from '../components/ui/Icon.astro';
 import Emphasis from '../components/ui/Emphasis.astro';
 import mariaWriting from '../assets/img/maria-writing.jpg';
-import { PRICES, formatPrice, FREE_CALL_BY_LOCALE } from '../consts';
+import { SITE, PRICES, formatPrice, FREE_CALL_BY_LOCALE } from '../consts';
 import { PAGE_TITLES } from '../data/page-titles';
 import type { Locale } from '../i18n/config';
 import { pathFor, type RouteKey } from '../i18n/routes';
@@ -108,7 +108,7 @@ const COPY: Record<Locale, { metaTitle: string; description: string; title: stri
     unsureTitle: '¿No sabes ponerle nombre?',
     unsureText: 'Si llevas tiempo pensando «no sé qué me pasa, pero no estoy bien», también es un motivo válido para pedir ayuda.',
     quizLabel: 'Responder 3 preguntas',
-    freeCallLabel: 'Llamada gratuita de 15 min',
+    freeCallLabel: `Llamada gratuita de ${SITE.freeCallMinutes} min`,
     reviewsTitle: 'Opiniones de pacientes',
     specialties: [
       { id: 'ansiedad', title: 'Ansiedad', text: 'Insomnio, presión en el pecho, pensamientos constantes, obsesiones o rumiaciones.' },
@@ -170,7 +170,7 @@ const COPY: Record<Locale, { metaTitle: string; description: string; title: stri
     unsureTitle: 'No saps posar-hi nom?',
     unsureText: 'Si fa temps que penses «no sé què em passa, però no estic bé», també és un motiu vàlid per demanar ajuda.',
     quizLabel: 'Respondre 3 preguntes',
-    freeCallLabel: 'Trucada gratuïta de 15 min',
+    freeCallLabel: `Trucada gratuïta de ${SITE.freeCallMinutes} min`,
     reviewsTitle: 'Opinions de pacients',
     specialties: [
       { id: 'ansiedad', title: 'Ansietat', text: 'Insomni, pressió al pit, pensaments constants, obsessions o rumiacions.' },

@@ -1,3 +1,4 @@
+import { formatPrice, PRICES } from '../consts';
 import type { IconName } from '../components/ui/Icon.astro';
 import type { Locale } from '../i18n/config';
 import { ROUTES, type RouteKey } from '../i18n/routes';
@@ -23,6 +24,10 @@ export interface Service {
   ca: ServiceContent;
 }
 
+const firstPrice = formatPrice(PRICES.firstSession.amount);
+const onlinePrice = formatPrice(PRICES.online.amount);
+const onlineMinutes = PRICES.online.minutes;
+
 /**
  * Landing pages for each main reason to come to therapy, in Spanish and
  * Catalan. src/pages/[service].astro and src/pages/ca/[service].astro build
@@ -36,9 +41,9 @@ export const SERVICES: Service[] = [
     es: {
       metaTitle: 'Terapia psicológica online en toda España',
       description:
-        'Terapia psicológica online por videollamada desde cualquier lugar de España, en castellano o en catalán. Sesiones de 60 minutos por 40 €. Primera sesión 35 €.',
+        `Terapia psicológica online por videollamada desde cualquier lugar de España, en castellano o en catalán. Sesiones de ${onlineMinutes} minutos por ${onlinePrice}. Primera sesión ${firstPrice}.`,
       title: 'Terapia psicológica online',
-      lead: 'Sesiones por videollamada desde cualquier lugar de España, en castellano o en catalán. 40 € la sesión de 60 minutos.',
+      lead: `Sesiones por videollamada desde cualquier lugar de España, en castellano o en catalán. ${onlinePrice} la sesión de ${onlineMinutes} minutos.`,
       signsTitle: 'Para ti si',
       signs: [
         'Vives fuera de Barcelona o viajas a menudo.',
@@ -64,9 +69,9 @@ export const SERVICES: Service[] = [
     ca: {
       metaTitle: 'Teràpia psicològica en línia a tot Espanya',
       description:
-        "Teràpia psicològica en línia per videotrucada des de qualsevol lloc d'Espanya, en català o en castellà. Sessions de 60 minuts per 40 €. Primera sessió 35 €.",
+        `Teràpia psicològica en línia per videotrucada des de qualsevol lloc d'Espanya, en català o en castellà. Sessions de ${onlineMinutes} minuts per ${onlinePrice}. Primera sessió ${firstPrice}.`,
       title: 'Teràpia psicològica en línia',
-      lead: "Sessions per videotrucada des de qualsevol lloc d'Espanya, en català o en castellà. 40 € la sessió de 60 minuts.",
+      lead: `Sessions per videotrucada des de qualsevol lloc d'Espanya, en català o en castellà. ${onlinePrice} la sessió de ${onlineMinutes} minuts.`,
       signsTitle: 'Per a tu si',
       signs: [
         'Vius fora de Barcelona o viatges sovint.',
@@ -97,7 +102,7 @@ export const SERVICES: Service[] = [
     es: {
       metaTitle: 'Psicóloga para la ansiedad en Barcelona',
       description:
-        'Psicóloga para la ansiedad online y en Barcelona: insomnio, presión en el pecho, pensamientos que no paran, obsesiones y ataques de pánico. Primera sesión 35 €.',
+        `Psicóloga para la ansiedad online y en Barcelona: insomnio, presión en el pecho, pensamientos que no paran, obsesiones y ataques de pánico. Primera sesión ${firstPrice}.`,
       title: 'Psicóloga para la ansiedad, online y en Barcelona',
       lead: 'Cuando la mente no para, el cuerpo tampoco descansa. Te ayudo a entender qué mantiene tu ansiedad y a encontrar formas de calmarte que te sirvan.',
       signsTitle: 'Te reconoces si',
@@ -127,7 +132,7 @@ export const SERVICES: Service[] = [
     ca: {
       metaTitle: "Psicòloga per a l'ansietat a Barcelona",
       description:
-        "Psicòloga per a l'ansietat en línia i a Barcelona: insomni, pressió al pit, pensaments que no s'aturen, obsessions i atacs de pànic. Primera sessió 35 €.",
+        `Psicòloga per a l'ansietat en línia i a Barcelona: insomni, pressió al pit, pensaments que no s'aturen, obsessions i atacs de pànic. Primera sessió ${firstPrice}.`,
       title: "Psicòloga per a l'ansietat, en línia i a Barcelona",
       lead: "Quan la ment no s'atura, el cos tampoc descansa. T'ajudo a entendre què manté la teva ansietat i a trobar maneres de calmar-te que et serveixin.",
       signsTitle: "T'hi reconeixes si",
@@ -226,7 +231,7 @@ export const SERVICES: Service[] = [
     es: {
       metaTitle: 'Terapia para el estrés y el burnout',
       description:
-        'Terapia para el estrés y el burnout online y en Barcelona: agotamiento, falta de motivación, límites en el trabajo y autoexigencia. Primera sesión 35 €.',
+        `Terapia para el estrés y el burnout online y en Barcelona: agotamiento, falta de motivación, límites en el trabajo y autoexigencia. Primera sesión ${firstPrice}.`,
       title: 'Terapia para el estrés y el burnout',
       lead: 'Cuando las exigencias superan durante mucho tiempo lo que puedes sostener, el cuerpo y la mente pasan factura.',
       signsTitle: 'Te reconoces si',
@@ -254,7 +259,7 @@ export const SERVICES: Service[] = [
     ca: {
       metaTitle: "Teràpia per a l'estrès i el burnout",
       description:
-        "Teràpia per a l'estrès i el burnout en línia i a Barcelona: esgotament, falta de motivació, límits a la feina i autoexigència. Primera sessió 35 €.",
+        `Teràpia per a l'estrès i el burnout en línia i a Barcelona: esgotament, falta de motivació, límits a la feina i autoexigència. Primera sessió ${firstPrice}.`,
       title: "Teràpia per a l'estrès i el burnout",
       lead: 'Quan les exigències superen durant molt de temps el que pots sostenir, el cos i la ment en passen factura.',
       signsTitle: "T'hi reconeixes si",
@@ -287,7 +292,7 @@ export const SERVICES: Service[] = [
     es: {
       metaTitle: 'Terapia para la autoestima y la autoexigencia',
       description:
-        'Terapia para la autoestima y la autoexigencia, online y en Barcelona: compararte, no valorarte, no poner límites. Primera sesión 35 €.',
+        `Terapia para la autoestima y la autoexigencia, online y en Barcelona: compararte, no valorarte, no poner límites. Primera sesión ${firstPrice}.`,
       title: 'Terapia para la autoestima y la autoexigencia',
       lead: 'Esa voz que te exige tanto se puede suavizar.',
       signsTitle: 'Te reconoces si',
@@ -310,7 +315,7 @@ export const SERVICES: Service[] = [
     ca: {
       metaTitle: "Teràpia per a l'autoestima i l'autoexigència",
       description:
-        "Teràpia per a l'autoestima i l'autoexigència, en línia i a Barcelona: comparar-te, no valorar-te, no posar límits. Primera sessió 35 €.",
+        `Teràpia per a l'autoestima i l'autoexigència, en línia i a Barcelona: comparar-te, no valorar-te, no posar límits. Primera sessió ${firstPrice}.`,
       title: "Teràpia per a l'autoestima i l'autoexigència",
       lead: "Aquesta veu que t'exigeix tant es pot suavitzar.",
       signsTitle: "T'hi reconeixes si",

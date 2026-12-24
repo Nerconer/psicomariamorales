@@ -4,7 +4,7 @@
 // Worker stays safe if it is ever put in front of the real domain again.
 
 import { CSP_HEADER } from '../src/csp';
-import { PRODUCTION_HOST } from '../src/consts';
+import { PRODUCTION_HOST } from '../src/config';
 
 interface Env {
   ASSETS: { fetch: (request: Request) => Promise<Response> };

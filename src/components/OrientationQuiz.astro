@@ -44,7 +44,7 @@ const COPY = {
     restart: 'Volver a empezar',
     firstLabel: `Reservar primera sesión · ${first}`,
     coupleLabel: 'Reservar sesión de pareja',
-    freeCallLabel: 'Pedir llamada gratuita de 15 min',
+    freeCallLabel: `Pedir llamada gratuita de ${SITE.freeCallMinutes} min`,
     note: 'Esto es una orientación, no una valoración profesional. Si ahora mismo estás en peligro o piensas en hacerte daño, llama al',
     noteFree: '(gratis, 24 horas) o al',
     start: [
@@ -84,7 +84,7 @@ const COPY = {
       demand: { title: 'Esa voz que te exige tanto se puede suavizar.', points: ['Veremos de dónde viene tanta exigencia.', 'Trabajaremos para que te trates con más cuidado.'] },
       growth: { title: 'No hace falta estar mal para venir a terapia.', points: ['Pondremos sobre la mesa qué quieres cambiar y qué te frena.', 'Avanzaremos con objetivos concretos y a tu ritmo.'] },
       couple: { title: 'Cuidar la relación a tiempo cambia mucho.', points: [`Sesiones de ${coupleMin} minutos para los dos, por ${couple}.`, 'Trabajaremos cómo os comunicáis y qué hay debajo de las discusiones.'] },
-      unsure: { title: 'No hace falta tenerlo claro para empezar.', points: ['En una llamada gratuita de 15 minutos lo hablamos.', 'Después decides si quieres seguir, sin compromiso.'] },
+      unsure: { title: 'No hace falta tenerlo claro para empezar.', points: [`En una llamada gratuita de ${SITE.freeCallMinutes} minutos lo hablamos.`, 'Después decides si quieres seguir, sin compromiso.'] },
     },
     priceLines: {
       online: `La primera sesión cuesta ${first}. Después, ${online} la sesión online.`,
@@ -105,7 +105,7 @@ const COPY = {
     restart: 'Tornar a començar',
     firstLabel: `Reservar la primera sessió · ${first}`,
     coupleLabel: 'Reservar sessió de parella',
-    freeCallLabel: 'Demanar trucada gratuïta de 15 min',
+    freeCallLabel: `Demanar trucada gratuïta de ${SITE.freeCallMinutes} min`,
     note: "Això és una orientació, no una valoració professional. Si ara mateix estàs en perill o penses a fer-te mal, truca al",
     noteFree: '(gratuït, 24 hores) o al',
     start: [
@@ -145,7 +145,7 @@ const COPY = {
       demand: { title: "Aquesta veu que t'exigeix tant es pot suavitzar.", points: ["Veurem d'on ve tanta exigència.", 'Treballarem perquè et tractis amb més cura.'] },
       growth: { title: 'No cal estar malament per venir a teràpia.', points: ["Posarem sobre la taula què vols canviar i què t'atura.", 'Avançarem amb objectius concrets i al teu ritme.'] },
       couple: { title: 'Cuidar la relació a temps canvia molt.', points: [`Sessions de ${coupleMin} minuts per a tots dos, per ${couple}.`, 'Treballarem com us comuniqueu i què hi ha sota les discussions.'] },
-      unsure: { title: 'No cal tenir-ho clar per començar.', points: ['En una trucada gratuïta de 15 minuts en parlem.', 'Després decideixes si vols continuar, sense compromís.'] },
+      unsure: { title: 'No cal tenir-ho clar per començar.', points: [`En una trucada gratuïta de ${SITE.freeCallMinutes} minuts en parlem.`, 'Després decideixes si vols continuar, sense compromís.'] },
     },
     priceLines: {
       online: `La primera sessió costa ${first}. Després, ${online} la sessió en línia.`,

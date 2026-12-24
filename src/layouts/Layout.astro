@@ -58,7 +58,7 @@ const offer = (name: string, key: keyof typeof PRICES) => ({
 const personSchema = {
   '@type': 'Person',
   '@id': `${siteUrl}#maria`,
-  name: 'Maria Morales Herrerías',
+  name: SITE.fullName,
   jobTitle: SITE.role,
   url: new URL('/sobre-mi/', Astro.site).href,
   image: new URL('/og/es-about.jpg', Astro.site).href,

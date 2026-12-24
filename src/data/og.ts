@@ -1,4 +1,4 @@
-import { PRICES, formatPrice } from '../consts';
+import { INDIVIDUAL_MINUTES, PRICES, formatPrice } from '../consts';
 import type { Locale } from '../i18n/config';
 import type { RouteKey } from '../i18n/routes';
 import { HOME_SUBTITLE, PAGE_TITLES } from './page-titles';
@@ -25,7 +25,7 @@ export interface OgText {
 /** Text of a share image, read from the same sources as the page. */
 export function ogText(key: OgKey, locale: Locale): OgText {
   const service = SERVICES.find((s) => s.key === key);
-  const minutes = PRICES.online.minutes;
+  const minutes = INDIVIDUAL_MINUTES;
   // "Tarifas" alone says little in a chat preview, so pricing gets a share headline.
   const pricing = locale === 'ca' ? `Tarifes clares, sessions de ${minutes} minuts` : `Tarifas claras, sesiones de ${minutes} minutos`;
   const title = service ? service[locale].title : key === 'pricing' ? pricing : PAGE_TITLES[key as keyof typeof PAGE_TITLES][locale];

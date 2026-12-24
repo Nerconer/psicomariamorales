@@ -2,7 +2,7 @@
 // assistants. It is built from the same data as the pages, so prices,
 // services and links can never drift from what the site says.
 import type { APIRoute } from 'astro';
-import { SITE, PRICES, formatPrice } from '../consts';
+import { SITE, INDIVIDUAL_MINUTES, PRICES, formatPrice } from '../consts';
 import { SERVICES } from '../data/services';
 import { pathFor, type RouteKey } from '../i18n/routes';
 import { useTranslations } from '../i18n/ui';
@@ -22,14 +22,14 @@ export const GET: APIRoute = async ({ site }) => {
 
 ## Datos de la consulta
 
-- Nombre completo: Maria Morales Herrerías.
+- Nombre completo: ${SITE.fullName}.
 - Titulación: ${SITE.role.toLowerCase()}, colegiada n.º ${SITE.licenseNumber} en el COPC ([ficha en el colegio](${SITE.copc})).
 - Modalidades: terapia online por videollamada desde cualquier lugar de España y terapia presencial en Barcelona.
 - Idiomas: castellano y catalán.
-- A quién atiende: adultos y adolescentes a partir de 12 años, en terapia individual y de pareja.
-- Duración: sesiones de ${PRICES.online.minutes} minutos. La sesión de pareja dura ${PRICES.couple.minutes} minutos.
+- A quién atiende: adultos y adolescentes a partir de ${SITE.minimumAge} años, en terapia individual y de pareja.
+- Duración: sesiones de ${INDIVIDUAL_MINUTES} minutos. La sesión de pareja dura ${PRICES.couple.minutes} minutos.
 - Precios: primera sesión ${price('firstSession')}, sesión online ${price('online')}, sesión presencial ${price('inPerson')} y sesión de pareja ${price('couple')}.
-- Primer contacto: llamada informativa gratuita de 15 minutos, que se pide por WhatsApp.
+- Primer contacto: llamada informativa gratuita de ${SITE.freeCallMinutes} minutos, que se pide por WhatsApp.
 - Reserva: [Doctoralia](${SITE.doctoralia}).
 - Teléfono y WhatsApp: ${SITE.phone}. Email: ${SITE.email}.
 - Horario: ${SITE.schedule.charAt(0).toLowerCase()}${SITE.schedule.slice(1)}.

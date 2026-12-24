@@ -62,7 +62,7 @@ const articleSchema = {
   image: new URL('/og.jpg', Astro.site).href,
   author: {
     '@type': 'Person',
-    name: 'Maria Morales Herrerías',
+    name: SITE.fullName,
     jobTitle: SITE.role,
     url: authorUrl,
     sameAs: [SITE.copc, SITE.doctoralia, SITE.linkedin, SITE.instagram],

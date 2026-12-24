@@ -1,16 +1,9 @@
-# Test environment: a push to any branch except main deploys it to the
-# Cloudflare Worker on psicomariamorales.david-sola-sole.workers.dev, which is
-# never indexed (see worker/index.ts). All branches share that one URL, so the
-# last push wins.
-#
-# Needs the repository secrets CLOUDFLARE_API_TOKEN (permission to edit
-# Workers) and CLOUDFLARE_ACCOUNT_ID. The Git integration of the Worker in the
-# Cloudflare dashboard must stay disconnected, or every push deploys twice.
 name: Deploy dev
 
 on:
   push:
-    branches-ignore: [main]
+    branches: [develop]
+
   workflow_dispatch:
 
 permissions:
@@ -23,6 +16,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.ref == 'refs/heads/develop'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -31,6 +25,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: npm run check
       - run: npm run build
       - uses: cloudflare/wrangler-action@v3
         with:

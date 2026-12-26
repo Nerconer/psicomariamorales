@@ -28,17 +28,15 @@ const { phone, postalAddress, district, opens, closes } = PRACTICE;
 const phoneLocal = phone.replace(/^\+34(\d{3})(\d{2})(\d{2})(\d{2})$/, '$1 $2 $3 $4');
 const schedule = `De ${opens} a ${closes} h`;
 
-type PracticeLocation = { street: string; postalCode: string; locality: string; district: string };
+type PracticeLocation = { maps: string; street: string; postalCode: string; locality: string; district: string };
 const locations: PracticeLocation[] | null = previewLocations as PracticeLocation[] | null;
-const formatAddress = (place: PracticeLocation) =>
+const formatAddress = (place: Omit<PracticeLocation, 'maps'>) =>
   [place.street, place.district, `${place.postalCode} ${place.locality}`].filter(Boolean).join(', ');
 
-export const LOCATIONS = (locations ?? [{ ...postalAddress, district }]).map(place => {
-  const address = formatAddress(place);
-  const maps = locations === null ? PRACTICE.maps :
-    `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
-  return { ...place, address, maps };
-});
+export const LOCATIONS = (locations ?? [{ ...postalAddress, district, maps: PRACTICE.maps }]).map(place => ({
+  ...place,
+  address: formatAddress(place),
+}));
 export const defaultLocation = locations === null;
 
 export const SITE = {

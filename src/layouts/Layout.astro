@@ -133,6 +133,41 @@ const businessSchema = {
     <!-- Production runs on GitHub Pages, which cannot send headers. See src/csp.ts. -->
     <meta http-equiv="Content-Security-Policy" content={CSP_META} />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      (() => {
+        const key = 'preferredLanguage';
+        document.addEventListener('click', (event) => {
+          const link = event.target.closest('a[data-language]');
+          if (!link || event.defaultPrevented) return;
+          try {
+            localStorage.setItem(key, link.dataset.language);
+          } catch {
+            // Let visitors return to Spanish even when storage is blocked.
+            if (link.pathname === '/') link.search = '?lang=es';
+          }
+        });
+
+        if (location.pathname !== '/') return;
+        const url = new URL(location.href);
+        if (url.searchParams.get('lang') === 'es') {
+          url.searchParams.delete('lang');
+          history.replaceState(history.state, '', url);
+          return;
+        }
+
+        let preferred;
+        try {
+          preferred = localStorage.getItem(key);
+        } catch {
+          // Browser language is still available without storage.
+        }
+        const language = preferred === 'es' || preferred === 'ca' ? preferred : navigator.language;
+        if (/^ca(-|$)/i.test(language)) {
+          url.pathname = '/ca/';
+          location.replace(url);
+        }
+      })();
+    </script>
     <!-- The SVG switches to white and lilac on dark browser themes. The .ico,
          for browsers without SVG icons, has a light disc that reads on any
          background. Bump ?v= when they change: browsers cache icons for long. -->

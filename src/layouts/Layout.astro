@@ -12,7 +12,7 @@ import Analytics from '../components/Analytics.astro';
 import { CSP_META } from '../csp';
 import MobileActionBar from '../components/MobileActionBar.astro';
 import WhatsAppIcon from '../components/ui/WhatsAppIcon.astro';
-import { SITE, PRICES, PRICE_RANGE } from '../consts';
+import { LOCATIONS, defaultLocation, SITE, PRICES, PRICE_RANGE } from '../consts';
 import { OG_KEYS } from '../data/og';
 import { LOCALES, DEFAULT_LOCALE, localeFromPath } from '../i18n/config';
 import { alternatesOf, ROUTES } from '../i18n/routes';
@@ -85,16 +85,15 @@ const businessSchema = {
   logo: new URL('/apple-touch-icon.png', Astro.site).href,
   telephone: SITE.phone,
   email: SITE.email,
-  address: {
+  address: LOCATIONS.length ? LOCATIONS.map(place => ({
     '@type': 'PostalAddress',
-    streetAddress: SITE.postalAddress.street,
-    postalCode: SITE.postalAddress.postalCode,
-    addressLocality: SITE.postalAddress.locality,
-    addressRegion: 'Barcelona',
+    streetAddress: place.street,
+    postalCode: place.postalCode,
+    addressLocality: place.locality,
     addressCountry: 'ES',
-  },
-  geo: { '@type': 'GeoCoordinates', ...SITE.geo },
-  hasMap: SITE.maps,
+  })) : undefined,
+  geo: defaultLocation ? { '@type': 'GeoCoordinates', ...SITE.geo } : undefined,
+  hasMap: LOCATIONS.length ? LOCATIONS.map(place => place.maps) : undefined,
   areaServed: [
     { '@type': 'City', name: 'Barcelona' },
     { '@type': 'Country', name: 'España' },
@@ -103,7 +102,7 @@ const businessSchema = {
   priceRange: PRICE_RANGE,
   currenciesAccepted: 'EUR',
   paymentAccepted: 'Efectivo, transferencia, Bizum',
-  sameAs: [SITE.doctoralia, SITE.linkedin, SITE.instagram, SITE.copc, SITE.maps],
+  sameAs: [SITE.doctoralia, SITE.linkedin, SITE.instagram, SITE.copc, ...LOCATIONS.map(place => place.maps)],
   founder: personSchema,
   makesOffer: [
     offer('Primera sesión de terapia individual', 'firstSession'),
@@ -182,7 +181,7 @@ const businessSchema = {
       content={imageAlt}
     />
 
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(businessSchema)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(businessSchema).replaceAll('<', '\\u003c')} />
 
     <slot name="head" />
 

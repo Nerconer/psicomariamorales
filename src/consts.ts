@@ -1,3 +1,4 @@
+import previewLocations from './data/locations.json';
 import { PRACTICE, PRICES, RATINGS } from './data/practice';
 
 export { PRICES };
@@ -27,6 +28,19 @@ const { phone, postalAddress, district, opens, closes } = PRACTICE;
 const phoneLocal = phone.replace(/^\+34(\d{3})(\d{2})(\d{2})(\d{2})$/, '$1 $2 $3 $4');
 const schedule = `De ${opens} a ${closes} h`;
 
+type PracticeLocation = { street: string; postalCode: string; locality: string; district: string };
+const locations: PracticeLocation[] | null = previewLocations as PracticeLocation[] | null;
+const formatAddress = (place: PracticeLocation) =>
+  [place.street, place.district, `${place.postalCode} ${place.locality}`].filter(Boolean).join(', ');
+
+export const LOCATIONS = (locations ?? [{ ...postalAddress, district }]).map(place => {
+  const address = formatAddress(place);
+  const maps = locations === null ? PRACTICE.maps :
+    `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+  return { ...place, address, maps };
+});
+export const defaultLocation = locations === null;
+
 export const SITE = {
   ...PRACTICE,
   name: `${PRACTICE.person} · Psicóloga`,
@@ -35,7 +49,7 @@ export const SITE = {
   phoneLocal,
   phoneHref: `tel:${phone}`,
   whatsapp: WHATSAPP_BY_LOCALE.es,
-  address: [postalAddress.street, district, `${postalAddress.postalCode} ${postalAddress.locality}`].filter(Boolean).join(', '),
+  legalAddress: formatAddress({ ...postalAddress, district }),
   schedule,
   scheduleCa: schedule.replaceAll(':', '.'),
 };

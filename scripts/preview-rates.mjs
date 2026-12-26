@@ -3,6 +3,13 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 
+function validMapLink(value) {
+  if (typeof value !== 'string' || value.length > 4096 || !URL.canParse(value)) return false;
+  if (/[\s\\]/.test(value) || /\/(?:\.|%2e){1,2}(?:\/|[?#]|$)/i.test(value)) return false;
+  return /^https:\/\/(?:maps\.app\.goo\.gl|goo\.gl\/maps)\/[\w-]+(?:[?#].*)?$/i.test(value) ||
+    /^https:\/\/(?:(?:www\.)?google\.(?:com|es)\/maps|maps\.google\.(?:com|es)(?:\/maps)?)(?:\/[^/?#].*|\/?\?q=.+)$/i.test(value);
+}
+
 export async function inject(rates) {
   const keys = ['firstSession', 'online', 'inPerson', 'couple'];
   const prices = {};
@@ -16,10 +23,11 @@ export async function inject(rates) {
   }
   if (rates.locations != null) {
     assert(Array.isArray(rates.locations));
-    const locations = rates.locations.map(({ street, postalCode, locality, district }) => {
+    const locations = rates.locations.map(({ street, postalCode, locality, district, maps }) => {
       assert([street, postalCode, locality, district].every(value => typeof value === 'string'));
       assert(street.trim() && locality.trim() && /^\d{5}$/.test(postalCode));
-      return { street, postalCode, locality, district };
+      assert(validMapLink(maps), 'Missing or invalid Google Maps link');
+      return { street, postalCode, locality, district, maps };
     });
     revision.push(locations);
     await writeFile('src/data/locations.json', JSON.stringify(locations));

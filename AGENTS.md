@@ -1,107 +1,11 @@
-# Repository instructions
+# Astro website
 
-## Before starting any task
+Read relevant sections of `../psicomariamorales-platform/docs/issue-workflow.md` once per task. If unavailable, use the [private guide](https://github.com/Nerconer/psicomariamorales-platform/blob/develop/docs/issue-workflow.md) or tell David if access fails. Use the shared private queue even for website-only work. Keep private details and issue identifiers out of public branches, commits and PRs.
 
-1. Read the shared guide at `../psicomariamorales-platform/docs/issue-workflow.md`
-   or [open it in the private repository](https://github.com/Nerconer/psicomariamorales-platform/blob/main/docs/issue-workflow.md).
-   Use the [private queue](https://github.com/Nerconer/psicomariamorales-platform/issues)
-   for all tasks, including website-only changes. If access is missing, tell David.
-   Keep private issue text, identifiers and business details out of public PRs and commits.
-2. Check the scope, dependencies, current assignment and risk in the shared guide.
-   Inspect the code before asking David about unresolved decisions. Reserve human
-   review for critical changes. Respect separate authorization for external actions.
-3. Branch from `develop` into `feature/<short-name>`. Submit a PR to `develop`.
-   Promote via a separate PR from `develop` to `main`. Never push directly to either.
-   Feature branches run checks. Merges to `develop` deploy to Cloudflare development.
-   Merges to `main` publish production on GitHub Pages. Check the actual workflows
-   on older branches before pushing, as they may deploy on any push.
-4. Run `npm ci`, `npm run check` and `npm run build` with Node 24.
-   Record the public PR link and evidence in the private issue. Follow the shared
-   guide for handoff, escalation and closure.
+- Pages and public slugs → `src/pages/`. Shared views → `src/views/`. Metadata → `src/layouts/Layout.astro`.
+- Practice data → `src/data/practice.ts`, `src/consts.ts`. Development injection → `scripts/preview-rates.mjs`.
+- Visitor-facing text, blog, metadata, alt text and URLs → Spanish and Catalan (`/ca/`). Read [content guidelines](docs/content-guidelines.md) before writing or editing copy. Preserve Maria's words and argument.
+- Use natural language in all writing. Use English for code, comments, technical docs, internal filenames, branches and analytics events. Business documents in `docs/` stay local, in Spanish with English filenames.
+- Use English Conventional Commits unless explicitly instructed otherwise. Explain what changed and why. Never include AI or provider attribution.
 
-## Language policy
-
-Developers work in English. The website speaks to its visitors in Spanish and Catalan.
-
-| What | Language |
-|---|---|
-| Code: identifiers, comments, file names, components, collections, data attributes | English |
-| Git branches and commit messages | English |
-| Analytics event names | English |
-| README, technical documentation and this file | English |
-| Website content: page copy, blog posts, legal pages, `alt` text, metadata | Spanish and Catalan |
-| Public URLs and slugs (they are content and SEO), including the files under `src/pages/` that define them | Spanish, and Catalan under `/ca/` |
-| Business documents in `docs/` (analyses, guides for Maria; local only, never committed) | Spanish, with English file names |
-
-The writing rules below apply to everything a person will read: the human tone applies in
-both languages, and the punctuation and filler rules apply to Spanish and Catalan content.
-
-## What a visitor is looking for
-
-Less is more. People do not come to read. They come to check in a few seconds that they
-will find what they need here, and to book. Every extra paragraph delays that moment, and
-text that nobody reads is useless however well written it is.
-
-- Before adding new text, check whether it is already said somewhere else on the site.
-  It almost always is, and then the job is to sharpen what exists, not to add more.
-- If a long text deserves to exist, its place is the blog, not a page on the way to
-  booking.
-- On the home page and the service pages, what helps people decide comes first:
-  headlines that are understood at a glance, short lists and a clear path to the booking
-  button.
-- When choosing between explaining better and explaining less, explain less and link to
-  the detail.
-
-## How to write
-
-Everything you write must read as if a person wrote it. This applies to blog posts,
-commit messages, pull request descriptions and code comments.
-
-**About Maria's text.** When a post comes from the body of an issue, her words and her
-argument are not touched. Her sentences are not rewritten, her ideas are not reordered
-and her voice is not "improved". Punctuation is normalised according to these rules,
-because swapping a semicolon for a full stop does not change a single word of what she
-says.
-
-When turning her text into Markdown, keep the way she breaks her sentences. Joining two
-of her sentences with a colon, or turning them into a "no se trata de X, sino de Y",
-introduces exactly the tic these rules try to avoid, and puts it in someone else's mouth.
-
-### Punctuation (Spanish and Catalan content)
-
-- No em dash (—) or en dash (–) as an aside or dramatic pause. Use a comma, brackets, a
-  colon or a new sentence instead.
-- No semicolons in prose. They almost always hide two sentences. Split them with a full
-  stop.
-- No emoji in headlines and no decorative arrows inside the text.
-
-### Giveaway fillers
-
-- "No se trata de X, sino de Y" and other chained contrasts.
-- Lists of three items by default, all of the same length and rhythm.
-- Filler openings: "Es importante destacar que", "Cabe señalar", "En un mundo donde",
-  "Ya sea que".
-- Summary endings ("En conclusión", "En resumen") when the text has already said what it
-  had to say.
-- Bold scattered across the paragraph for emphasis. Keep it for what you really want the
-  reader to take away.
-- Chained rhetorical questions, each followed by its own answer.
-
-### The test
-
-Read it out loud. If it sounds like a corporate brochure or a report, rewrite it. When a
-person writes, sentences have uneven lengths, some start with a conjunction and not every
-paragraph ends with a conclusion.
-
-## Git commits
-
-- Use Conventional Commits for every commit unless the user explicitly requests another
-  format.
-- Format commit subjects as `type(optional-scope): concise description`, in English.
-- Choose the most specific standard type, such as `feat`, `fix`, `docs`, `style`,
-  `refactor`, `test`, `build`, `ci`, or `chore`.
-- **Never** mention AI assistants or their providers (Claude, Anthropic, OpenAI, ChatGPT,
-  GPT, Copilot, Gemini, Cursor, etc.) in the commit message: not in the subject, the body
-  or trailers such as `Co-Authored-By` or `Generated with`. Commits are written as if a
-  person on the team wrote them.
-- The message describes **what** changes and **why**, not the tool used to make it.
+Run `npm ci`, `npm run check` and `npm run build` with Node 24. Check workflow triggers before pushing. Merges to `develop` deploy to Cloudflare development. Merges to `main` publish production on GitHub Pages.

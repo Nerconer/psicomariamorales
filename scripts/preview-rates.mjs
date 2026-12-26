@@ -14,6 +14,16 @@ export async function inject(rates) {
     prices[key] = { amount: cents / 100, minutes };
     revision.push([cents, minutes]);
   }
+  if (rates.locations != null) {
+    assert(Array.isArray(rates.locations));
+    const locations = rates.locations.map(({ street, postalCode, locality, district }) => {
+      assert([street, postalCode, locality, district].every(value => typeof value === 'string'));
+      assert(street.trim() && locality.trim() && /^\d{5}$/.test(postalCode));
+      return { street, postalCode, locality, district };
+    });
+    revision.push(locations);
+    await writeFile('src/data/locations.json', JSON.stringify(locations));
+  }
   const file = 'src/data/practice.ts';
   const source = await readFile(file, 'utf8');
   const block = /export const PRICES = \{[\s\S]*?\} as const;/;

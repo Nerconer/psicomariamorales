@@ -1,0 +1,39 @@
+// Run only in the development workflow. Never write business data to Git.
+import { readFile, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import assert from 'node:assert/strict';
+
+export async function inject(rates) {
+  const keys = ['firstSession', 'online', 'inPerson', 'couple'];
+  const prices = {};
+  const revision = [];
+  for (const key of keys) {
+    const { cents, minutes } = rates[key];
+    assert(Number.isSafeInteger(cents) && cents >= 0);
+    assert(Number.isSafeInteger(minutes) && minutes > 0);
+    prices[key] = { amount: cents / 100, minutes };
+    revision.push([cents, minutes]);
+  }
+  const file = 'src/data/practice.ts';
+  const source = await readFile(file, 'utf8');
+  const block = /export const PRICES = \{[\s\S]*?\} as const;/;
+  assert(block.test(source), 'Pricing module has changed');
+  await writeFile(file, source.replace(block, 'export const PRICES = ' + JSON.stringify(prices) + ' as const;'));
+  await writeFile('public/pricing-version.txt', createHash('sha256').update(JSON.stringify(revision)).digest('hex'));
+}
+
+if (import.meta.main) {
+  const { GITHUB_REF, ACTIONS_ID_TOKEN_REQUEST_URL, ACTIONS_ID_TOKEN_REQUEST_TOKEN, DEV_RATES_URL } = process.env;
+  assert.equal(GITHUB_REF, 'refs/heads/develop');
+  const url = new URL(DEV_RATES_URL);
+  assert.equal(url.protocol, 'https:');
+  const issuer = new URL(ACTIONS_ID_TOKEN_REQUEST_URL);
+  issuer.searchParams.set('audience', 'website-development-pricing');
+  const token = await fetch(issuer, { headers: { Authorization: 'Bearer ' + ACTIONS_ID_TOKEN_REQUEST_TOKEN }, redirect: 'error' });
+  assert(token.ok, 'Unable to identify development workflow');
+  const { value } = await token.json();
+  assert(value);
+  const response = await fetch(url, { headers: { Authorization: 'Bearer ' + value }, redirect: 'error' });
+  assert(response.ok, 'Development pricing unavailable: ' + response.status);
+  await inject(await response.json());
+}

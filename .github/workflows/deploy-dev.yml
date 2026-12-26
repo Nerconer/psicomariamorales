@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  id-token: write
 
 # A newer push makes an older deployment pointless, so it is cancelled.
 concurrency:
@@ -24,6 +25,10 @@ jobs:
         with:
           node-version: 24
           cache: npm
+      - name: Load preview prices and durations
+        env:
+          DEV_RATES_URL: ${{ vars.DEV_RATES_URL }}
+        run: node scripts/preview-rates.mjs
       - run: npm ci
       - run: npm run check
       - run: npm run build

@@ -25,6 +25,7 @@ const links = (Object.keys(LOCALES) as Locale[]).map((l) => {
       <a
         href={l.href}
         hreflang={l.translated ? LOCALES[l.locale].htmlLang : undefined}
+        data-language={l.locale}
         lang={LOCALES[l.locale].htmlLang}
         aria-current={l.locale === locale ? 'true' : undefined}
         data-event={l.locale === locale ? undefined : 'language_switch'}

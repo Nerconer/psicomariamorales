@@ -1,3 +1,4 @@
+import MarkdownIt from 'markdown-it';
 import { getCollection, type CollectionEntry } from 'astro:content';
 
 export type Post = CollectionEntry<'blog'>;
@@ -6,26 +7,43 @@ export type Post = CollectionEntry<'blog'>;
 // begins. A post that still contains it must not go live.
 const REVIEW_MARKER = 'PENDIENTE DE REVISIÓN';
 
-/** Slugs of the posts marked as drafts. */
-export async function getDraftSlugs(): Promise<Set<string>> {
-  const drafts = await getCollection('blog', ({ data }) => data.draft);
-  return new Set(drafts.map((p) => p.id));
+interface Article {
+  slug: string;
+  body: string;
+  title: string;
+  tag: string;
+  description: string;
+  service: string;
+  seoTitle: string;
+  date: string;
+  updatedDate: string | null;
 }
 
-/**
- * Links from a post's HTML to draft posts are replaced by their text, so a
- * published page never points to a page that is not built. When the draft is
- * published, the link comes back on its own.
- */
-export function unlinkDrafts(html: string, drafts: Set<string>): string {
-  return html.replace(/<a\s[^>]*href="\/blog\/([^/"#]+)\/?"[^>]*>([\s\S]*?)<\/a>/g, (link, slug, text) =>
-    drafts.has(slug) ? text : link
-  );
+// Only the development workflow generates this file. Empty means every post was withdrawn.
+const feeds = import.meta.glob<Article[]>('../data/blog.generated.json', { eager: true, import: 'default' });
+const feed = Object.values(feeds)[0];
+const markdown = new MarkdownIt({ html: false }).disable('image');
+
+function managedPost(post: Article): Post {
+  const { slug, body, title, tag, description, service, seoTitle, date, updatedDate } = post;
+  return {
+    id: slug, collection: 'blog', body,
+    data: { title, tag, description, draft: false, service: service || undefined,
+      seoTitle: seoTitle || undefined, pubDate: new Date(date),
+      updatedDate: updatedDate ? new Date(updatedDate) : undefined },
+    rendered: { html: markdown.render(body), metadata: { imagePaths: [] } },
+  };
+}
+
+/** Keep the link text until its destination is published again. */
+export function unlinkDrafts(html: string, published: Set<string>): string {
+  return html.replace(/<a\s[^>]*href="\/blog\/([^/"?#]+)\/?(?:[?#][^"]*)?"[^>]*>([\s\S]*?)<\/a>/g,
+    (link, slug, text) => published.has(slug) ? link : text);
 }
 
 /** Published posts, newest first. Drafts are left out everywhere. */
 export async function getPublishedPosts(): Promise<Post[]> {
-  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  const posts = feed ? feed.map(managedPost) : await getCollection('blog', ({ data }) => !data.draft);
   for (const post of posts) {
     if (post.body?.includes(REVIEW_MARKER))
       throw new Error(

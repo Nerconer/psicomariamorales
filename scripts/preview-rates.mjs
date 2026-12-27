@@ -10,7 +10,25 @@ function validMapLink(value) {
     /^https:\/\/(?:(?:www\.)?google\.(?:com|es)\/maps|maps\.google\.(?:com|es)(?:\/maps)?)(?:\/[^/?#].*|\/?\?q=.+)$/i.test(value);
 }
 
+export async function injectBlog(blog) {
+  if (blog == null) return;
+  assert(Array.isArray(blog));
+  const slugs = new Set();
+  for (const post of blog) {
+    assert(/^[a-z0-9]+(-[a-z0-9]+)*$/.test(post.slug) && !slugs.has(post.slug));
+    slugs.add(post.slug);
+    assert([post.title, post.tag, post.description, post.body].every(value => typeof value === 'string' && value.trim()));
+    assert(!post.draft && !post.body.includes('PENDIENTE DE REVISIÓN'));
+    assert(/^\d{4}-\d{2}-\d{2}$/.test(post.date));
+    assert(!post.service || /^[a-z0-9-]+$/.test(post.service));
+  }
+  const content = JSON.stringify(blog);
+  await writeFile('src/data/blog.generated.json', content);
+  await writeFile('public/blog-version.txt', createHash('sha256').update(content).digest('hex'));
+}
+
 export async function inject(rates) {
+  await injectBlog(rates.blog);
   const keys = ['firstSession', 'online', 'inPerson', 'couple'];
   const prices = {};
   const revision = [];

@@ -34,3 +34,7 @@ docs/
 
 # Unrelated files from other projects
 Claude outputs/
+
+# Generated for a development build only
+src/data/blog.generated.json
+public/blog-version.txt

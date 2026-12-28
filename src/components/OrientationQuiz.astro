@@ -33,7 +33,7 @@ const ROUTES = {
 
 const COPY = {
   es: {
-    step: (n: number) => `Paso ${n} de 3`,
+    step: (n: number, total = 3) => n === 1 ? 'Paso 1' : `Paso ${n} de ${total}`,
     back: 'Atrás',
     qStart: 'Cuéntame qué te trae por aquí',
     qHard: '¿Qué es lo que más te pesa ahora?',
@@ -94,7 +94,7 @@ const COPY = {
     },
   },
   ca: {
-    step: (n: number) => `Pas ${n} de 3`,
+    step: (n: number, total = 3) => n === 1 ? 'Pas 1' : `Pas ${n} de ${total}`,
     back: 'Enrere',
     qStart: "Explica'm què et porta fins aquí",
     qHard: 'Què és el que més et pesa ara?',
@@ -201,7 +201,7 @@ const config = {
   </div>
 
   <div class="quiz-step hidden" data-step="format">
-    <p class="text-sm font-bold text-muted">{COPY.step(3)}</p>
+    <p class="text-sm font-bold text-muted"><span data-short hidden>{COPY.step(2, 2)}</span><span data-long>{COPY.step(3)}</span></p>
     <h3 class="mt-1 text-2xl font-bold text-primary" tabindex="-1">{COPY.qFormat}</h3>
     <div class="mt-5 grid gap-2.5">
       {COPY.formats.map((o) => <button type="button" class="quiz-option" data-format={o.value}>{o.label}</button>)}
@@ -330,6 +330,9 @@ const config = {
         state.start = btn.dataset.start;
         state.topic = '';
         state.previous = btn.dataset.next === 'format' ? 'start' : btn.dataset.next ?? 'start';
+        const direct = state.previous === 'start';
+        root.querySelector<HTMLElement>('[data-short]')!.hidden = !direct;
+        root.querySelector<HTMLElement>('[data-long]')!.hidden = direct;
         show(btn.dataset.next ?? 'format');
       } else if (btn.dataset.topic) {
         state.topic = btn.dataset.topic;

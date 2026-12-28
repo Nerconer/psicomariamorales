@@ -1,19 +1,17 @@
 ---
 // Home page, shared by / and /ca/.
-import { Image, getImage } from 'astro:assets';
+import { Image } from 'astro:assets';
+import Ink from '../components/ui/Ink.astro';
+import { ABOUT, COMPLEMENTARY } from '../data/about';
+import '../styles/home.css';
 import Layout from '../layouts/Layout.astro';
 import CtaFinal from '../components/CtaFinal.astro';
-import Wave from '../components/Wave.astro';
 import DoctoraliaBadge from '../components/DoctoraliaBadge.astro';
 import SocialLinks from '../components/SocialLinks.astro';
 import GoogleReviewsLink from '../components/GoogleReviewsLink.astro';
-import LifeStages from '../components/LifeStages.astro';
 import OrientationQuiz from '../components/OrientationQuiz.astro';
-import Chip from '../components/ui/Chip.astro';
-import Emphasis from '../components/ui/Emphasis.astro';
 import Faq from '../components/ui/Faq.astro';
 import Icon from '../components/ui/Icon.astro';
-import ProblemCard from '../components/ui/ProblemCard.astro';
 import WhatsAppIcon from '../components/ui/WhatsAppIcon.astro';
 import { SITE, INDIVIDUAL_MINUTES, PRICES, formatPrice, WHATSAPP_BY_LOCALE, FREE_CALL_BY_LOCALE } from '../consts';
 import { PAGE_TITLES, HOME_SUBTITLE } from '../data/page-titles';
@@ -39,7 +37,6 @@ const COPY = {
     description: `Maria Morales, psicóloga general sanitaria. Terapia online en toda España y presencial en Barcelona: ansiedad, estrés, pareja, autoestima y trauma con EMDR. Primera sesión ${first}.`,
     hello: 'Hola, soy Maria',
     role: SITE.role,
-    experience: `+${SITE.experienceYears} años acompañando a personas`,
     h1: PAGE_TITLES.home.es,
     sub: HOME_SUBTITLE.es,
     book: `Reservar primera sesión · ${first}`,
@@ -47,53 +44,73 @@ const COPY = {
     doubts: '¿Tienes dudas?',
     preferCall: '¿Prefieres llamar?',
     freeCall: `Pide una llamada gratuita de ${SITE.freeCallMinutes} minutos`,
-    chips: [`Online desde casa · ${online}`, `Sesiones de ${minutes} min`, 'Castellano y català', `Presencial en Barcelona · ${inPerson}`, `Terapia de pareja · ${couple}`, `Adultos y adolescentes desde ${SITE.minimumAge} años`],
-    recogniseTitle: '¿Te reconoces en algo de esto?',
-    recogniseIntro:
-      'A veces sientes malestar físico y/o mental. Puede aparecer como estrés, tristeza, inseguridad, dificultad para poner límites, ansiedad o sensación de estar bloqueado/a. Si te reconoces en alguna de estas situaciones, **la terapia puede ayudarte**:',
-    hardTitle: 'Si estás pasando un mal momento',
-    growthTitle: 'Si estás bien, pero quieres mejorar',
-    growthIntro:
-      'Y a veces el problema es precisamente **no saber cómo afrontar lo que te está pasando**: evitar conversaciones difíciles, bloquearte ante los conflictos, darle demasiadas vueltas antes de decidir o reaccionar de una manera que después no entiendes.',
-    closing: 'Si llevas tiempo pensando «no sé qué me pasa, pero no estoy bien», también es un motivo válido para pedir ayuda.',
+    chips: [
+      `Online desde casa · ${online}`,
+      `Sesiones de ${minutes} min`,
+      'Castellano y català',
+      `Presencial en Barcelona · ${inPerson}`,
+      `Terapia de pareja · ${couple}`,
+      `Adultos y adolescentes desde ${SITE.minimumAge} años`,
+    ],
+    closing:
+      'Si llevas tiempo pensando «no sé qué me pasa, pero no estoy bien», también es un motivo válido para pedir ayuda.',
     hard: [
-      { icon: 'anxiety', title: 'Ansiedad', text: 'Te cuesta dormir, tu mente no para, sientes presión en el pecho, temblores, etc.', key: 'anxiety' },
-      { icon: 'stress', title: 'Estrés y burnout', text: 'Sientes que ya no puedes con todo.', key: 'stress' },
-      { icon: 'grief', title: 'Duelo', text: 'Una pérdida que no encuentra alivio.', key: 'grief' },
-      { icon: 'trauma', title: 'Trauma y EMDR', text: 'El pasado sigue pesando en tu presente.', key: 'emdr' },
+      {
+        title: 'Ansiedad',
+        text: 'Te cuesta dormir, tu mente no para, sientes presión en el pecho, temblores, etc.',
+        key: 'anxiety',
+      },
+      { title: 'Estrés y burnout', text: 'Sientes que ya no puedes con todo.', key: 'stress' },
+      { title: 'Duelo', text: 'Una pérdida que no encuentra alivio.', key: 'grief' },
+      { title: 'Trauma y EMDR', text: 'El pasado sigue pesando en tu presente.', key: 'emdr' },
     ],
     growth: [
-      { icon: 'couple', title: 'Tu relación de pareja', text: 'Comunicaros mejor, también sin crisis.', key: 'couples' },
-      { icon: 'confidence', title: 'Seguridad en ti', text: 'Exigirte menos y confiar más en ti.', key: 'selfEsteem' },
-      { icon: 'blocks', title: 'Bloqueos y decisiones', text: 'Sabes lo que quieres cambiar, pero algo te frena.', key: 'growth' },
-      { icon: 'self', title: 'Límites', text: 'Decir que no sin sentir culpa.', key: 'growth' },
+      { title: 'Tu relación de pareja', text: 'Comunicaros mejor, también sin crisis.', key: 'couples' },
+      { title: 'Seguridad en ti', text: 'Exigirte menos y confiar más en ti.', key: 'selfEsteem' },
+      { title: 'Bloqueos y decisiones', text: 'Sabes lo que quieres cambiar, pero algo te frena.', key: 'growth' },
+      { title: 'Límites', text: 'Decir que no sin sentir culpa.', key: 'growth' },
     ],
-    quizTitle: '¿No sabes por dónde empezar?',
-    quizIntro: 'Tres preguntas y te digo cómo puedo ayudarte. Tus respuestas no se guardan ni se envían.',
-    whoTitle: 'Quién soy',
-    who: 'Soy Maria Morales, psicóloga general sanitaria. Trabajo desde la **psicología integradora** en regulación emocional, ansiedad, duelo, depresión, etc., a través de diferentes enfoques y técnicas: EMDR nivel II, IFS, terapias de tercera generación, TCC, mindfulness, etc.',
-    whoChips: [`Colegiada COPC ${SITE.licenseNumber}`, 'EMDR nivel I y II', 'Máster en Psicología General Sanitaria'],
+    quizIntro: 'Dos o tres preguntas y te digo cómo puedo ayudarte. Tus respuestas no se guardan ni se envían.',
     meet: 'Conóceme',
-    stepsTitle: 'Empezar es sencillo',
     stepsIntro: 'Tres pasos, y en cada uno decides tú si seguir.',
     steps: [
       {
         title: 'Llamada gratuita o reserva directa',
         text: `Si tienes dudas, pide una llamada gratuita de ${SITE.freeCallMinutes} minutos por WhatsApp o al {phone}. Si ya lo tienes claro, reserva directamente en Doctoralia.`,
       },
-      { title: `Primera sesión, ${first}`, text: `${PRICES.firstSession.minutes} minutos para conocernos y ver qué necesitas. Online o en Barcelona.` },
+      {
+        title: `Primera sesión individual, ${first}`,
+        text: `${PRICES.firstSession.minutes} minutos para conocernos y ver qué necesitas. Online o en Barcelona.`,
+      },
       { title: 'Seguimos a tu ritmo', text: 'Acordamos cada cuánto nos vemos y lo vamos revisando sobre la marcha.' },
     ],
     stepsFreeCall: 'Pedir llamada gratuita',
-    reviews: 'Opiniones de pacientes',
     faqTitle: 'Dudas',
     faqs: [
-      { q: '¿Puedo ir a terapia aunque esté bien?', a: 'Sí. Mucha gente viene para entenderse mejor, tomar una decisión o mejorar su relación, sin que haya una crisis.' },
-      { q: '¿Funciona igual la terapia online?', a: 'Sí. La forma de trabajar es la misma. Solo necesitas un sitio tranquilo y conexión a internet.' },
-      { q: '¿Necesito saber qué me pasa para empezar?', a: 'No. Muchas personas llegan sintiendo malestar, bloqueo o confusión, sin tener todavía claro qué les ocurre. Ese también es un buen punto de partida.' },
-      { q: '¿Qué pasa en la primera sesión?', a: 'Nos conocemos, me cuentas qué te trae y vemos qué necesitas. También resolvemos tus dudas sobre el proceso.' },
-      { q: '¿Cuánto dura la terapia?', a: 'Depende de cada persona y de lo que quiera trabajar. Lo vamos revisando sobre la marcha.' },
-      { q: '¿Atiendes a adolescentes?', a: `Sí, a partir de ${SITE.minimumAge} años. También a adultos, online o en Barcelona.` },
+      {
+        q: '¿Puedo ir a terapia aunque esté bien?',
+        a: 'Sí. Mucha gente viene para entenderse mejor, tomar una decisión o mejorar su relación, sin que haya una crisis.',
+      },
+      {
+        q: '¿Funciona igual la terapia online?',
+        a: 'Sí. La forma de trabajar es la misma. Solo necesitas un sitio tranquilo y conexión a internet.',
+      },
+      {
+        q: '¿Necesito saber qué me pasa para empezar?',
+        a: 'No. Muchas personas llegan sintiendo malestar, bloqueo o confusión, sin tener todavía claro qué les ocurre. Ese también es un buen punto de partida.',
+      },
+      {
+        q: '¿Qué pasa en la primera sesión?',
+        a: 'Nos conocemos, me cuentas qué te trae y vemos qué necesitas. También resolvemos tus dudas sobre el proceso.',
+      },
+      {
+        q: '¿Cuánto dura la terapia?',
+        a: 'Depende de cada persona y de lo que quiera trabajar. Lo vamos revisando sobre la marcha.',
+      },
+      {
+        q: '¿Atiendes a adolescentes?',
+        a: `Sí, a partir de ${SITE.minimumAge} años. También a adultos, online o en Barcelona.`,
+      },
       { q: '¿En qué idioma son las sesiones?', a: 'En castellano o en catalán, como prefieras.' },
     ],
   },
@@ -102,7 +119,6 @@ const COPY = {
     description: `Maria Morales, psicòloga general sanitària. Teràpia en línia a tot Espanya i presencial a Barcelona: ansietat, estrès, parella, autoestima i trauma amb EMDR. Primera sessió ${first}.`,
     hello: 'Hola, soc Maria',
     role: SITE.roleCa,
-    experience: `+${SITE.experienceYears} anys acompanyant persones`,
     h1: PAGE_TITLES.home.ca,
     sub: HOME_SUBTITLE.ca,
     book: `Reservar la primera sessió · ${first}`,
@@ -110,52 +126,69 @@ const COPY = {
     doubts: 'Tens dubtes?',
     preferCall: 'Prefereixes trucar?',
     freeCall: `Demana una trucada gratuïta de ${SITE.freeCallMinutes} minuts`,
-    chips: [`En línia des de casa · ${online}`, `Sessions de ${minutes} min`, 'Català i castellà', `Presencial a Barcelona · ${inPerson}`, `Teràpia de parella · ${couple}`, `Adults i adolescents des de ${SITE.minimumAge} anys`],
-    recogniseTitle: "T'hi reconeixes en alguna cosa d'això?",
-    recogniseIntro:
-      "De vegades sents malestar físic i/o mental. Pot aparèixer com a estrès, tristesa, inseguretat, dificultat per posar límits, ansietat o sensació d'estar bloquejat/da. Si et reconeixes en alguna d'aquestes situacions, **la teràpia et pot ajudar**:",
-    hardTitle: 'Si estàs passant un mal moment',
-    growthTitle: 'Si estàs bé, però vols millorar',
-    growthIntro:
-      "I de vegades el problema és precisament **no saber com afrontar el que t'està passant**: evitar converses difícils, bloquejar-te davant dels conflictes, donar-hi massa voltes abans de decidir o reaccionar d'una manera que després no entens.",
-    closing: 'Si fa temps que penses «no sé què em passa, però no estic bé», també és un motiu vàlid per demanar ajuda.',
+    chips: [
+      `En línia des de casa · ${online}`,
+      `Sessions de ${minutes} min`,
+      'Català i castellà',
+      `Presencial a Barcelona · ${inPerson}`,
+      `Teràpia de parella · ${couple}`,
+      `Adults i adolescents des de ${SITE.minimumAge} anys`,
+    ],
+    closing:
+      'Si fa temps que penses «no sé què em passa, però no estic bé», també és un motiu vàlid per demanar ajuda.',
     hard: [
-      { icon: 'anxiety', title: 'Ansietat', text: "Et costa dormir, la teva ment no s'atura, sents pressió al pit, tremolors, etc.", key: 'anxiety' },
-      { icon: 'stress', title: 'Estrès i burnout', text: 'Sents que ja no pots amb tot.', key: 'stress' },
-      { icon: 'grief', title: 'Dol', text: 'Una pèrdua que no troba alleujament.', key: 'grief' },
-      { icon: 'trauma', title: 'Trauma i EMDR', text: 'El passat continua pesant en el teu present.', key: 'emdr' },
+      {
+        title: 'Ansietat',
+        text: "Et costa dormir, la teva ment no s'atura, sents pressió al pit, tremolors, etc.",
+        key: 'anxiety',
+      },
+      { title: 'Estrès i burnout', text: 'Sents que ja no pots amb tot.', key: 'stress' },
+      { title: 'Dol', text: 'Una pèrdua que no troba alleujament.', key: 'grief' },
+      { title: 'Trauma i EMDR', text: 'El passat continua pesant en el teu present.', key: 'emdr' },
     ],
     growth: [
-      { icon: 'couple', title: 'La teva relació de parella', text: 'Comunicar-vos millor, també sense crisi.', key: 'couples' },
-      { icon: 'confidence', title: 'Seguretat en tu', text: "Exigir-te menys i confiar més en tu.", key: 'selfEsteem' },
-      { icon: 'blocks', title: 'Bloquejos i decisions', text: "Saps què vols canviar, però alguna cosa t'atura.", key: 'growth' },
-      { icon: 'self', title: 'Límits', text: 'Dir que no sense sentir culpa.', key: 'growth' },
+      { title: 'La teva relació de parella', text: 'Comunicar-vos millor, també sense crisi.', key: 'couples' },
+      { title: 'Seguretat en tu', text: 'Exigir-te menys i confiar més en tu.', key: 'selfEsteem' },
+      { title: 'Bloquejos i decisions', text: "Saps què vols canviar, però alguna cosa t'atura.", key: 'growth' },
+      { title: 'Límits', text: 'Dir que no sense sentir culpa.', key: 'growth' },
     ],
-    quizTitle: 'No saps per on començar?',
-    quizIntro: "Tres preguntes i et dic com et puc ajudar. Les teves respostes no es guarden ni s'envien.",
-    whoTitle: 'Qui soc',
-    who: 'Soc Maria Morales, psicòloga general sanitària. Treballo des de la **psicologia integradora** en regulació emocional, ansietat, dol, depressió, etc., a través de diferents enfocaments i tècniques: EMDR nivell II, IFS, teràpies de tercera generació, TCC, mindfulness, etc.',
-    whoChips: [`Col·legiada COPC ${SITE.licenseNumber}`, 'EMDR nivell I i II', 'Màster en Psicologia General Sanitària'],
-    meet: "Coneix-me",
-    stepsTitle: 'Començar és senzill',
+    quizIntro: "Dues o tres preguntes i et dic com et puc ajudar. Les teves respostes no es guarden ni s'envien.",
+    meet: 'Coneix-me',
     stepsIntro: 'Tres passos, i en cadascun decideixes tu si continuar.',
     steps: [
       {
         title: 'Trucada gratuïta o reserva directa',
         text: `Si tens dubtes, demana una trucada gratuïta de ${SITE.freeCallMinutes} minuts per WhatsApp o al {phone}. Si ja ho tens clar, reserva directament a Doctoralia.`,
       },
-      { title: `Primera sessió, ${first}`, text: `${PRICES.firstSession.minutes} minuts per conèixer-nos i veure què necessites. En línia o a Barcelona.` },
+      {
+        title: `Primera sessió individual, ${first}`,
+        text: `${PRICES.firstSession.minutes} minuts per conèixer-nos i veure què necessites. En línia o a Barcelona.`,
+      },
       { title: 'Continuem al teu ritme', text: 'Acordem cada quan ens veiem i ho anem revisant sobre la marxa.' },
     ],
     stepsFreeCall: 'Demanar trucada gratuïta',
-    reviews: 'Opinions de pacients',
     faqTitle: 'Dubtes',
     faqs: [
-      { q: 'Puc anar a teràpia encara que estigui bé?', a: "Sí. Molta gent ve per entendre's millor, prendre una decisió o millorar la seva relació, sense que hi hagi una crisi." },
-      { q: 'Funciona igual la teràpia en línia?', a: 'Sí. La manera de treballar és la mateixa. Només necessites un lloc tranquil i connexió a internet.' },
-      { q: 'He de saber què em passa per començar?', a: 'No. Moltes persones arriben amb malestar, bloqueig o confusió, sense tenir encara clar què els passa. Aquest també és un bon punt de partida.' },
-      { q: 'Què passa a la primera sessió?', a: "Ens coneixem, m'expliques què t'hi porta i veiem què necessites. També resolem els teus dubtes sobre el procés." },
-      { q: 'Quant dura la teràpia?', a: 'Depèn de cada persona i del que vulgui treballar. Ho anem revisant sobre la marxa.' },
+      {
+        q: 'Puc anar a teràpia encara que estigui bé?',
+        a: "Sí. Molta gent ve per entendre's millor, prendre una decisió o millorar la seva relació, sense que hi hagi una crisi.",
+      },
+      {
+        q: 'Funciona igual la teràpia en línia?',
+        a: 'Sí. La manera de treballar és la mateixa. Només necessites un lloc tranquil i connexió a internet.',
+      },
+      {
+        q: 'He de saber què em passa per començar?',
+        a: 'No. Moltes persones arriben amb malestar, bloqueig o confusió, sense tenir encara clar què els passa. Aquest també és un bon punt de partida.',
+      },
+      {
+        q: 'Què passa a la primera sessió?',
+        a: "Ens coneixem, m'expliques què t'hi porta i veiem què necessites. També resolem els teus dubtes sobre el procés.",
+      },
+      {
+        q: 'Quant dura la teràpia?',
+        a: 'Depèn de cada persona i del que vulgui treballar. Ho anem revisant sobre la marxa.',
+      },
       { q: 'Atens adolescents?', a: `Sí, a partir de ${SITE.minimumAge} anys. També adults, en línia o a Barcelona.` },
       { q: 'En quina llengua són les sessions?', a: 'En català o en castellà, com prefereixis.' },
     ],
@@ -164,62 +197,86 @@ const COPY = {
 
 const c = COPY[locale];
 
-// Desktop hero photo in AVIF with a WebP fallback. Below lg its column is
-// hidden, so the first <source> hands phones a 1x1 image and they never
-// download the photo.
-const HERO_WIDTHS = [540, 744, 1080];
-const heroAvif = await getImage({ src: mariaHero, width: 540, widths: HERO_WIDTHS, format: 'avif' });
-const heroWebp = await getImage({ src: mariaHero, width: 540, widths: HERO_WIDTHS, format: 'webp' });
-const BLANK_GIF = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+const ca = locale === 'ca';
+const about = ABOUT[locale];
+const [start, end] = c.h1.split('Barcelona');
 ---
 
-<Layout title={c.metaTitle} description={c.description}>
-  <!-- Hero -->
-  <section class="relative overflow-hidden">
-    <div class="mx-auto grid w-[min(1120px,calc(100%-2rem))] items-center gap-10 py-10 md:py-16 lg:grid-cols-2 lg:py-20">
-      <div>
-        <div class="flex items-center gap-4">
-          <Image
-            src={mariaHero}
-            alt="Maria Morales"
-            width={240}
-            widths={[240, 360]}
-            sizes="120px"
-            class="h-30 w-30 rounded-full object-cover object-top ring-4 ring-sun lg:hidden"
-            loading="eager"
+<Layout home title={c.metaTitle} description={c.description}>
+  <section class="intro">
+    <div aria-hidden="true" class="land"></div>
+    <canvas aria-hidden="true" class="garden" id="lavender"></canvas>
+    <canvas aria-hidden="true" class="garden" id="olive"></canvas>
+    <div class="inside">
+      <div class="hello">
+        <h1>
+          {start}
+          <i>
+            <Ink>Barcelona{end}</Ink>
+          </i>
+        </h1>
+        <p class="introtext">{c.sub}</p>
+      </div>
+      <figure>
+        <svg aria-hidden="true" class="goldline" viewBox="0 0 432 506" fill="none" preserveAspectRatio="none">
+          <path
+            pathLength="100"
+            d="M383 456 C348 498 264 510 185 498 C54 479 10 424 8 299 L8 216 C8 92 90 5 212 5 C335 5 424 80 424 221 L424 295 Q424 412 383 456"
           />
-          <div>
-            <p class="font-display text-lg font-bold">{c.hello}</p>
-            <p class="text-sm text-muted">
-              {c.role} ·{' '}
-              <a
-                href={SITE.copc}
-                target="_blank"
-                rel="noopener"
-                data-event="license_click"
-                data-event-location="hero"
-                class="whitespace-nowrap underline decoration-line underline-offset-4 hover:text-primary"
-                >Col. {SITE.licenseNumber}</a
-              >
-            </p>
-          </div>
+        </svg>
+        <div class="portrait">
+          <Image
+            alt="Maria Morales"
+            src={mariaHero}
+            widths={[360, 540, 744, 1080]}
+            sizes="(max-width:860px) 48vw, 430px"
+            priority
+          />
         </div>
-
-        <p class="eyebrow mt-6 text-base">{c.experience}</p>
-        <h1 class="text-[2.1rem] font-bold leading-[1.15] text-primary sm:text-5xl lg:text-[3.4rem]">{c.h1}</h1>
-        <p class="mt-4 max-w-[46ch] text-lg md:text-xl">{c.sub}</p>
-
-        <div class="mt-7 flex flex-col gap-3 sm:flex-row">
-          <a href={SITE.doctoralia} target="_blank" rel="noopener" data-event="booking_click" data-event-location="hero" class="btn-primary">
+      </figure>
+      <div class="person">
+        <strong>{c.hello}</strong>
+        <span>
+          {c.role}
+          <br />
+          <a
+            href={SITE.copc}
+            target="_blank"
+            rel="noopener"
+            data-event="license_click"
+            data-event-location="hero"
+            class="whitespace-nowrap underline decoration-line underline-offset-4 hover:text-primary"
+          >
+            Col. {SITE.licenseNumber}
+          </a>
+        </span>
+      </div>
+      <div class="actions">
+        <div class="acts">
+          <a
+            href={SITE.doctoralia}
+            target="_blank"
+            rel="noopener"
+            data-event="booking_click"
+            data-event-location="hero"
+            class="reserve"
+          >
             <Icon name="calendar" size={20} />
             {c.book}
           </a>
-          <a href={WHATSAPP_BY_LOCALE[locale]} target="_blank" rel="noopener" data-event="whatsapp_click" data-event-location="hero" class="btn-whatsapp">
+          <a
+            href={WHATSAPP_BY_LOCALE[locale]}
+            target="_blank"
+            rel="noopener"
+            data-event="whatsapp_click"
+            data-event-location="hero"
+            class="whats"
+          >
             <WhatsAppIcon size={20} class="text-[#128c4a]" />
             {c.whatsapp}
           </a>
         </div>
-        <p class="mt-4 text-base text-muted">
+        <p class="free">
           {c.doubts}{' '}
           <a
             href={FREE_CALL_BY_LOCALE[locale]}
@@ -228,124 +285,154 @@ const BLANK_GIF = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAE
             data-event="free_call_click"
             data-event-location="hero"
             class="font-semibold text-primary underline decoration-line underline-offset-4 hover:decoration-primary"
-            >{c.freeCall}</a
           >
+            {c.freeCall}
+          </a>
         </p>
-        <p class="mt-2 text-base text-muted">
+        <p class="free">
           {c.preferCall}{' '}
           <a
             href={SITE.phoneHref}
             data-event="phone_click"
             data-event-location="hero"
             class="whitespace-nowrap font-bold text-primary underline decoration-line underline-offset-4 hover:decoration-primary"
-            >{SITE.phoneLocal}</a
           >
+            {SITE.phoneLocal}
+          </a>
         </p>
 
-        <div class="mt-6 flex flex-wrap gap-2">
-          <Chip tone="sun" icon="location">{c.chips[3]}</Chip>
-          <Chip icon="online">{c.chips[0]}</Chip>
-          <Chip>{c.chips[1]}</Chip>
-          <Chip icon="self">{c.chips[5]}</Chip>
-          <Chip>{c.chips[2]}</Chip>
-          <Chip icon="couple">{c.chips[4]}</Chip>
+        <div class="fees">
+          <p>
+            <span>{c.chips[3]}</span>
+            <span>{c.chips[0]}</span>
+            <span>{c.chips[1]}</span>
+          </p>
+          <p>
+            <span>{c.chips[5]}</span>
+            <span>{c.chips[2]}</span>
+            <span>{c.chips[4]}</span>
+          </p>
         </div>
       </div>
-
-      <div class="relative mx-auto hidden w-full max-w-[540px] lg:block">
-        <div class="absolute -right-6 -top-6 h-40 w-40 rounded-full bg-sun/70" aria-hidden="true"></div>
-        <div class="absolute -bottom-6 -left-6 h-28 w-28 rounded-full bg-surface" aria-hidden="true"></div>
-        <picture class="relative block">
-          <source media="(max-width: 1023.98px)" srcset={BLANK_GIF} />
-          <source type="image/avif" srcset={heroAvif.srcSet.attribute} sizes="540px" />
-          <img
-            src={heroWebp.src}
-            srcset={heroWebp.srcSet.attribute}
-            sizes="540px"
-            width={heroWebp.attributes.width}
-            height={heroWebp.attributes.height}
-            alt={`${SITE.person}, ${c.role}`}
-            class="aspect-[4/5] w-full rounded-[2.5rem] object-cover shadow-primary"
-            loading="eager"
-            fetchpriority="high"
-            decoding="async"
-          />
-        </picture>
-      </div>
     </div>
+    <svg class="wave" viewBox="0 0 1440 85" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 50 C395 132 859 -38 1440 38 V90 H0Z" fill="#fff" />
+    </svg>
   </section>
-
-  <!-- Do you recognise yourself -->
-  <Wave from="var(--color-bg)" to="var(--color-surface)" />
-  <section class="bg-surface py-14 md:py-20" id="ayuda">
-    <div class="mx-auto w-[min(1120px,calc(100%-2rem))]">
-      <div class="max-w-[68ch]">
-        <h2 class="text-3xl font-bold text-primary md:text-4xl">{c.recogniseTitle}</h2>
-        <p class="mt-4"><Emphasis text={c.recogniseIntro} /></p>
-      </div>
-
-      <h3 class="mt-10 text-lg font-bold text-muted">{c.hardTitle}</h3>
-      <div class="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        {c.hard.map((card) => <ProblemCard href={to(card.key)} title={card.title} text={card.text} icon={card.icon} />)}
-      </div>
-
-      <h3 class="mt-12 text-lg font-bold text-muted">{c.growthTitle}</h3>
-      <p class="mt-3 max-w-[68ch]"><Emphasis text={c.growthIntro} /></p>
-      <div class="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        {c.growth.map((card) => <ProblemCard href={to(card.key)} title={card.title} text={card.text} icon={card.icon} />)}
-      </div>
-
-      <div class="mt-12">
-        <LifeStages locale={locale} tone="light" />
-      </div>
-
-      <p class="mt-10 max-w-[60ch] font-display text-xl font-semibold text-primary-strong">{c.closing}</p>
+  <section id="ayuda">
+    <h2>
+      {ca ? "T'hi reconeixes" : '¿Te reconoces'}{' '}
+      <i>
+        en <Ink>{ca ? "alguna cosa d'això" : 'algo de esto'}</Ink>?
+      </i>
+    </h2>
+    <p class="thought">{c.closing}</p>
+    <div class="choose" role="group" aria-label={ca ? 'Tria la teva situació' : 'Elige tu situación'}>
+      <button aria-pressed="true" aria-controls="reasons">
+        {ca ? 'Estic passant un mal moment' : 'Estoy pasando un mal momento'}
+      </button>
+      <button aria-pressed="false" aria-controls="reasons">
+        {ca ? 'Vull millorar alguna cosa' : 'Quiero mejorar algo'}
+      </button>
     </div>
+    <div id="reasons">
+      {[...c.hard, ...c.growth].map((card, index) => (
+        <a href={to(card.key)} class={`reason r${index % 4}`} style={`--j:${index % 4}`}>
+          <div class="picture" aria-hidden="true" data-square={index}></div>
+          <h3>
+            {card.title}
+            <Icon name="arrow" />
+          </h3>
+          <p>{card.text}</p>
+        </a>
+      ))}
+    </div>
+    <a class="testlink" href="#test">
+      {ca ? 'No sé per on començar' : 'No sé por dónde empezar'}
+      <Icon name="arrow" />
+    </a>
   </section>
-
-  <!-- How to start: right after the visitor has recognised themselves -->
-  <Wave from="var(--color-surface)" to="var(--color-bg)" flip />
   <section class="py-14 md:py-20" id="empezar">
     <div class="mx-auto w-[min(1120px,calc(100%-2rem))]">
-      <h2 class="text-3xl font-bold text-primary md:text-4xl">{c.stepsTitle}</h2>
+      <h2 class="text-3xl font-bold text-primary md:text-4xl">
+        {ca ? 'Començar' : 'Empezar'}{' '}
+        <i>
+          {ca ? 'és' : 'es'} <Ink>{ca ? 'senzill' : 'sencillo'}</Ink>
+        </i>
+      </h2>
       <p class="mt-3 text-muted">{c.stepsIntro}</p>
       <ol class="mt-8 grid gap-4 md:grid-cols-3">
-        {
-          c.steps.map((s, i) => {
-            // The first step offers a call, so the number is shown in figures
-            // and can be dialled from the text itself.
-            const [before, after] = s.text.split('{phone}');
-            return (
-              <li class="card">
-                <span class="grid h-9 w-9 place-items-center rounded-full bg-sun font-display font-bold text-ink">{i + 1}</span>
-                <p class="mt-4 font-display text-xl font-bold text-ink">{s.title}</p>
-                <p class="mt-2 text-muted">
-                  {before}
-                  {after !== undefined && (
-                    <>
-                      <a
-                        href={SITE.phoneHref}
-                        data-event="phone_click"
-                        data-event-location="home_steps"
-                        class="whitespace-nowrap font-bold text-primary underline decoration-line underline-offset-4 hover:decoration-primary"
-                      >
-                        {SITE.phoneLocal}
-                      </a>
-                      {after}
-                    </>
+        {c.steps.map((s, i) => {
+          // The first step offers a call, so the number is shown in figures
+          // and can be dialled from the text itself.
+          const [before, after] = s.text.split('{phone}');
+          return (
+            <li class="card">
+              <span class="num grid h-9 w-9 place-items-center rounded-full bg-sun font-display font-bold text-ink">
+                {i + 1}
+              </span>
+              <div class="step-crop" aria-hidden="true">
+                <div class={`stepart step${i + 1}`}>
+                  {i === 0 && (
+                    <svg aria-hidden="true" viewBox="0 0 360 360">
+                      <g text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif">
+                        <text x="180" y="71" font-size="16">
+                          {ca ? 'Trucant…' : 'Llamando…'}
+                        </text>
+                        <text x="180" y="107" font-size="19" font-weight="600">
+                          {SITE.phoneLocal.replaceAll(' ', '')}
+                        </text>
+                      </g>
+                      <circle cx="180" cy="254" r="22" fill="#e24d41" />
+                      <path
+                        fill="#fff"
+                        d="M167 255Q180 243 193 255L191 261L185 259L185 255Q180 253 175 255L175 259L169 261Z"
+                      />
+                    </svg>
                   )}
-                </p>
-              </li>
-            );
-          })
-        }
+                </div>
+              </div>
+              <p class="mt-4 font-display text-xl font-bold text-ink">{s.title}</p>
+              <p class="mt-2 text-muted">
+                {before}
+                {after !== undefined && (
+                  <>
+                    <a
+                      href={SITE.phoneHref}
+                      data-event="phone_click"
+                      data-event-location="home_steps"
+                      class="whitespace-nowrap font-bold text-primary underline decoration-line underline-offset-4 hover:decoration-primary"
+                    >
+                      {SITE.phoneLocal}
+                    </a>
+                    {after}
+                  </>
+                )}
+              </p>
+            </li>
+          );
+        })}
       </ol>
       <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-        <a href={SITE.doctoralia} target="_blank" rel="noopener" data-event="booking_click" data-event-location="home_steps" class="btn-primary">
+        <a
+          href={SITE.doctoralia}
+          target="_blank"
+          rel="noopener"
+          data-event="booking_click"
+          data-event-location="home_steps"
+          class="btn-primary"
+        >
           <Icon name="calendar" size={20} />
           {c.book}
         </a>
-        <a href={FREE_CALL_BY_LOCALE[locale]} target="_blank" rel="noopener" data-event="free_call_click" data-event-location="home_steps" class="btn-whatsapp">
+        <a
+          href={FREE_CALL_BY_LOCALE[locale]}
+          target="_blank"
+          rel="noopener"
+          data-event="free_call_click"
+          data-event-location="home_steps"
+          class="btn-whatsapp"
+        >
           <WhatsAppIcon size={20} class="text-[#128c4a]" />
           {c.stepsFreeCall}
         </a>
@@ -354,10 +441,14 @@ const BLANK_GIF = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAE
   </section>
 
   <!-- Orientation quiz -->
-  <Wave from="var(--color-bg)" to="var(--color-surface)" />
   <section class="bg-surface py-14 md:py-20" id="test">
     <div class="mx-auto w-[min(760px,calc(100%-2rem))]">
-      <h2 class="text-3xl font-bold text-primary md:text-4xl">{c.quizTitle}</h2>
+      <h2 class="text-3xl font-bold text-primary md:text-4xl">
+        {ca ? 'No saps per on' : '¿No sabes por dónde'}{' '}
+        <i>
+          <Ink>{ca ? 'començar' : 'empezar'}</Ink>?
+        </i>
+      </h2>
       <p class="mt-3 text-muted">{c.quizIntro}</p>
       <div class="mt-6">
         <OrientationQuiz locale={locale} />
@@ -365,24 +456,88 @@ const BLANK_GIF = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAE
     </div>
   </section>
 
-  <!-- Who I am -->
-  <Wave from="var(--color-surface)" to="var(--color-bg)" flip />
-  <section class="py-14 md:py-20">
-    <div class="mx-auto w-[min(820px,calc(100%-2rem))]">
-      <h2 class="text-3xl font-bold text-primary md:text-4xl">{c.whoTitle}</h2>
-      <p class="mt-4 max-w-[62ch]"><Emphasis text={c.who} /></p>
-      <div class="mt-5 flex flex-wrap gap-2">
-        {c.whoChips.map((chip) => <Chip>{chip}</Chip>)}
-      </div>
-      <a href={to('about')} class="btn-outline mt-6">{c.meet}</a>
+  <section id="maria">
+    <div class="story">
+      <h2>
+        {ca ? 'Qui' : 'Quién'}{' '}
+        <i>
+          <Ink>{ca ? 'soc' : 'soy'}</Ink>
+        </i>
+      </h2>
+      <p>
+        {ca
+          ? `Soc Maria Morales, psicòloga general sanitària, col·legiada a Barcelona (COPC ${SITE.licenseNumber}). Treballo des de la psicologia integradora.`
+          : `Soy Maria Morales, psicóloga general sanitaria, colegiada en Barcelona (COPC ${SITE.licenseNumber}). Trabajo desde la psicología integradora.`}
+      </p>
+      <blockquote>
+        {ca
+          ? "M'adapto a cada persona, a cada situació i a cada necessitat."
+          : 'Me adapto a cada persona, a cada situación y a cada necesidad.'}
+      </blockquote>
+      <p>
+        {ca
+          ? 'No tot funciona de la mateixa manera per a cada persona. Posarem sobre la taula què vols canviar i què et frena. Avançarem amb objectius concrets i al teu ritme.'
+          : 'No todo funciona de la misma manera en cada persona. Pondremos sobre la mesa qué quieres cambiar y qué te frena. Avanzaremos con objetivos concretos y a tu ritmo.'}
+      </p>
+      <a href={to('about')} class="btn-outline">
+        {c.meet}
+        <Icon name="arrow" />
+      </a>
+    </div>
+    <div class="education">
+      <h3>
+        {ca ? 'La meva' : 'Mi'}{' '}
+        <i>
+          <Ink>{ca ? 'formació' : 'formación'}</Ink>
+        </i>
+      </h3>
+      <ul class="training">
+        {about.degrees.map((d) => (
+          <li>
+            <strong>{d.title}</strong>
+            <span>{d.place}</span>
+          </li>
+        ))}
+      </ul>
+      <details>
+        <summary>
+          {about.complementaryTitle}
+          <span aria-hidden="true"></span>
+        </summary>
+        <ul class="training">
+          {COMPLEMENTARY.map((d) => (
+            <li>
+              <strong>{d.title}</strong>
+              <span>{d.place}</span>
+            </li>
+          ))}
+        </ul>
+      </details>
+      <details>
+        <summary>
+          {about.approachesTitle}
+          <span aria-hidden="true"></span>
+        </summary>
+        <ul class="training">
+          {about.approaches.map((d) => (
+            <li>
+              <strong>{d.title}</strong>
+              <span>{d.text}</span>
+            </li>
+          ))}
+        </ul>
+      </details>
     </div>
   </section>
-
   <!-- Reviews -->
-  <Wave from="var(--color-bg)" to="var(--color-surface)" />
   <section class="bg-surface py-14 md:py-20" id="opiniones">
     <div class="mx-auto w-[min(820px,calc(100%-2rem))]">
-      <h2 class="text-3xl font-bold text-primary md:text-4xl">{c.reviews}</h2>
+      <h2 class="text-3xl font-bold text-primary md:text-4xl">
+        {ca ? 'Opinions' : 'Opiniones'}{' '}
+        <i>
+          de <Ink>{ca ? 'pacients' : 'pacientes'}</Ink>
+        </i>
+      </h2>
       <div class="mt-6">
         <DoctoraliaBadge />
         <GoogleReviewsLink />
@@ -391,10 +546,11 @@ const BLANK_GIF = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAE
   </section>
 
   <!-- FAQ -->
-  <Wave from="var(--color-surface)" to="var(--color-bg)" flip />
   <section class="py-14 md:py-20" id="faq">
     <div class="mx-auto w-[min(820px,calc(100%-2rem))]">
-      <h2 class="text-3xl font-bold text-primary md:text-4xl">{c.faqTitle}</h2>
+      <h2 class="text-3xl font-bold text-primary md:text-4xl">
+        <Ink>{c.faqTitle}</Ink>
+      </h2>
       <div class="mt-6">
         <Faq items={[...c.faqs]} schema />
       </div>
@@ -406,3 +562,17 @@ const BLANK_GIF = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAE
 
   <CtaFinal />
 </Layout>
+<script>
+  import '../scripts/garden.js';
+  const choices = document.querySelectorAll<HTMLButtonElement>('.choose button');
+  const reasons = document.querySelectorAll<HTMLElement>('#reasons .reason');
+  reasons.forEach((reason, index) => { reason.inert = index >= 4; });
+  choices.forEach((choice, group) => {
+    choice.addEventListener('click', () => {
+      choices.forEach((button) => button.setAttribute('aria-pressed', String(button === choice)));
+      reasons.forEach((reason, index) => {
+        reason.inert = Math.floor(index / 4) !== group;
+      });
+    });
+  });
+</script>

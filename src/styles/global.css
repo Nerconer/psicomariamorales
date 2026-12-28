@@ -2,26 +2,16 @@
 @plugin '@tailwindcss/typography';
 
 @theme {
-  /* Maria's palette: purple #4c0273, lilac #cec2ff and gold #ebc000 on a
-     near-white ground. Names describe the role, not the colour, so a palette
-     change only touches these lines. Every text pair passes AA: primary on bg
-     13.1:1, white on primary 13.4:1, ink on bg 15.2:1, muted on bg 7:1, ink
-     on gold 9:1. Gold and lilac are never text on a light ground (1.7:1). */
-  --color-bg: #fffbfd;
-  /* A quarter of Maria's lilac over the ground, for tinted sections. */
-  --color-surface: #f3edfe;
-  --color-primary: #4c0273;
-  /* Hover and the closing band: the purple with 20% black. */
-  --color-primary-strong: #3d025c;
-  /* Halfway between the purple and the lilac. Decorative only (logo strokes,
-     list markers, halos): 4.5:1 is just short of AA for text. */
-  --color-accent: #8d62b9;
-  --color-line: #cec2ff;
-  /* Always with ink or purple text on top, never white. */
-  --color-sun: #ebc000;
-  --color-sun-strong: #d4ad00;
-  --color-ink: #2a1f35;
-  --color-muted: #5e5468;
+  --color-bg: #fff;
+  --color-surface: #faf4ef;
+  --color-primary: #50204d;
+  --color-primary-strong: #3e193d;
+  --color-accent: #94547b;
+  --color-line: #e4d7cc;
+  --color-sun: #ffb632;
+  --color-sun-strong: #ffca60;
+  --color-ink: #36201d;
+  --color-muted: #645456;
 
   /* Each blog category has its own colour: very desaturated pastels. Every
      background/text pair passes AA (lowest measured contrast: 5.75:1). */
@@ -92,12 +82,12 @@ h3 {
 }
 
 @utility btn {
-  @apply inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full px-7 py-3 text-base font-bold transition-colors duration-200;
+  @apply inline-flex min-h-12 items-center justify-center gap-2 text-center rounded-full px-7 py-3 text-base font-bold transition-colors duration-200;
 }
 
 @layer components {
   .btn-primary {
-    @apply btn bg-primary text-white hover:bg-primary-strong;
+    @apply btn bg-sun text-ink shadow-soft hover:bg-sun-strong;
   }
   .btn-outline {
     @apply btn border-[1.5px] border-primary text-primary hover:bg-primary hover:text-white;
@@ -138,7 +128,7 @@ h3 {
 
   /* Key phrase inside a paragraph (Emphasis.astro): semibold in the purple of
      the headings, with no underline or background. Links are the only purple
-     text with a lilac underline, so the two never look alike. */
+     text with an underline, so the two never look alike. */
   .emphasis {
     @apply font-semibold text-primary;
   }
@@ -164,51 +154,4 @@ h3 {
 /* Typography for posts and legal pages, in brand colours */
 .prose-brand {
   @apply prose prose-lg max-w-none text-ink prose-headings:font-display prose-headings:font-bold prose-headings:text-primary-strong prose-a:text-primary prose-strong:text-ink prose-blockquote:border-sun prose-blockquote:font-semibold prose-blockquote:text-primary-strong prose-li:marker:text-accent;
-}
-
-/* ── Scroll-reveal ─────────────────────────────────────────────
-   Soft entrance of sections and cards on scroll.
-   CSS only (Scroll-driven Animations API). @supports guarantees that
-   content is always visible in browsers without support (never hidden),
-   and prefers-reduced-motion is respected. */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    /* Longhands on purpose: the minifier (LightningCSS) merges the
-       `animation` shorthand with `animation-timeline` into an invalid value
-       that the browser drops. Do not turn this into a shorthand. */
-    .reveal {
-      animation-name: reveal-in;
-      animation-timing-function: linear;
-      animation-fill-mode: both;
-      animation-timeline: view();
-      animation-range: entry 2% cover 22%;
-    }
-    /* Variant with a soft sideways slide for columns */
-    .reveal-left { animation-name: reveal-left; }
-    .reveal-right { animation-name: reveal-right; }
-
-    /* On narrow screens there is no side margin to absorb the slide: the
-       translateX pushes the column out of the viewport and a horizontal scroll
-       appears with a white strip on the right. The vertical entrance is used
-       there instead, which does not overflow and looks the same at that size. */
-    @media (max-width: 768px) {
-      .reveal-left,
-      .reveal-right {
-        animation-name: reveal-in;
-      }
-    }
-  }
-
-  @keyframes reveal-in {
-    from { opacity: 0; transform: translateY(30px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes reveal-left {
-    from { opacity: 0; transform: translateX(-28px); }
-    to { opacity: 1; transform: translateX(0); }
-  }
-  @keyframes reveal-right {
-    from { opacity: 0; transform: translateX(28px); }
-    to { opacity: 1; transform: translateX(0); }
-  }
 }

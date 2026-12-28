@@ -10,7 +10,7 @@ const pick = (a) => a[Math.floor(rnd() * a.length)],
   PI = Math.PI;
 function stamp(w, h, draw) {
   const el = document.createElement('canvas'),
-    s = 3;
+    s = 1.5;
   el.width = w * s;
   el.height = h * s;
   const c = el.getContext('2d', { willReadFrequently: true });
@@ -222,7 +222,7 @@ function plant(canvas, flip) {
     branch('olive', -45, origin, 114, 344, 16, 1.07, 0.92);
   }
   function setup() {
-    let s = Math.min(devicePixelRatio || 1, 2.25);
+    let s = Math.min(devicePixelRatio || 1, 1.75);
     canvas.width = Math.max(1, Math.floor(canvas.clientWidth * s));
     canvas.height = Math.max(1, Math.floor(canvas.clientHeight * s));
     c.setTransform(((flip ? -1 : 1) * canvas.width) / W, 0, 0, canvas.height / H, flip ? canvas.width : 0, 0);
@@ -294,10 +294,9 @@ function resize() {
   margins.forEach((p) => p.setup());
   draw();
 }
-resize();
-update();
-new ResizeObserver(resize).observe(fernRight);
-window.addEventListener('resize', resize);
+const sizeObserver = new ResizeObserver(resize);
+sizeObserver.observe(fernRight);
+sizeObserver.observe(fernLeft);
 pref.addEventListener('change', () => {
   mode = pref.matches ? 0 : 1;
   draw();
@@ -306,5 +305,6 @@ pref.addEventListener('change', () => {
 new IntersectionObserver((es) => {
   seen = es[0].isIntersecting;
   update();
-}).observe(document.querySelector('.intro'));
+}).observe(fernRight);
 document.addEventListener('visibilitychange', update);
+export {};

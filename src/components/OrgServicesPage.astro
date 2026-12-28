@@ -41,10 +41,10 @@ const whatsapp = whatsappUrl(`Hola Maria, te escribo por: ${subject}.`);
     </div>
   </section>
 
-  <Wave from="var(--color-bg)" to="var(--color-primary-strong)" />
-  <section class="bg-primary-strong">
+  <Wave from="var(--color-bg)" to="var(--cream)" />
+  <section id="contacto">
     <div class="mx-auto w-[min(820px,calc(100%-2rem))] py-14 text-center md:py-16">
-      <h2 class="text-3xl font-bold text-white">Cuéntame qué necesitáis</h2>
+      <h2 class="text-3xl font-bold text-primary">Cuéntame qué necesitáis</h2>
       <div class="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
         <a href={mailto} data-event="email_click" data-event-location={location} class="btn-sun">
           <Icon name="mail" size={20} /> Escribir un email
@@ -55,5 +55,5 @@ const whatsapp = whatsappUrl(`Hola Maria, te escribo por: ${subject}.`);
       </div>
     </div>
   </section>
-  <Wave from="var(--color-primary-strong)" to="var(--color-surface)" flip />
+  <Wave from="var(--cream)" to="var(--color-surface)" flip />
 </Layout>

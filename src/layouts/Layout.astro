@@ -180,7 +180,7 @@ const businessSchema = {
     <title>{title} · {SITE.person}</title>
     <meta name="description" content={description} />
     <link rel="preload" href={jakartaLatin} as="font" type="font/woff2" crossorigin />
-    <link rel="canonical" href={canonical} />
+    {Astro.url.pathname !== '/404/' && <link rel="canonical" href={canonical} />}
     {
       alternates.map((a) => (
         <link rel="alternate" hreflang={LOCALES[a.locale].hreflang} href={new URL(a.path, Astro.site)} />
@@ -233,18 +233,20 @@ const businessSchema = {
     </main>
     <Footer />
 
-    <!-- Floating WhatsApp is separate from the phone and booking actions. -->
-    <a
-      href={WHATSAPP_BY_LOCALE[locale]}
-      target="_blank"
-      rel="noopener"
-      aria-label={t('cta.whatsappLong')}
-      data-event="whatsapp_click"
-      data-event-location="floating_button"
-      class="fixed bottom-5 right-5 z-50 hidden h-14 w-14 place-items-center rounded-full bg-[#128c4a] text-white shadow-lg transition-transform duration-200 hover:scale-105 md:grid"
-    >
-      <WhatsAppIcon size={28} />
-    </a>
+    <nav aria-label={t('cta.whatsappLong')}>
+      <!-- Floating WhatsApp is separate from the phone and booking actions. -->
+      <a
+        href={WHATSAPP_BY_LOCALE[locale]}
+        target="_blank"
+        rel="noopener"
+        aria-label={t('cta.whatsappLong')}
+        data-event="whatsapp_click"
+        data-event-location="floating_button"
+        class="fixed bottom-5 right-5 z-50 hidden h-14 w-14 place-items-center rounded-full bg-[#128c4a] text-white shadow-lg transition-transform duration-200 hover:scale-105 md:grid"
+      >
+        <WhatsAppIcon size={28} />
+      </a>
+    </nav>
     <MobileActionBar />
     <script>
       import "../scripts/transitions";

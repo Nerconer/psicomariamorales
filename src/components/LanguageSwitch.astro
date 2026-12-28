@@ -15,7 +15,7 @@ const t = useTranslations(locale);
 const versions = alternatesOf(Astro.url.pathname);
 const links = (Object.keys(LOCALES) as Locale[]).map((l) => {
   const version = versions.find((v) => v.locale === l);
-  return { locale: l, href: version?.path ?? (l === locale ? Astro.url.pathname : pathFor('home', l)), translated: Boolean(version) };
+  return { locale: l, href: version?.path ?? (l === locale && Astro.url.pathname !== '/404/' ? Astro.url.pathname : pathFor('home', l)), translated: Boolean(version) };
 });
 ---
 

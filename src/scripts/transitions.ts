@@ -30,3 +30,19 @@ if ('IntersectionObserver' in window) {
       .forEach((item) => contacts.observe(item));
   }
 }
+
+if ('IntersectionObserver' in window) {
+  const artwork = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.remove('defer-art');
+        artwork.unobserve(entry.target);
+      }
+    },
+    { rootMargin: '160px' }
+  );
+  document.querySelectorAll('.defer-art').forEach((item) => artwork.observe(item));
+} else {
+  document.querySelectorAll('.defer-art').forEach((item) => item.classList.remove('defer-art'));
+}

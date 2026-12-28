@@ -18,7 +18,7 @@ const SECURITY_HEADERS: Record<string, string> = {
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), interest-cohort=()',
 };
 
-const BLOCK_ALL_ROBOTS = 'User-agent: *\nDisallow: /\n';
+const DEVELOPMENT_ROBOTS = 'User-agent: *\nAllow: /\n';
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
@@ -31,7 +31,7 @@ export default {
     }
 
     if (!isProduction && url.pathname === '/robots.txt') {
-      return new Response(BLOCK_ALL_ROBOTS, {
+      return new Response(DEVELOPMENT_ROBOTS, {
         headers: { 'Content-Type': 'text/plain; charset=utf-8', 'X-Robots-Tag': 'noindex, nofollow' },
       });
     }

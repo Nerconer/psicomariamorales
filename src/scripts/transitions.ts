@@ -6,33 +6,68 @@ if ('IntersectionObserver' in window) {
     'main .card',
     'main .reason',
     'main article > p',
-    '#maria > div',
+    '#ayuda .thought',
+    '#ayuda .choose',
+    '#empezar h2 + p',
+    '#empezar ol + div',
+    '#test h2 + p',
+    '#maria .story > *',
+    '#maria .education > h3',
+    '#maria .education > .training > li',
+    '#opiniones h2 + div',
     'main .orientation-quiz',
     'main details',
     '#contacto > div',
     'main .prose-brand > p',
   ].join(', ');
 
-  const entrance = new IntersectionObserver((entries) => {
-    for (const { target, isIntersecting } of entries) {
-      if (!isIntersecting) continue;
-      entrance.unobserve(target);
-      if (motion.matches && !target.matches(':focus-within')) target.classList.add('entering');
+  // Wait until the leading edge is inside the screen, clear of the mobile bar.
+  const inset = Math.min(88, Math.round(innerHeight * 0.08));
+  const entrance = new IntersectionObserver(
+    (entries) => {
+      let order = 0;
+      for (const { target, isIntersecting, boundingClientRect } of entries) {
+        if (!isIntersecting && boundingClientRect.top >= 0) continue;
+        entrance.unobserve(target);
+        target.classList.remove('reveal-pending');
+        if (!isIntersecting || !motion.matches || target.matches(':focus-within, [inert]')) continue;
+
+        // Stagger blocks that enter together, with a short cap for fast scrolling.
+        if (target instanceof HTMLElement) {
+          target.style.setProperty('--reveal-delay', `${Math.min(order++, 3) * 90}ms`);
+          target.classList.add('entering');
+        }
+      }
+    },
+    { rootMargin: `0px 0px -${inset}px 0px` }
+  );
+
+  // Keep the first screen visible and avoid animating nested targets twice.
+  if (motion.matches) {
+    const belowFold = Array.from(document.querySelectorAll(targets)).filter(
+      (item) => !item.parentElement?.closest(targets) && item.getBoundingClientRect().top >= innerHeight
+    );
+    for (const item of belowFold) {
+      item.classList.add('reveal-pending');
+      entrance.observe(item);
     }
-  });
+  }
 
-  // Animate each block once, without translating its headings a second time.
-  document.querySelectorAll(targets).forEach((item) => {
-    if (item.parentElement?.closest(targets)) return;
-    if (item.getBoundingClientRect().top >= innerHeight) entrance.observe(item);
-  });
+  function finish(item: Element) {
+    entrance.unobserve(item);
+    item.classList.remove('reveal-pending', 'entering');
+    if (item instanceof HTMLElement) item.style.removeProperty('--reveal-delay');
+  }
 
-  // Keyboard focus should reveal content immediately and permanently.
   document.addEventListener('focusin', ({ target }) => {
-    if (target instanceof Element) target.closest('.entering')?.classList.remove('entering');
+    const item = target instanceof Element && target.closest('.reveal-pending, .entering');
+    if (item) finish(item);
   });
   document.addEventListener('animationend', ({ target, animationName }) => {
-    if (animationName === 'appear' && target instanceof Element) target.classList.remove('entering');
+    if (animationName === 'appear' && target instanceof Element) finish(target);
+  });
+  motion.addEventListener('change', () => {
+    document.querySelectorAll('.reveal-pending, .entering').forEach(finish);
   });
 
   if (bar) {

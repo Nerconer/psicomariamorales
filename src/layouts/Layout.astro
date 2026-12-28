@@ -187,7 +187,7 @@ const businessSchema = {
       ))
     }
     {defaultAlternate && <link rel="alternate" hreflang="x-default" href={new URL(defaultAlternate.path, Astro.site)} />}
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    {import.meta.env.PUBLIC_DEV_PREVIEW !== 'true' && <link rel="sitemap" href="/sitemap-index.xml" />}
 
     <meta property="og:site_name" content={SITE.person} />
     <meta property="og:title" content={title} />

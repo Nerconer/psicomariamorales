@@ -26,7 +26,7 @@ export default defineConfig({
     routing: { prefixDefaultLocale: false },
   },
   integrations: [
-    sitemap({
+    process.env.PUBLIC_DEV_PREVIEW !== 'true' && sitemap({
       // Alternate language links for pages listed in src/i18n/routes.ts.
       serialize(item) {
         const path = new URL(item.url).pathname;

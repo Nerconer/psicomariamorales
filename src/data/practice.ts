@@ -30,10 +30,10 @@ export const PRACTICE = {
 } as const;
 
 export const PRICES = {
-  firstSession: { amount: 35, minutes: 60 },
-  online: { amount: 40, minutes: 60 },
-  inPerson: { amount: 50, minutes: 60 },
-  couple: { amount: 70, minutes: 90 },
+  firstSession: { amount: 40, minutes: 60 },
+  online: { amount: 45, minutes: 60 },
+  inPerson: { amount: 55, minutes: 60 },
+  couple: { amount: 80, minutes: 90 },
 } as const;
 
 export const RATINGS = {

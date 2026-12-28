@@ -1,20 +1,39 @@
 const bar = document.querySelector('.quick-contact');
 if ('IntersectionObserver' in window) {
-  // Reveal only as an enhancement. Unobserved and printed content stays visible.
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  const targets = [
+    'main h2',
+    'main .card',
+    'main .reason',
+    'main article > p',
+    '#maria > div',
+    'main .orientation-quiz',
+    'main details',
+    '#contacto > div',
+    'main .prose-brand > p',
+  ].join(', ');
+
   const entrance = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      entry.target.classList.add('entering');
-      entrance.unobserve(entry.target);
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      entrance.unobserve(target);
+      if (motion.matches && !target.matches(':focus-within')) target.classList.add('entering');
     }
   });
-  document
-    .querySelectorAll(
-      'main h2, main .card, main .reason, main article > p, #maria > div, main .orientation-quiz, main details, #contacto > div, main .prose-brand > p'
-    )
-    .forEach((item) => {
-      if (item.getBoundingClientRect().top >= innerHeight) entrance.observe(item);
-    });
+
+  // Animate each block once, without translating its headings a second time.
+  document.querySelectorAll(targets).forEach((item) => {
+    if (item.parentElement?.closest(targets)) return;
+    if (item.getBoundingClientRect().top >= innerHeight) entrance.observe(item);
+  });
+
+  // Keyboard focus should reveal content immediately and permanently.
+  document.addEventListener('focusin', ({ target }) => {
+    if (target instanceof Element) target.closest('.entering')?.classList.remove('entering');
+  });
+  document.addEventListener('animationend', ({ target, animationName }) => {
+    if (animationName === 'appear' && target instanceof Element) target.classList.remove('entering');
+  });
 
   if (bar) {
     const visible = new Set<Element>();

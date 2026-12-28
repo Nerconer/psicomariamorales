@@ -1,0 +1,347 @@
+body > header {
+  background: white;
+  border-color: #ede4db;
+}
+body > header > div:first-child {
+  width: min(1220px, 94%);
+  padding-block: 15px;
+}
+body > header > div > a:first-child .font-display {
+  font:
+    600 27px/1.1 CG,
+    serif;
+  letter-spacing: -0.03em;
+}
+body > header > div > a:first-child span.text-muted {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+body > header > div > a:first-child {
+  gap: 9px;
+}
+body > header > div > a:first-child img {
+  width: 50px;
+  height: 50px;
+}
+body > header .btn-primary,
+body .reserve,
+body #empezar .btn-primary,
+body .btn-sun,
+body #test .btn-primary {
+  background: var(--gold);
+  color: #301708;
+  box-shadow: 0 6px 15px #ae590819;
+  border: 0;
+  gap: 12px;
+  font-weight: 750;
+  transition:
+    background 0.3s,
+    color 0.3s,
+    box-shadow 0.3s;
+}
+body .reserve:hover,
+body > header .btn-primary:hover,
+body #empezar .btn-primary:hover,
+body .btn-sun:hover,
+body #test .btn-primary:hover {
+  background: #ffcb54;
+  box-shadow: 0 7px 21px #ae590838;
+}
+body > header .btn-primary svg {
+  width: 18px;
+  height: 18px;
+}
+body [data-event-location='mobile_bar'] {
+  min-width: 0;
+}
+@media (min-width: 1024px) and (max-width: 1180px) {
+  body > header > div:first-child {
+    width: 97%;
+    gap: 6px;
+  }
+  body > header nav > details > summary,
+  body > header nav > a {
+    font-size: 14px;
+    padding-inline: 7px;
+  }
+  body > header .btn-primary {
+    padding-inline: 14px !important;
+    font-size: 14px;
+  }
+  body > header > div > a:first-child .font-display {
+    font-size: 24px;
+  }
+}
+@media (max-width: 860px) {
+  body > header > div:first-child {
+    padding-block: 11px;
+    width: 94%;
+    gap: 8px;
+  }
+  body > header > div > a:first-child .font-display {
+    font-size: 23px;
+  }
+  body > header > div > a:first-child img {
+    width: 43px;
+    height: 43px;
+  }
+}
+@media (max-width: 560px) {
+  body > header > div > a:first-child .font-display {
+    font-size: 22px;
+  }
+  body > header > div > a:first-child img {
+    width: 39px;
+    height: 39px;
+  }
+  body > header > div > a:first-child {
+    gap: 5px;
+  }
+  body > header > div > a:first-child span.text-muted {
+    font-size: 12px;
+  }
+}
+@media (max-width: 374px) {
+  body > header > div > a:first-child .font-display {
+    font-size: 19px;
+  }
+  body > header > div > a:first-child img {
+    width: 32px;
+    height: 32px;
+  }
+  body > header > div:first-child {
+    width: 96%;
+    gap: 4px;
+  }
+  body > header > div > div {
+    gap: 4px;
+  }
+}
+body [data-event-location='floating_button'] {
+  opacity: 1;
+  visibility: visible;
+  display: grid;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  background: #0b8042;
+}
+@media (max-width: 767px) {
+  body .quick-contact {
+    grid-template-columns: minmax(0, 1.13fr) minmax(0, 1fr);
+    right: 72px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+  body [data-event-location='floating_button'] {
+    right: 12px;
+    bottom: max(17px, env(safe-area-inset-bottom));
+    height: 52px;
+    width: 52px;
+  }
+  body [data-event-location='mobile_bar']:first-child {
+    display: none;
+  }
+}
+@media (max-width: 370px) {
+  body .quick-contact {
+    left: 6px;
+    right: 63px;
+    padding: 4px;
+    gap: 1px;
+  }
+  body [data-event-location='mobile_bar'] svg {
+    display: none;
+  }
+  body [data-event-location='mobile_bar'] {
+    font-size: 13px;
+  }
+  body [data-event-location='floating_button'] {
+    right: 7px;
+    width: 48px;
+    height: 48px;
+  }
+}
+@media (max-width: 375px) {
+  body .quick-contact a:last-child svg {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  body [data-event-location='floating_button'] {
+    box-shadow:
+      0 3px 18px #204a3340,
+      0 0 0 3px #ffffffdb;
+  }
+  body .quiz-option,
+  body #faq summary,
+  body #contacto a {
+    scroll-margin-bottom: 95px;
+  }
+}
+
+body #contacto h2 + p {
+  color: #493426;
+  margin-top: 27px;
+}
+body #contacto .btn-sun-outline {
+  color: var(--plum);
+  border: 1px solid #633858;
+  background: #fffcf739;
+}
+body #contacto .btn-sun-outline:hover {
+  background: #fffaf0;
+  border-color: var(--plum);
+}
+body #contacto [data-event='whatsapp_click'] svg {
+  color: #0a6c45;
+}
+body #contacto .btn-sun {
+  background: #ffb029;
+  box-shadow: 0 6px 15px #ae590822;
+}
+body #contacto .btn-sun:hover {
+  background: #ffc653;
+}
+@media (max-width: 767px) {
+  body #contacto h2 + p {
+    margin: 26px auto 0;
+    max-width: 32ch;
+    text-wrap: balance;
+  }
+}
+@font-face {
+  font-family: CG;
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/fonts/cormorant-garamond-latin-600-normal.woff2) format('woff2');
+}
+@font-face {
+  font-family: CG;
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/fonts/cormorant-garamond-latin-600-italic.woff2) format('woff2');
+}
+@font-face {
+  font-family: PFi;
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/fonts/playfair-display-latin-500-italic.woff2) format('woff2');
+}
+:root {
+  --wrap: min(1190px, 88%);
+  --choc: #371b15;
+  --orchid: #672c63;
+  --gold: #ffb632;
+  --plum: #50204d;
+  --cream: #ead6b9;
+  --move: cubic-bezier(0.17, 0.72, 0.28, 1);
+}
+body:not(.home) main :is(h1, h2):not(.text-lg),
+body #contacto h2 {
+  font:
+    600 clamp(2.1rem, 3.55vw, 3.5rem)/1.08 CG,
+    Georgia,
+    serif;
+  color: var(--plum);
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+body:not(.home) main h1:not(.text-lg),
+body #contacto h2 {
+  font-size: clamp(2.7rem, 5.25vw, 5rem);
+}
+body:not(.home) main :is(h1, h2):not(.text-lg)::after,
+body #contacto h2::after {
+  content: '';
+  display: block;
+  margin: 0.1em auto 0 0;
+  width: min(4em, 50%);
+  height: 0.19em;
+  background: #d69223;
+  clip-path: polygon(0 70%, 13% 41%, 40% 14%, 65% 12%, 85% 30%, 100% 58%, 99% 69%, 75% 48%, 54% 46%, 26% 63%, 1% 97%);
+}
+body:not(.home) main .text-center :is(h1, h2)::after,
+body:not(.home) main :is(h1, h2).text-center::after,
+body #contacto h2::after {
+  margin-inline: auto;
+}
+body #contacto {
+  background: var(--cream);
+}
+.quick-contact {
+  transition:
+    opacity 0.25s,
+    visibility 0.25s;
+}
+.quick-contact.quiet {
+  opacity: 0;
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(
+    button,
+    summary,
+    a[class*='btn-'],
+    a[hreflang],
+    a.card,
+    .testlink,
+    .reserve,
+    .whats,
+    [data-event-location='mobile_bar'],
+    [data-event-location='floating_button']
+  ):is(:hover, :focus-visible) {
+    animation: gleam 0.77s ease-in-out;
+  }
+  @keyframes gleam {
+    from,
+    to {
+      background-image: linear-gradient(
+        112deg,
+        transparent 37%,
+        #ffc76055 43%,
+        #fffc 49%,
+        #ffc76055 55%,
+        transparent 62%
+      );
+      background-size: 300% 100%;
+      background-repeat: no-repeat;
+    }
+    from {
+      background-position: 100% 0;
+    }
+    to {
+      background-position: 0% 0;
+    }
+  }
+  body:not(.home) img,
+  body > header img {
+    transition: scale 0.7s var(--move);
+  }
+  body:not(.home) img:hover,
+  body > header img:hover {
+    scale: 1.04;
+  }
+  .entering:not(:focus-within, :hover) {
+    animation: appear 0.72s var(--move) backwards;
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+      translate: 0 24px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

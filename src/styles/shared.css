@@ -238,7 +238,7 @@ body #contacto .btn-sun:hover {
   --cream: #ead6b9;
   --move: cubic-bezier(0.17, 0.72, 0.28, 1);
 }
-body:not(.home) main :is(h1, h2):not(.text-lg),
+body:not(.home) main :is(h1, h2):not(.text-lg, .text-xl, .text-white, .card h2),
 body #contacto h2 {
   font:
     600 clamp(2.1rem, 3.55vw, 3.5rem)/1.08 CG,
@@ -252,7 +252,7 @@ body:not(.home) main h1:not(.text-lg),
 body #contacto h2 {
   font-size: clamp(2.7rem, 5.25vw, 5rem);
 }
-body:not(.home) main :is(h1, h2):not(.text-lg)::after,
+body:not(.home) main :is(h1, h2):not(.text-lg, .text-xl, .text-white, .card h2)::after,
 body #contacto h2::after {
   content: '';
   display: block;
@@ -280,18 +280,18 @@ body #contacto {
   visibility: hidden;
 }
 @media (prefers-reduced-motion: no-preference) {
+  .whats {
+    --shine: rgb(25 164 98 / 28%);
+  }
   :is(
-    button,
-    summary,
-    a[class*='btn-'],
-    a[hreflang],
-    a.card,
-    .testlink,
     .reserve,
+    .btn-primary,
+    .btn-sun,
+    .testlink,
     .whats,
-    [data-event-location='mobile_bar'],
-    [data-event-location='floating_button']
-  ):is(:hover, :focus-visible) {
+    .choose button[aria-pressed='true'],
+    .quick-contact .bg-sun
+  ):hover {
     animation: gleam 0.77s ease-in-out;
   }
   @keyframes gleam {
@@ -300,9 +300,9 @@ body #contacto {
       background-image: linear-gradient(
         112deg,
         transparent 37%,
-        #ffc76055 43%,
-        #fffc 49%,
-        #ffc76055 55%,
+        var(--shine, #ffc76055) 43%,
+        var(--shine, #fffc) 49%,
+        var(--shine, #ffc76055) 55%,
         transparent 62%
       );
       background-size: 300% 100%;
@@ -343,5 +343,33 @@ body #contacto {
   *::after {
     transition: none !important;
     animation: none !important;
+  }
+}
+
+:is(.intro, .page-hero) {
+  --hills: var(--hills-large);
+}
+@media (max-width: 760px) {
+  :is(.intro, .page-hero) {
+    --hills: var(--hills-small);
+  }
+}
+body:has(#menu-toggle[aria-expanded='true']) :is(.quick-contact, [data-event-location='floating_button']) {
+  visibility: hidden;
+}
+
+body:not(.home) main article h1 {
+  font-size: clamp(2.25rem, 4vw, 3.75rem);
+}
+main [data-event='blog_list_click'] h2 {
+  font:
+    600 clamp(1.75rem, 2.2vw, 2rem)/1.12 CG,
+    Georgia,
+    serif;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 767px) {
+  html {
+    scroll-padding-bottom: 6rem;
   }
 }

@@ -84,6 +84,12 @@ const breadcrumbSchema = {
 ---
 
 <Layout title={post.data.seoTitle ?? post.data.title} description={post.data.description} ogType="article">
+  <Fragment slot="head">
+    <meta property="article:published_time" content={articleSchema.datePublished} />
+    <meta property="article:modified_time" content={articleSchema.dateModified} />
+    <meta property="article:author" content={authorUrl} />
+    <meta property="article:section" content={post.data.tag} />
+  </Fragment>
   <script is:inline type="application/ld+json" set:html={JSON.stringify(articleSchema).replaceAll('<', '\\u003c')} />
   <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema).replaceAll('<', '\\u003c')} />
   <article data-article={post.id}>

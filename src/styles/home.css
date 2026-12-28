@@ -22,7 +22,7 @@
   position: absolute;
   inset: auto 0 0;
   height: 100%;
-  background: url(/watercolor/hills.webp) bottom center/100% 100% no-repeat;
+  background: var(--hills) bottom center/100% 100% no-repeat;
   z-index: -1;
   pointer-events: none;
 }
@@ -1930,5 +1930,14 @@
   }
   .home #reasons .reason {
     grid-area: auto;
+  }
+}
+
+/* Defer decorative images outside the viewport, including the inactive group. */
+@media (scripting: enabled) {
+  .home #reasons .reason[inert] .picture,
+  .home #reasons .reason.defer-art .picture,
+  .home #empezar .card.defer-art .stepart {
+    background-image: none;
   }
 }

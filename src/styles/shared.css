@@ -323,7 +323,7 @@ body #contacto {
   body > header img:hover {
     scale: 1.04;
   }
-  .entering:not(:focus-within, :hover) {
+  .entering {
     animation: appear 0.72s var(--move) backwards;
   }
   @keyframes appear {

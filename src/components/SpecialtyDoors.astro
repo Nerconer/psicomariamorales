@@ -55,12 +55,12 @@ type Specialty = { id: string; title: string; text: string };
 // moving an item or changing a long description.
 type GroupKey = 'alert' | 'emotions' | 'self' | 'relationships' | 'stages' | 'past';
 const GROUPS: { key: GroupKey; art: string; ids: string[] }[] = [
-  { key: 'alert', art: 'anxiety', ids: ['ansiedad', 'intrusivos', 'estres', 'burnout', 'panico', 'tca'] },
-  { key: 'emotions', art: 'grief', ids: ['tristeza', 'regulacion', 'irritabilidad', 'evitacion', 'pantallas'] },
-  { key: 'self', art: 'confidence', ids: ['autoestima', 'perfeccionismo', 'bloqueos', 'control', 'sentido'] },
-  { key: 'relationships', art: 'couple', ids: ['dependencia', 'apego', 'soledad', 'familia', 'conflictos'] },
-  { key: 'stages', art: 'decisions', ids: ['crisis', 'perinatal', 'jovenes'] },
-  { key: 'past', art: 'trauma', ids: ['duelo', 'disociacion', 'victima', 'trauma'] },
+  { key: 'alert', art: 'tornado', ids: ['ansiedad', 'intrusivos', 'estres', 'burnout', 'panico', 'tca'] },
+  { key: 'emotions', art: 'burden', ids: ['tristeza', 'regulacion', 'irritabilidad', 'evitacion', 'pantallas'] },
+  { key: 'self', art: 'mirror', ids: ['autoestima', 'perfeccionismo', 'bloqueos', 'control', 'sentido'] },
+  { key: 'relationships', art: 'crowd', ids: ['dependencia', 'apego', 'soledad', 'familia', 'conflictos'] },
+  { key: 'stages', art: 'memory', ids: ['crisis', 'perinatal', 'jovenes'] },
+  { key: 'past', art: 'broken-heart', ids: ['duelo', 'disociacion', 'victima', 'trauma'] },
 ];
 
 // The ids are the anchors other pages link to, so they stay the same in both

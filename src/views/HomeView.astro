@@ -40,7 +40,7 @@ const COPY = {
     hello: 'Hola, soy Maria',
     role: SITE.role,
     h1: PAGE_TITLES.home.es,
-    sub: `A veces sabemos qué nos pasa y qué patrones repetimos, pero nos cuesta cambiar lo que hacemos o cómo nos sentimos. ${HOME_SUBTITLE.es}`,
+    sub: HOME_SUBTITLE.es,
     book: `Reservar primera sesión · ${first}`,
     whatsapp: 'Escríbeme por WhatsApp',
     doubts: '¿Tienes dudas?',
@@ -54,15 +54,32 @@ const COPY = {
       `Terapia de pareja · ${couple}`,
       `Adultos y adolescentes desde ${SITE.minimumAge} años`,
     ],
+    lead: 'Lo que te ocurre tiene una historia y comprenderla puede ser el inicio del cambio.',
     closing: [
-      'A lo largo de la vida aprendemos a protegernos. Quizá aprendiste a decir que sí para evitar conflictos y ahora te cuesta poner límites, incluso cuando necesitas descansar.',
-      'Lo que en su momento te ayudó a salir adelante hoy puede limitarte. En terapia te acompaño a reconocer esos patrones y a aprender otras formas de actuar que encajen mejor con tu presente y con lo que quieres para el futuro.',
+      'A lo largo de la vida aprendemos distintas formas de afrontar lo que nos sucede. Sin embargo, algunas de ellas pueden dejar de ayudarnos y generar ansiedad, inseguridad, dificultades en nuestras relaciones o malestar emocional.',
+      'En terapia, te acompaño a comprender lo que te ocurre, transformar aquello que te limita y encontrar nuevas formas de relacionarte contigo y con tu entorno.',
     ],
+    identify: '¿Con qué te identificas?',
+    processIntro: 'Un proceso personalizado, respetando tu ritmo, tu historia y tus necesidades.',
     process: [
-      'En las primeras sesiones exploramos tu historia. Hablamos de tu infancia y adolescencia, de tu familia, de tus amistades y de lo que te trae a consulta hoy.',
-      'A partir de ahí, planteamos hipótesis sobre lo que te pasa y acordamos qué quieres trabajar. Según tus objetivos, practicamos técnicas para regular las emociones y ayudar a tu sistema nervioso a volver a la calma.',
-      'La psicoeducación está presente durante todo el proceso. Te explico qué te puede estar pasando y para qué sirve cada técnica. Tú decides qué te funciona y qué no, y yo me adapto a lo que necesitas.',
+      {
+        title: 'Comprender tu historia',
+        text: 'En las primeras sesiones creamos un espacio seguro para conocerte, explorar tus experiencias, tus vínculos y comprender cómo influyen en tu bienestar actual.',
+      },
+      {
+        title: 'Definir el camino',
+        text: 'Identificamos los patrones que generan malestar y establecemos juntos los objetivos terapéuticos, dando sentido y dirección a tu proceso.',
+      },
+      {
+        title: 'Desarrollar nuevas herramientas',
+        text: 'Trabajamos con técnicas adaptadas a ti para gestionar tus emociones, favorecer la regulación de tu sistema nervioso y encontrar nuevas formas de afrontar tu día a día.',
+      },
+      {
+        title: 'Integrar el cambio',
+        text: 'Durante todo el proceso te ayudo a comprender qué te ocurre y por qué trabajamos cada técnica. Tú eres protagonista de tu proceso y yo adapto mi acompañamiento a lo que necesitas.',
+      },
     ],
+    processEnd: 'No se trata solo de sentirte mejor, sino de comprenderte y adquirir herramientas que te acompañen más allá de la terapia.',
     hard: [
       {
         title: 'Ansiedad',
@@ -130,7 +147,7 @@ const COPY = {
     hello: 'Hola, soc la Maria',
     role: SITE.roleCa,
     h1: PAGE_TITLES.home.ca,
-    sub: `De vegades sabem què ens passa i quins patrons repetim, però ens costa canviar el que fem o com ens sentim. ${HOME_SUBTITLE.ca}`,
+    sub: HOME_SUBTITLE.ca,
     book: `Reservar la primera sessió · ${first}`,
     whatsapp: 'Escriu-me per WhatsApp',
     doubts: 'Tens dubtes?',
@@ -144,15 +161,32 @@ const COPY = {
       `Teràpia de parella · ${couple}`,
       `Adults i adolescents des de ${SITE.minimumAge} anys`,
     ],
+    lead: 'El que et passa té una història i comprendre-la pot ser l’inici del canvi.',
     closing: [
-      'Al llarg de la vida aprenem a protegir-nos. Potser vas aprendre a dir que sí per evitar conflictes i ara et costa posar límits, fins i tot quan necessites descansar.',
-      'El que en el seu moment et va ajudar a tirar endavant avui et pot limitar. A teràpia t’acompanyo a reconèixer aquests patrons i a aprendre altres maneres d’actuar que encaixin millor amb el teu present i amb el que vols per al futur.',
+      'Al llarg de la vida aprenem diferents maneres d’afrontar el que ens passa. Tanmateix, algunes poden deixar d’ajudar-nos i generar ansietat, inseguretat, dificultats en les nostres relacions o malestar emocional.',
+      'A teràpia, t’acompanyo a comprendre què et passa, transformar allò que et limita i trobar noves maneres de relacionar-te amb tu i amb el teu entorn.',
     ],
+    identify: 'Amb què t’identifiques?',
+    processIntro: 'Un procés personalitzat que respecta el teu ritme, la teva història i les teves necessitats.',
     process: [
-      'A les primeres sessions explorem la teva història. Parlem de la teva infància i adolescència, de la família, de les amistats i del que et porta a consulta avui.',
-      'A partir d’aquí, plantegem hipòtesis sobre què et passa i acordem què vols treballar. Segons els teus objectius, practiquem tècniques per regular les emocions i ajudar el teu sistema nerviós a tornar a la calma.',
-      'La psicoeducació és present durant tot el procés. T’explico què et pot estar passant i per a què serveix cada tècnica. Tu decideixes què et funciona i què no, i jo m’adapto al que necessites.',
+      {
+        title: 'Comprendre la teva història',
+        text: 'A les primeres sessions creem un espai segur per conèixer-te, explorar les teves experiències i els teus vincles i comprendre com influeixen en el teu benestar actual.',
+      },
+      {
+        title: 'Definir el camí',
+        text: 'Identifiquem els patrons que generen malestar i establim conjuntament els objectius terapèutics per donar sentit i direcció al teu procés.',
+      },
+      {
+        title: 'Desenvolupar noves eines',
+        text: 'Treballem amb tècniques adaptades a tu per gestionar les emocions, afavorir la regulació del sistema nerviós i trobar noves maneres d’afrontar el dia a dia.',
+      },
+      {
+        title: 'Integrar el canvi',
+        text: 'Durant tot el procés t’ajudo a comprendre què et passa i per què treballem cada tècnica. Tu ets protagonista del teu procés i jo adapto el meu acompanyament al que necessites.',
+      },
     ],
+    processEnd: 'No es tracta només de sentir-te millor, sinó de comprendre’t i adquirir eines que t’acompanyin més enllà de la teràpia.',
     hard: [
       {
         title: 'Ansietat',
@@ -217,15 +251,19 @@ const c = COPY[locale];
 
 const ca = locale === 'ca';
 const about = ABOUT[locale];
+const [healthMaster, psychology, victimology, criminology] = about.degrees;
+const processArt = ['roots', 'path', 'ripples', 'bloom'];
 const [start, end] = c.h1.split('Barcelona');
 ---
 
 <Layout home title={c.metaTitle} description={c.description}>
   <section class="intro" style={landscape}>
-    <div aria-hidden="true" class="land"></div>
-    <canvas aria-hidden="true" class="garden" id="lavender"></canvas>
-    <canvas aria-hidden="true" class="garden" id="olive"></canvas>
     <div class="inside">
+      <div aria-hidden="true" class="scenery">
+        <div class="land"></div>
+        <canvas class="garden" id="lavender"></canvas>
+        <canvas class="garden" id="olive"></canvas>
+      </div>
       <div class="hello">
         <h1>
           {start}
@@ -344,7 +382,11 @@ const [start, end] = c.h1.split('Barcelona');
         en {ca ? "alguna cosa d'això" : 'algo de esto'}?
       </i>
     </h2>
-    <div class="thought space-y-3">{c.closing.map((paragraph) => <p>{paragraph}</p>)}</div>
+    <div class="thought space-y-4">
+      <p><strong>{c.lead}</strong></p>
+      {c.closing.map((paragraph) => <p>{paragraph}</p>)}
+      <p><strong>{c.identify}</strong></p>
+    </div>
     <div class="choose" role="group" aria-label={ca ? 'Tria la teva situació' : 'Elige tu situación'}>
       <button aria-pressed="true" aria-controls="reasons">
         {ca ? 'Estic passant un mal moment' : 'Estoy pasando un mal momento'}
@@ -518,14 +560,14 @@ const [start, end] = c.h1.split('Barcelona');
         </i>
       </h3>
       <ul class="training">
-        {about.degrees.map((d) => (
+        {[psychology, healthMaster].map((d) => (
           <li>
             <strong>{d.title}</strong>
             <span>{d.place}</span>
           </li>
         ))}
       </ul>
-      <details>
+      <details open>
         <summary>
           {about.complementaryTitle}
           <span aria-hidden="true"></span>
@@ -553,15 +595,46 @@ const [start, end] = c.h1.split('Barcelona');
           ))}
         </ul>
       </details>
+      <details>
+        <summary>
+          {ca ? 'Altres formacions' : 'Otras formaciones'}
+          <span aria-hidden="true"></span>
+        </summary>
+        <ul class="training">
+          {[criminology, victimology].map((d) => (
+            <li>
+              <strong>{d.title}</strong>
+              <span>{d.place}</span>
+            </li>
+          ))}
+        </ul>
+      </details>
     </div>
   </section>
-  <section id="proceso" class="mx-auto w-[min(820px,87%)] border-t border-line py-14 md:py-20">
-    <h2 class="text-center">
+  <section id="proceso" class="mx-auto w-[min(1120px,87%)] border-t border-line py-14 text-center md:py-20">
+    <h2>
       {ca ? 'Com és el procés' : '¿Cómo es el proceso'} <i>{ca ? 'terapèutic?' : 'terapéutico?'}</i>
     </h2>
-    <div class="mx-auto mt-8 max-w-[65ch] space-y-5 leading-relaxed text-ink md:text-lg">
-      {c.process.map((paragraph) => <p>{paragraph}</p>)}
-    </div>
+    <p class="mt-5 text-balance text-lg text-ink">{c.processIntro}</p>
+    <ol class="mt-10 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+      {c.process.map((stage, i) => (
+        <li class="mx-auto max-w-[36ch]">
+          <img
+            src={`/watercolor/${processArt[i]}.webp`}
+            alt=""
+            loading="lazy"
+            width="224"
+            height="224"
+            class="mx-auto w-48 motion-safe:transition-transform motion-safe:duration-500 motion-safe:hover:scale-105"
+          />
+          <h3 class="mt-4 text-balance font-display text-2xl font-bold leading-tight text-primary lg:min-h-[2.5em]">
+            0{i + 1}. {stage.title}
+          </h3>
+          <p class="mt-3 leading-relaxed text-ink">{stage.text}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="mx-auto mt-12 max-w-[60ch] text-balance text-lg text-primary"><strong>{c.processEnd}</strong></p>
   </section>
   <!-- Reviews -->
   <section class="bg-surface py-14 md:py-20" id="opiniones">

@@ -3,6 +3,9 @@
 import { Image } from 'astro:assets';
 import { landscape } from '../data/landscape';
 import SpecialtyDoors from '../components/SpecialtyDoors.astro';
+import Emphasis from '../components/ui/Emphasis.astro';
+import uoc from '../assets/brand/uoc.jpg';
+import unir from '../assets/brand/unir.png';
 import Ink from '../components/ui/Ink.astro';
 import { ABOUT, COMPLEMENTARY } from '../data/about';
 import '../styles/home.css';
@@ -58,7 +61,7 @@ const COPY = {
     lead: 'Lo que te ocurre tiene una historia y comprenderla puede ser el inicio del cambio.',
     closing: [
       'A lo largo de la vida aprendemos distintas formas de afrontar lo que nos sucede. Sin embargo, algunas de ellas pueden dejar de ayudarnos y generar ansiedad, inseguridad, dificultades en nuestras relaciones o malestar emocional.',
-      'En terapia, te acompaño a comprender lo que te ocurre, transformar aquello que te limita y encontrar nuevas formas de relacionarte contigo y con tu entorno.',
+      'En terapia, **te acompaño a comprender lo que te ocurre, transformar aquello que te limita** y encontrar nuevas formas de relacionarte contigo y con tu entorno.',
     ],
     identify: '¿Con qué te identificas?',
     processIntro: 'Un proceso personalizado, respetando tu ritmo, tu historia y tus necesidades.',
@@ -113,7 +116,7 @@ const COPY = {
     ],
     callMessage: `Hola Maria, me gustaría acordar una videollamada gratuita de ${SITE.freeCallMinutes} minutos.`,
     stepsFreeCall: 'Pedir videollamada gratuita',
-    faqTitle: 'Dudas',
+    faqTitle: 'Antes de reservar, resuelve tus dudas',
     faqs: [
       {
         q: '¿Puedo ir a terapia aunque esté bien?',
@@ -140,6 +143,18 @@ const COPY = {
         a: `Sí, a partir de ${SITE.minimumAge} años. También a adultos, online o en Barcelona.`,
       },
       { q: '¿En qué idioma son las sesiones?', a: 'En castellano o en catalán, como prefieras.' },
+      {
+        q: '¿La primera sesión me compromete a seguir?',
+        a: 'No. La primera sesión es un espacio para conocernos, valorar tus necesidades y decidir si te sientes a gusto. Tú decides si quieres continuar.',
+      },
+      {
+        q: '¿Qué pasa si no sé explicar bien lo que me ocurre?',
+        a: 'No necesitas tener las ideas claras ni saber por dónde empezar. Iremos explorando lo que te ocurre a tu ritmo, en un espacio de confianza y sin juicios.',
+      },
+      {
+        q: '¿Puedo cambiar o cancelar mi cita?',
+        a: `Sí, puedes cambiar o cancelar tu cita avisando con al menos ${SITE.cancellationHours} horas de antelación.`,
+      },
     ],
   },
   ca: {
@@ -166,7 +181,7 @@ const COPY = {
     lead: 'El que et passa té una història i comprendre-la pot ser l’inici del canvi.',
     closing: [
       'Al llarg de la vida aprenem diferents maneres d’afrontar el que ens passa. Tanmateix, algunes poden deixar d’ajudar-nos i generar ansietat, inseguretat, dificultats en les nostres relacions o malestar emocional.',
-      'A teràpia, t’acompanyo a comprendre què et passa, transformar allò que et limita i trobar noves maneres de relacionar-te amb tu i amb el teu entorn.',
+      'A teràpia, **t’acompanyo a comprendre què et passa, transformar allò que et limita** i trobar noves maneres de relacionar-te amb tu i amb el teu entorn.',
     ],
     identify: 'Amb què t’identifiques?',
     processIntro: 'Un procés personalitzat que respecta el teu ritme, la teva història i les teves necessitats.',
@@ -221,7 +236,7 @@ const COPY = {
     ],
     callMessage: `Hola Maria, m’agradaria acordar una videotrucada gratuïta de ${SITE.freeCallMinutes} minuts.`,
     stepsFreeCall: 'Demanar videotrucada gratuïta',
-    faqTitle: 'Dubtes',
+    faqTitle: 'Abans de reservar, resol els teus dubtes',
     faqs: [
       {
         q: 'Puc anar a teràpia encara que estigui bé?',
@@ -245,6 +260,18 @@ const COPY = {
       },
       { q: 'Atens adolescents?', a: `Sí, a partir de ${SITE.minimumAge} anys. També adults, en línia o a Barcelona.` },
       { q: 'En quina llengua són les sessions?', a: 'En català o en castellà, com prefereixis.' },
+      {
+        q: 'La primera sessió em compromet a continuar?',
+        a: 'No. La primera sessió és un espai per conèixer-nos, valorar les teves necessitats i decidir si t’hi sents a gust. Tu decideixes si vols continuar.',
+      },
+      {
+        q: 'Què passa si no sé explicar bé què em passa?',
+        a: 'No cal que tinguis les idees clares ni que sàpigues per on començar. Anirem explorant què et passa al teu ritme, en un espai de confiança i sense judicis.',
+      },
+      {
+        q: 'Puc canviar o cancel·lar la meva cita?',
+        a: `Sí, pots canviar o cancel·lar la teva cita si avises amb almenys ${SITE.cancellationHours} hores d’antelació.`,
+      },
     ],
   },
 } as const;
@@ -254,7 +281,11 @@ const c = COPY[locale];
 const ca = locale === 'ca';
 const about = ABOUT[locale];
 const [healthMaster, psychology, victimology, criminology] = about.degrees;
-const processArt = ['roots', 'path', 'ripples', 'bloom'];
+const qualifications = [
+  { ...psychology, logo: uoc },
+  { ...healthMaster, place: 'Universidad Internacional de La Rioja (UNIR)', logo: unir },
+];
+const processArt = ['roots', 'path', 'branches', 'bloom'];
 const [start, end] = c.h1.split('Barcelona');
 ---
 
@@ -387,7 +418,7 @@ const [start, end] = c.h1.split('Barcelona');
     </h2>
     <div class="thought space-y-4">
       <p><strong>{c.lead}</strong></p>
-      {c.closing.map((paragraph) => <p>{paragraph}</p>)}
+      {c.closing.map((paragraph) => <p><Emphasis text={paragraph} /></p>)}
       <p><strong>{c.identify}</strong></p>
     </div>
     <div class="choose" role="group" aria-label={ca ? 'Tria la teva situació' : 'Elige tu situación'}>
@@ -563,10 +594,13 @@ const [start, end] = c.h1.split('Barcelona');
         </i>
       </h3>
       <ul class="training">
-        {[psychology, healthMaster].map((d) => (
-          <li>
-            <strong>{d.title}</strong>
-            <span>{d.place}</span>
+        {qualifications.map((d) => (
+          <li class="flex flex-wrap items-center gap-3">
+            <div class="min-w-[min(100%,14rem)] flex-1">
+              <strong>{d.title}</strong>
+              <span>{d.place}</span>
+            </div>
+            <Image src={d.logo} alt="" width={300} class="w-32" />
           </li>
         ))}
       </ul>

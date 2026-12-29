@@ -46,6 +46,7 @@ const COPY = {
     doubts: '¿Tienes dudas?',
     preferCall: '¿Prefieres llamar?',
     freeCall: `Pide una videollamada gratuita de ${SITE.freeCallMinutes} minutos`,
+    experience: `Más de ${SITE.experienceYears} años de experiencia acompañando a personas`,
     chips: [
       `Online desde casa · ${online}`,
       `Sesiones de ${minutes} min`,
@@ -153,6 +154,7 @@ const COPY = {
     doubts: 'Tens dubtes?',
     preferCall: 'Prefereixes trucar?',
     freeCall: `Demana una videotrucada gratuïta de ${SITE.freeCallMinutes} minuts`,
+    experience: `Més de ${SITE.experienceYears} anys d’experiència acompanyant persones`,
     chips: [
       `En línia des de casa · ${online}`,
       `Sessions de ${minutes} min`,
@@ -369,6 +371,7 @@ const [start, end] = c.h1.split('Barcelona');
             <span>{c.chips[4]}</span>
           </p>
         </div>
+        <p class="mt-4 text-balance text-sm font-semibold text-primary max-[620px]:text-center">{c.experience}</p>
       </div>
     </div>
     <svg class="wave" viewBox="0 0 1440 85" preserveAspectRatio="none" aria-hidden="true">

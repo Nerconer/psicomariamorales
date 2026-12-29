@@ -2,6 +2,7 @@
 // Home page, shared by / and /ca/.
 import { Image } from 'astro:assets';
 import { landscape } from '../data/landscape';
+import SpecialtyDoors from '../components/SpecialtyDoors.astro';
 import Ink from '../components/ui/Ink.astro';
 import { ABOUT, COMPLEMENTARY } from '../data/about';
 import '../styles/home.css';
@@ -14,7 +15,7 @@ import OrientationQuiz from '../components/OrientationQuiz.astro';
 import Faq from '../components/ui/Faq.astro';
 import Icon from '../components/ui/Icon.astro';
 import WhatsAppIcon from '../components/ui/WhatsAppIcon.astro';
-import { SITE, INDIVIDUAL_MINUTES, PRICES, formatPrice, WHATSAPP_BY_LOCALE, FREE_CALL_BY_LOCALE } from '../consts';
+import { SITE, INDIVIDUAL_MINUTES, PRICES, formatPrice, WHATSAPP_BY_LOCALE, whatsappUrl } from '../consts';
 import { PAGE_TITLES, HOME_SUBTITLE } from '../data/page-titles';
 import type { Locale } from '../i18n/config';
 import { pathFor } from '../i18n/routes';
@@ -39,12 +40,12 @@ const COPY = {
     hello: 'Hola, soy Maria',
     role: SITE.role,
     h1: PAGE_TITLES.home.es,
-    sub: HOME_SUBTITLE.es,
+    sub: `A veces sabemos qué nos pasa y qué patrones repetimos, pero nos cuesta cambiar lo que hacemos o cómo nos sentimos. ${HOME_SUBTITLE.es}`,
     book: `Reservar primera sesión · ${first}`,
     whatsapp: 'Escríbeme por WhatsApp',
     doubts: '¿Tienes dudas?',
     preferCall: '¿Prefieres llamar?',
-    freeCall: `Pide una llamada gratuita de ${SITE.freeCallMinutes} minutos`,
+    freeCall: `Pide una videollamada gratuita de ${SITE.freeCallMinutes} minutos`,
     chips: [
       `Online desde casa · ${online}`,
       `Sesiones de ${minutes} min`,
@@ -53,8 +54,15 @@ const COPY = {
       `Terapia de pareja · ${couple}`,
       `Adultos y adolescentes desde ${SITE.minimumAge} años`,
     ],
-    closing:
-      'Si llevas tiempo pensando «no sé qué me pasa, pero no estoy bien», también es un motivo válido para pedir ayuda.',
+    closing: [
+      'A lo largo de la vida aprendemos a protegernos. Quizá aprendiste a decir que sí para evitar conflictos y ahora te cuesta poner límites, incluso cuando necesitas descansar.',
+      'Lo que en su momento te ayudó a salir adelante hoy puede limitarte. En terapia te acompaño a reconocer esos patrones y a aprender otras formas de actuar que encajen mejor con tu presente y con lo que quieres para el futuro.',
+    ],
+    process: [
+      'En las primeras sesiones exploramos tu historia. Hablamos de tu infancia y adolescencia, de tu familia, de tus amistades y de lo que te trae a consulta hoy.',
+      'A partir de ahí, planteamos hipótesis sobre lo que te pasa y acordamos qué quieres trabajar. Según tus objetivos, practicamos técnicas para regular las emociones y ayudar a tu sistema nervioso a volver a la calma.',
+      'La psicoeducación está presente durante todo el proceso. Te explico qué te puede estar pasando y para qué sirve cada técnica. Tú decides qué te funciona y qué no, y yo me adapto a lo que necesitas.',
+    ],
     hard: [
       {
         title: 'Ansiedad',
@@ -77,7 +85,7 @@ const COPY = {
     steps: [
       {
         title: 'Llamada gratuita o reserva directa',
-        text: `Si tienes dudas, pide una llamada gratuita de ${SITE.freeCallMinutes} minutos por WhatsApp o al {phone}. Si ya lo tienes claro, reserva directamente en Doctoralia.`,
+        text: `Si tienes dudas, podemos acordar una videollamada gratuita de ${SITE.freeCallMinutes} minutos por WhatsApp ({phone}) para ponernos cara y resolver tus dudas.`,
       },
       {
         title: `Primera sesión individual, ${first}`,
@@ -85,7 +93,8 @@ const COPY = {
       },
       { title: 'Seguimos a tu ritmo', text: 'Acordamos cada cuánto nos vemos y lo vamos revisando sobre la marcha.' },
     ],
-    stepsFreeCall: 'Pedir llamada gratuita',
+    callMessage: `Hola Maria, me gustaría acordar una videollamada gratuita de ${SITE.freeCallMinutes} minutos.`,
+    stepsFreeCall: 'Pedir videollamada gratuita',
     faqTitle: 'Dudas',
     faqs: [
       {
@@ -121,12 +130,12 @@ const COPY = {
     hello: 'Hola, soc la Maria',
     role: SITE.roleCa,
     h1: PAGE_TITLES.home.ca,
-    sub: HOME_SUBTITLE.ca,
+    sub: `De vegades sabem què ens passa i quins patrons repetim, però ens costa canviar el que fem o com ens sentim. ${HOME_SUBTITLE.ca}`,
     book: `Reservar la primera sessió · ${first}`,
     whatsapp: 'Escriu-me per WhatsApp',
     doubts: 'Tens dubtes?',
     preferCall: 'Prefereixes trucar?',
-    freeCall: `Demana una trucada gratuïta de ${SITE.freeCallMinutes} minuts`,
+    freeCall: `Demana una videotrucada gratuïta de ${SITE.freeCallMinutes} minuts`,
     chips: [
       `En línia des de casa · ${online}`,
       `Sessions de ${minutes} min`,
@@ -135,8 +144,15 @@ const COPY = {
       `Teràpia de parella · ${couple}`,
       `Adults i adolescents des de ${SITE.minimumAge} anys`,
     ],
-    closing:
-      'Si fa temps que penses «no sé què em passa, però no estic bé», també és un motiu vàlid per demanar ajuda.',
+    closing: [
+      'Al llarg de la vida aprenem a protegir-nos. Potser vas aprendre a dir que sí per evitar conflictes i ara et costa posar límits, fins i tot quan necessites descansar.',
+      'El que en el seu moment et va ajudar a tirar endavant avui et pot limitar. A teràpia t’acompanyo a reconèixer aquests patrons i a aprendre altres maneres d’actuar que encaixin millor amb el teu present i amb el que vols per al futur.',
+    ],
+    process: [
+      'A les primeres sessions explorem la teva història. Parlem de la teva infància i adolescència, de la família, de les amistats i del que et porta a consulta avui.',
+      'A partir d’aquí, plantegem hipòtesis sobre què et passa i acordem què vols treballar. Segons els teus objectius, practiquem tècniques per regular les emocions i ajudar el teu sistema nerviós a tornar a la calma.',
+      'La psicoeducació és present durant tot el procés. T’explico què et pot estar passant i per a què serveix cada tècnica. Tu decideixes què et funciona i què no, i jo m’adapto al que necessites.',
+    ],
     hard: [
       {
         title: 'Ansietat',
@@ -159,7 +175,7 @@ const COPY = {
     steps: [
       {
         title: 'Trucada gratuïta o reserva directa',
-        text: `Si tens dubtes, demana una trucada gratuïta de ${SITE.freeCallMinutes} minuts per WhatsApp o al {phone}. Si ja ho tens clar, reserva directament a Doctoralia.`,
+        text: `Si tens dubtes, podem acordar una videotrucada gratuïta de ${SITE.freeCallMinutes} minuts per WhatsApp ({phone}) per posar-nos cara i resoldre els teus dubtes.`,
       },
       {
         title: `Primera sessió individual, ${first}`,
@@ -167,7 +183,8 @@ const COPY = {
       },
       { title: 'Continuem al teu ritme', text: 'Acordem cada quan ens veiem i ho anem revisant sobre la marxa.' },
     ],
-    stepsFreeCall: 'Demanar trucada gratuïta',
+    callMessage: `Hola Maria, m’agradaria acordar una videotrucada gratuïta de ${SITE.freeCallMinutes} minuts.`,
+    stepsFreeCall: 'Demanar videotrucada gratuïta',
     faqTitle: 'Dubtes',
     faqs: [
       {
@@ -280,7 +297,7 @@ const [start, end] = c.h1.split('Barcelona');
         <p class="free">
           {c.doubts}{' '}
           <a
-            href={FREE_CALL_BY_LOCALE[locale]}
+            href={whatsappUrl(c.callMessage)}
             target="_blank"
             rel="noopener"
             data-event="free_call_click"
@@ -324,10 +341,10 @@ const [start, end] = c.h1.split('Barcelona');
     <h2>
       {ca ? "T'hi reconeixes" : '¿Te reconoces'}{' '}
       <i>
-        en <Ink>{ca ? "alguna cosa d'això" : 'algo de esto'}</Ink>?
+        en {ca ? "alguna cosa d'això" : 'algo de esto'}?
       </i>
     </h2>
-    <p class="thought">{c.closing}</p>
+    <div class="thought space-y-3">{c.closing.map((paragraph) => <p>{paragraph}</p>)}</div>
     <div class="choose" role="group" aria-label={ca ? 'Tria la teva situació' : 'Elige tu situación'}>
       <button aria-pressed="true" aria-controls="reasons">
         {ca ? 'Estic passant un mal moment' : 'Estoy pasando un mal momento'}
@@ -352,13 +369,21 @@ const [start, end] = c.h1.split('Barcelona');
       {ca ? 'No sé per on començar' : 'No sé por dónde empezar'}
       <Icon name="arrow" />
     </a>
+    <div class="mx-auto mt-14 max-w-[1120px]">
+      <h3 class="font-display text-3xl font-bold text-primary md:text-4xl">
+        {ca ? 'Potser et pot ajudar…' : 'Quizás te puede ayudar…'}
+      </h3>
+      <div class="text-left">
+        <SpecialtyDoors {locale} />
+      </div>
+    </div>
   </section>
   <section class="py-14 md:py-20" id="empezar">
     <div class="mx-auto w-[min(1120px,calc(100%-2rem))]">
       <h2 class="text-3xl font-bold text-primary md:text-4xl">
         {ca ? 'Començar' : 'Empezar'}{' '}
         <i>
-          {ca ? 'és' : 'es'} <Ink>{ca ? 'senzill' : 'sencillo'}</Ink>
+          {ca ? 'és' : 'es'} {ca ? 'senzill' : 'sencillo'}
         </i>
       </h2>
       <p class="mt-3 text-muted">{c.stepsIntro}</p>
@@ -427,7 +452,7 @@ const [start, end] = c.h1.split('Barcelona');
           {c.book}
         </a>
         <a
-          href={FREE_CALL_BY_LOCALE[locale]}
+          href={whatsappUrl(c.callMessage)}
           target="_blank"
           rel="noopener"
           data-event="free_call_click"
@@ -447,7 +472,7 @@ const [start, end] = c.h1.split('Barcelona');
       <h2 class="text-3xl font-bold text-primary md:text-4xl">
         {ca ? 'No saps per on' : '¿No sabes por dónde'}{' '}
         <i>
-          <Ink>{ca ? 'començar' : 'empezar'}</Ink>?
+          {ca ? 'començar' : 'empezar'}?
         </i>
       </h2>
       <p class="mt-3 text-muted">{c.quizIntro}</p>
@@ -462,7 +487,7 @@ const [start, end] = c.h1.split('Barcelona');
       <h2>
         {ca ? 'Qui' : 'Quién'}{' '}
         <i>
-          <Ink>{ca ? 'soc' : 'soy'}</Ink>
+          {ca ? 'soc' : 'soy'}
         </i>
       </h2>
       <p>
@@ -489,7 +514,7 @@ const [start, end] = c.h1.split('Barcelona');
       <h3>
         {ca ? 'La meva' : 'Mi'}{' '}
         <i>
-          <Ink>{ca ? 'formació' : 'formación'}</Ink>
+          {ca ? 'formació' : 'formación'}
         </i>
       </h3>
       <ul class="training">
@@ -530,13 +555,21 @@ const [start, end] = c.h1.split('Barcelona');
       </details>
     </div>
   </section>
+  <section id="proceso" class="mx-auto w-[min(820px,87%)] border-t border-line py-14 md:py-20">
+    <h2 class="text-center">
+      {ca ? 'Com és el procés' : '¿Cómo es el proceso'} <i>{ca ? 'terapèutic?' : 'terapéutico?'}</i>
+    </h2>
+    <div class="mx-auto mt-8 max-w-[65ch] space-y-5 leading-relaxed text-ink md:text-lg">
+      {c.process.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+  </section>
   <!-- Reviews -->
   <section class="bg-surface py-14 md:py-20" id="opiniones">
     <div class="mx-auto w-[min(820px,calc(100%-2rem))]">
       <h2 class="text-3xl font-bold text-primary md:text-4xl">
         {ca ? 'Opinions' : 'Opiniones'}{' '}
         <i>
-          de <Ink>{ca ? 'pacients' : 'pacientes'}</Ink>
+          de {ca ? 'pacients' : 'pacientes'}
         </i>
       </h2>
       <div class="mt-6">
@@ -550,7 +583,7 @@ const [start, end] = c.h1.split('Barcelona');
   <section class="py-14 md:py-20" id="faq">
     <div class="mx-auto w-[min(820px,calc(100%-2rem))]">
       <h2 class="text-3xl font-bold text-primary md:text-4xl">
-        <Ink>{c.faqTitle}</Ink>
+        {c.faqTitle}
       </h2>
       <div class="mt-6">
         <Faq items={[...c.faqs]} schema />

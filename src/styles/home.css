@@ -975,8 +975,7 @@
     serif;
   letter-spacing: -0.03em;
 }
-.home h1 i,
-.home #ayuda h2 span {
+.home h1 i {
   width: fit-content;
   position: relative;
   display: inline-block;
@@ -1603,24 +1602,12 @@
   bottom: -0.28em;
   height: 0.29em;
 }
-.home #ayuda h2 .ink > svg {
-  bottom: -0.2em;
-  height: 0.23em;
-}
-.home #empezar .ink > svg {
-  bottom: -0.085em;
-}
 .home #empezar h2 + p,
 .home #test h2 + p {
   margin-top: 27px;
 }
 .home #test h2 {
   text-wrap: balance;
-}
-.home #faq h2 .ink > svg {
-  left: 18%;
-  width: 80%;
-  bottom: -0.12em;
 }
 .home #faq h2 + div {
   margin-top: 38px;
@@ -1639,10 +1626,6 @@
 .home #maria .story h2 {
   margin-bottom: 36px;
   font-size: clamp(62px, 5.9vw, 88px);
-}
-.home #maria .story h2 .ink > svg {
-  bottom: -0.21em;
-  height: 0.19em;
 }
 .home #maria .story p {
   font-size: clamp(16px, 1.22vw, 18px);

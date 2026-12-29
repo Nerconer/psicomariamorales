@@ -252,21 +252,6 @@ body:not(.home) main h1:not(.text-lg),
 body #contacto h2 {
   font-size: clamp(2.7rem, 5.25vw, 5rem);
 }
-body:not(.home) main :is(h1, h2):not(.text-lg, .text-xl, .text-white, .card h2)::after,
-body #contacto h2::after {
-  content: '';
-  display: block;
-  margin: 0.1em auto 0 0;
-  width: min(4em, 50%);
-  height: 0.19em;
-  background: #d69223;
-  clip-path: polygon(0 70%, 13% 41%, 40% 14%, 65% 12%, 85% 30%, 100% 58%, 99% 69%, 75% 48%, 54% 46%, 26% 63%, 1% 97%);
-}
-body:not(.home) main .text-center :is(h1, h2)::after,
-body:not(.home) main :is(h1, h2).text-center::after,
-body #contacto h2::after {
-  margin-inline: auto;
-}
 body #contacto {
   background: var(--cream);
 }

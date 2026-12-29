@@ -15,6 +15,6 @@ export const PAGE_TITLES = {
 
 /** Subtitle of the home hero, also printed on every share image. */
 export const HOME_SUBTITLE: Record<Locale, string> = {
-  es: 'Te acompaño cuando algo pasa o cuando simplemente quieres mejorar.',
-  ca: "T'acompanyo quan passa alguna cosa o quan simplement vols millorar.",
+  es: 'Te ayudo a dar un paso más hacia el bienestar.',
+  ca: "T’ajudo a fer un pas més cap al benestar.",
 };

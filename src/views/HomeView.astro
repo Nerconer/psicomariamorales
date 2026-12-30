@@ -15,6 +15,7 @@ import DoctoraliaBadge from '../components/DoctoraliaBadge.astro';
 import SocialLinks from '../components/SocialLinks.astro';
 import GoogleReviewsLink from '../components/GoogleReviewsLink.astro';
 import OrientationQuiz from '../components/OrientationQuiz.astro';
+import Wave from '../components/Wave.astro';
 import Faq from '../components/ui/Faq.astro';
 import Icon from '../components/ui/Icon.astro';
 import WhatsAppIcon from '../components/ui/WhatsAppIcon.astro';
@@ -308,7 +309,7 @@ const [start, end] = c.h1.split('Barcelona');
             rel="noopener"
             data-event="whatsapp_click"
             data-event-location="hero"
-            class="whats"
+            class="whats btn-contact"
           >
             <WhatsAppIcon size={20} />
             {c.whatsapp}
@@ -459,15 +460,15 @@ const [start, end] = c.h1.split('Barcelona');
       </ol>
       <div class="mt-8 flex flex-col gap-3 sm:flex-row">
         <a
-          href={WHATSAPP_BY_LOCALE[locale]}
+          href={FREE_CALL_BY_LOCALE[locale]}
           target="_blank"
           rel="noopener"
-          data-event="whatsapp_click"
+          data-event="free_call_click"
           data-event-location="home_steps"
           class="btn-contact"
         >
           <WhatsAppIcon size={20} />
-          {c.whatsapp}
+          {c.freeCall}
         </a>
         <a
           href={SITE.doctoralia}
@@ -478,7 +479,7 @@ const [start, end] = c.h1.split('Barcelona');
           class="btn-outline"
         >
           <Icon name="calendar" size={20} />
-          {c.book}
+          {ca ? 'Reservar la primera sessió' : 'Reservar primera sesión'} · {first}
         </a>
       </div>
     </div>
@@ -500,6 +501,8 @@ const [start, end] = c.h1.split('Barcelona');
     </div>
   </section>
 
+  <Wave from="var(--color-bg)" to="var(--color-surface)" />
+  <div class="bg-surface">
   <section id="maria">
     <div class="story">
       <h2>
@@ -590,7 +593,9 @@ const [start, end] = c.h1.split('Barcelona');
       </details>
     </div>
   </section>
-  <section id="proceso" class="mx-auto w-[min(1120px,87%)] border-t border-line py-14 text-center md:py-20">
+  </div>
+  <Wave from="var(--color-surface)" to="var(--color-bg)" flip />
+  <section id="proceso" class="mx-auto w-[min(1120px,87%)] py-14 text-center md:py-20">
     <h2>
       {ca ? 'Com és el procés' : '¿Cómo es el proceso'} <i>{ca ? 'terapèutic?' : 'terapéutico?'}</i>
     </h2>
@@ -615,6 +620,7 @@ const [start, end] = c.h1.split('Barcelona');
     </ol>
     <p class="mx-auto mt-12 max-w-[60ch] text-balance text-lg text-primary"><strong>{c.processEnd}</strong></p>
   </section>
+  <Wave from="var(--color-bg)" to="var(--color-surface)" />
   <!-- Reviews -->
   <section class="bg-surface py-14 md:py-20" id="opiniones">
     <div class="mx-auto w-[min(820px,calc(100%-2rem))]">
@@ -631,7 +637,8 @@ const [start, end] = c.h1.split('Barcelona');
     </div>
   </section>
 
-  <section id="consultas" class="mx-auto w-[min(1120px,90%)] border-b border-line py-9 md:py-16">
+  <Wave from="var(--color-surface)" to="var(--color-bg)" flip />
+  <section id="consultas" class="mx-auto w-[min(1120px,90%)] py-9 md:py-16">
     <h2 class="text-3xl font-bold text-primary md:text-4xl">{ca ? 'On soc?' : '¿Dónde estoy?'}</h2>
     <div class="mt-6 grid gap-5 sm:gap-8 sm:grid-cols-[repeat(auto-fit,minmax(265px,1fr))]">
       {LOCATIONS.map(place => (
@@ -658,8 +665,9 @@ const [start, end] = c.h1.split('Barcelona');
     </div>
   </section>
 
+  <Wave from="var(--color-bg)" to="var(--color-surface)" />
   <!-- FAQ -->
-  <section class="py-14 md:py-20" id="faq">
+  <section class="bg-surface py-14 md:py-20" id="faq">
     <div class="mx-auto w-[min(820px,calc(100%-2rem))]">
       <h2 class="text-3xl font-bold text-primary md:text-4xl">
         {c.faqTitle}
@@ -676,7 +684,7 @@ const [start, end] = c.h1.split('Barcelona');
     </div>
   </section>
 
-  <CtaFinal />
+  <CtaFinal from="var(--color-surface)" />
 </Layout>
 <script>
   // Keep the topic buttons independent of the decorative canvas.

@@ -32,7 +32,7 @@ const linkClass = 'flex min-h-11 items-center text-muted hover:text-primary';
 
 <!-- Bottom padding on mobile leaves room for the fixed contact bar. -->
 <footer class="bg-surface pb-24 md:pb-0">
-  <div class="mx-auto grid w-[min(1120px,calc(100%-2rem))] gap-10 py-14 md:grid-cols-[1.3fr_1fr_1fr]">
+  <div class="mx-auto grid w-[min(1120px,calc(100%-2rem))] gap-10 py-14 md:grid-cols-[1fr_minmax(17rem,1fr)_0.7fr] lg:grid-cols-[1.3fr_1fr_1fr]">
     <div>
       <p class="font-display text-xl font-bold text-ink">{SITE.person}</p>
       <p class="text-muted">{role}</p>
@@ -70,7 +70,7 @@ const linkClass = 'flex min-h-11 items-center text-muted hover:text-primary';
       </a>
       <a class={`${linkClass} gap-2`} href={`mailto:${SITE.email}`} data-event="email_click" data-event-location="footer">
         <Icon name="mail" size={18} class="text-primary" />
-        {SITE.email}
+        <span class="wrap-anywhere">{SITE.email}</span>
       </a>
       <a
         class={`${linkClass} gap-2`}

@@ -195,7 +195,7 @@ const panelLinkClass = 'whitespace-nowrap rounded-xl px-3 py-2.5 font-semibold t
         <Icon name="calendar" size={20} />
         {t('cta.book')}
       </a>
-      <div class="grid grid-cols-2 gap-3">
+      <div class="grid gap-3 min-[360px]:grid-cols-2">
         <a
           href={WHATSAPP_BY_LOCALE[locale]}
           target="_blank"
@@ -237,6 +237,15 @@ const panelLinkClass = 'whitespace-nowrap rounded-xl px-3 py-2.5 font-semibold t
   const toggle = document.getElementById('menu-toggle');
   const menu = document.getElementById('mobile-menu');
   if (toggle && menu) {
+    const closeMenu = () => {
+      if (toggle.getAttribute('aria-expanded') === 'true') toggle.click();
+    };
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || toggle.getAttribute('aria-expanded') !== 'true') return;
+      closeMenu();
+      toggle.focus();
+    });
+    matchMedia('(min-width: 1024px)').addEventListener('change', closeMenu);
     toggle.addEventListener('click', () => {
       const open = menu.classList.toggle('hidden') === false;
       toggle.setAttribute('aria-expanded', String(open));

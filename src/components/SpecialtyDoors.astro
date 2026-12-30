@@ -6,30 +6,170 @@
 // so a long description does not leave a hole next to a short one, and the
 // panel is only as tall as its text.
 //
-// Every link stays in the HTML even when its panel is closed, because this is
-// the only page that links to most service pages. Which door someone opens
-// says how they feel, so it is never sent to analytics.
-import Icon, { type IconName } from './ui/Icon.astro';
+// Keep the selected topic private and out of analytics.
+import Icon from './ui/Icon.astro';
+import type { Locale } from '../i18n/config';
+import { pathFor, type RouteKey } from '../i18n/routes';
 
-export interface DoorItem {
-  /** Anchor other pages link to, such as the quiz results. */
-  id: string;
-  title: string;
-  text: string;
-  href?: string;
-}
+// Every specialty links to its own page.
+const LANDINGS: Record<string, RouteKey> = {
+  ansiedad: 'anxiety',
+  estres: 'stress',
+  burnout: 'stress',
+  autoestima: 'selfEsteem',
+  perfeccionismo: 'selfEsteem',
+  bloqueos: 'growth',
+  sentido: 'growth',
+  duelo: 'grief',
+  trauma: 'emdr',
+  victima: 'emdr',
+  panico: 'panic',
+  intrusivos: 'intrusive',
+  tristeza: 'sadness',
+  regulacion: 'emotionRegulation',
+  irritabilidad: 'irritability',
+  control: 'control',
+  conflictos: 'conflicts',
+  dependencia: 'dependency',
+  apego: 'attachment',
+  familia: 'family',
+  soledad: 'loneliness',
+  evitacion: 'avoidance',
+  pantallas: 'screens',
+  crisis: 'lifeCrisis',
+  jovenes: 'youth',
+  perinatal: 'perinatal',
+  disociacion: 'dissociation',
+  tca: 'eating',
+};
 
-export interface Door {
-  key: string;
-  icon: IconName;
-  title: string;
-  items: DoorItem[];
-}
+type Specialty = { id: string; title: string; text: string };
+
+// The specialties are shown in six groups, each one a "door" phrased the way a
+// visitor would say it, because many people do not know the name of what they
+// have. Anxiety comes first and trauma last, as Maria asked.
+//
+// The groups hold a similar amount of text, so no panel looks half empty next
+// to the others. Within a group, the order is the one that splits the items
+// into two columns of about the same height: check the panels on desktop after
+// moving an item or changing a long description.
+type GroupKey = 'alert' | 'emotions' | 'self' | 'relationships' | 'stages' | 'past';
+const GROUPS: { key: GroupKey; art: string; ids: string[] }[] = [
+  { key: 'alert', art: 'tornado', ids: ['ansiedad', 'intrusivos', 'estres', 'burnout', 'panico', 'tca'] },
+  { key: 'emotions', art: 'burden', ids: ['tristeza', 'regulacion', 'irritabilidad', 'evitacion', 'pantallas'] },
+  { key: 'self', art: 'mirror', ids: ['autoestima', 'perfeccionismo', 'bloqueos', 'control', 'sentido'] },
+  { key: 'relationships', art: 'crowd', ids: ['dependencia', 'apego', 'soledad', 'familia', 'conflictos'] },
+  { key: 'stages', art: 'stomach', ids: ['crisis', 'perinatal', 'jovenes'] },
+  { key: 'past', art: 'broken-heart', ids: ['duelo', 'disociacion', 'victima', 'trauma'] },
+];
+
+// The ids are the anchors other pages link to, so they stay the same in both
+// languages.
+const COPY: Record<Locale, { doors: Record<GroupKey, string>; specialties: Specialty[] }> = {
+  es: {
+    doors: {
+      alert: 'Mi cabeza no para',
+      emotions: 'Me cuesta llevar lo que siento',
+      self: 'Me exijo mucho o no sé qué quiero',
+      relationships: 'Me pesan las relaciones',
+      stages: 'Una etapa que lo remueve todo',
+      past: 'Algo que me pasó y sigue doliendo',
+    },
+    specialties: [
+      { id: 'ansiedad', title: 'Ansiedad', text: 'Insomnio, presión en el pecho, pensamientos constantes, obsesiones o rumiaciones.' },
+      { id: 'estres', title: 'Estrés', text: 'Cuando las exigencias superan durante mucho tiempo lo que puedes sostener.' },
+      { id: 'burnout', title: 'Burnout', text: 'El trabajo te ha dejado sin energía ni ganas.' },
+      { id: 'panico', title: 'Ataques de pánico', text: 'Un miedo intenso y repentino, con síntomas físicos que asustan.' },
+      { id: 'tca', title: 'Trastornos de la conducta alimentaria (TCA)', text: 'Cuando la comida, el cuerpo o el peso ocupan demasiado espacio en tu cabeza.' },
+      { id: 'intrusivos', title: 'Pensamientos intrusivos, obsesiones y compulsiones', text: 'Ideas o imágenes que aparecen sin querer y generan malestar. Pueden llevar a que repitas alguna acción para sentirte mejor.' },
+      { id: 'tristeza', title: 'Tristeza', text: 'Sentirme sin ganas, que todo me cueste, hasta las tareas más simples.' },
+      { id: 'autoestima', title: 'Autoestima', text: 'Te gustaría valorarte y tratarte bien.' },
+      { id: 'regulacion', title: 'Regulación emocional', text: 'Emociones tan intensas y desbordantes que cuesta entenderlas y manejarlas, generando malestar y acciones de regulación poco saludables (atracones, autolesiones, tricotilomanía, etc.).' },
+      { id: 'irritabilidad', title: 'Irritabilidad', text: 'Estar irascible, que todo te moleste.' },
+      { id: 'control', title: 'Necesidad de control', text: 'No poder ceder nunca el control, estar sobrepasado en todo, anticipar todo y estar irascible si algo no sale como esperaba.' },
+      { id: 'bloqueos', title: 'Bloqueos', text: 'A veces sabes lo que quieres cambiar, pero algo dentro de ti parece frenarte.' },
+      { id: 'conflictos', title: 'Gestión de conflictos', text: 'Sentir que no solucionas bien los conflictos en el trabajo, con profesores/as, con la familia, con amigos, etc.' },
+      { id: 'dependencia', title: 'Dependencia emocional', text: 'Cuando el miedo a perder una relación decide por ti.' },
+      { id: 'apego', title: 'Apego y límites', text: 'Te cuesta confiar, poner límites o mantener relaciones estables.' },
+      { id: 'familia', title: 'Relaciones familiares', text: 'Aceptar o modificar la vivencia de las relaciones familiares que generan malestar.' },
+      { id: 'soledad', title: 'Soledad y conexión', text: 'Soledad, dificultad para conectar con la gente o sentirte diferente.' },
+      { id: 'sentido', title: 'No saber quién soy o lo que quiero', text: 'No sabes cómo eres o lo que quieres. Te gustaría tener tu identidad y el sentido de vida más definido.' },
+      { id: 'evitacion', title: 'Evitación', text: 'Evadirse con el móvil, el deporte o cualquier cosa para evitar afrontar o conectar con el sufrimiento.' },
+      { id: 'pantallas', title: 'Abuso de pantallas', text: 'Notar que estoy muchas horas en el móvil, Netflix, videojuegos... hasta dejar de tener el control.' },
+      { id: 'crisis', title: 'Crisis vitales', text: 'Una separación, un cambio de trabajo, la maternidad o una enfermedad.' },
+      { id: 'jovenes', title: 'Acompañamiento adolescente/joven', text: 'De los 12 a los 25 años es una etapa de cambios, no solo sociales sino también de cambios biológicos. En esta etapa se puede necesitar acompañamiento en las diferentes dudas y cambios vitales.' },
+      { id: 'perinatal', title: 'Psicología perinatal', text: 'Preparación psicológica para el parto, posparto.' },
+      { id: 'duelo', title: 'Duelo', text: 'Una pérdida que duele y necesita su espacio.' },
+      { id: 'perfeccionismo', title: 'Perfeccionismo', text: 'Presión constante, miedo al error y la sensación de no llegar nunca.' },
+      { id: 'victima', title: 'Haber sido víctima', text: 'De abuso sexual infantil, abuso, conducta narcisista, etc.' },
+      { id: 'disociacion', title: 'Disociación', text: 'Estar presente físicamente, pero sentir que estás lejos de ti, como si vivieras en automático y te costara conectar con lo que sientes.' },
+      { id: 'trauma', title: 'Trauma', text: 'El trauma no siempre viene de algo extremo. A veces nace de años de críticas, abandono o relaciones inseguras.' },
+    ],
+  },
+  ca: {
+    doors: {
+      alert: "La meva ment no s'atura",
+      emotions: 'Em costa portar el que sento',
+      self: "M'exigeixo molt o no sé què vull",
+      relationships: 'Les relacions em pesen',
+      stages: 'Una etapa que ho remou tot',
+      past: 'Una cosa que em va passar i encara fa mal',
+    },
+    specialties: [
+      { id: 'ansiedad', title: 'Ansietat', text: 'Insomni, pressió al pit, pensaments constants, obsessions o rumiacions.' },
+      { id: 'estres', title: 'Estrès', text: 'Quan les exigències superen durant molt de temps el que pots sostenir.' },
+      { id: 'burnout', title: 'Burnout', text: "La feina t'ha deixat sense energia ni ganes." },
+      { id: 'panico', title: 'Atacs de pànic', text: 'Una por intensa i sobtada, amb símptomes físics que espanten.' },
+      { id: 'tca', title: 'Trastorns de la conducta alimentària (TCA)', text: 'Quan el menjar, el cos o el pes ocupen massa espai al teu cap.' },
+      { id: 'intrusivos', title: 'Pensaments intrusius, obsessions i compulsions', text: 'Idees o imatges que apareixen sense voler i generen malestar. Poden fer que repeteixis alguna acció per sentir-te millor.' },
+      { id: 'tristeza', title: 'Tristesa', text: 'Sentir-me sense ganes, que tot em costi, fins i tot les tasques més simples.' },
+      { id: 'autoestima', title: 'Autoestima', text: "T'agradaria valorar-te i tractar-te bé." },
+      { id: 'regulacion', title: 'Regulació emocional', text: 'Emocions tan intenses i desbordants que costa entendre-les i gestionar-les, i que generen malestar i accions de regulació poc saludables (afartaments, autolesions, tricotil·lomania, etc.).' },
+      { id: 'irritabilidad', title: 'Irritabilitat', text: 'Estar irascible, que tot et molesti.' },
+      { id: 'control', title: 'Necessitat de control', text: 'No poder cedir mai el control, estar sobrepassat en tot, anticipar-ho tot i estar irascible si alguna cosa no surt com esperava.' },
+      { id: 'bloqueos', title: 'Bloquejos', text: 'De vegades saps què vols canviar, però alguna cosa dins teu sembla frenar-te.' },
+      { id: 'conflictos', title: 'Gestió de conflictes', text: 'Sentir que no resols bé els conflictes a la feina, amb professors/es, amb la família, amb amics, etc.' },
+      { id: 'dependencia', title: 'Dependència emocional', text: 'Quan la por de perdre una relació decideix per tu.' },
+      { id: 'apego', title: 'Aferrament i límits', text: 'Et costa confiar, posar límits o mantenir relacions estables.' },
+      { id: 'familia', title: 'Relacions familiars', text: 'Acceptar o modificar la vivència de les relacions familiars que generen malestar.' },
+      { id: 'soledad', title: 'Solitud i connexió', text: 'Solitud, dificultat per connectar amb la gent o sentir-te diferent.' },
+      { id: 'sentido', title: 'No saber qui soc o què vull', text: "No saps com ets o què vols. T'agradaria tenir la teva identitat i el sentit de la vida més definits." },
+      { id: 'evitacion', title: 'Evitació', text: "Evadir-se amb el mòbil, l'esport o qualsevol cosa per evitar afrontar el patiment o connectar-hi." },
+      { id: 'pantallas', title: 'Abús de pantalles', text: 'Notar que estic moltes hores al mòbil, Netflix, videojocs... fins a deixar de tenir el control.' },
+      { id: 'crisis', title: 'Crisis vitals', text: 'Una separació, un canvi de feina, la maternitat o una malaltia.' },
+      { id: 'jovenes', title: 'Acompanyament adolescent/jove', text: 'Dels 12 als 25 anys és una etapa de canvis, no només socials sinó també biològics. En aquesta etapa es pot necessitar acompanyament en els diferents dubtes i canvis vitals.' },
+      { id: 'perinatal', title: 'Psicologia perinatal', text: 'Preparació psicològica per al part, postpart.' },
+      { id: 'duelo', title: 'Dol', text: 'Una pèrdua que fa mal i necessita el seu espai.' },
+      { id: 'perfeccionismo', title: 'Perfeccionisme', text: "Pressió constant, por a l'error i la sensació de no arribar mai." },
+      { id: 'victima', title: 'Haver estat víctima', text: "D'abús sexual infantil, abús, conducta narcisista, etc." },
+      { id: 'disociacion', title: 'Dissociació', text: 'Estar present físicament, però sentir que estàs lluny de tu, com si visquessis en automàtic i et costés connectar amb el que sents.' },
+      { id: 'trauma', title: 'Trauma', text: "El trauma no sempre ve d'una cosa extrema. De vegades neix d'anys de crítiques, abandonament o relacions insegures." },
+    ],
+  },
+};
 
 interface Props {
-  doors: Door[];
+  locale: Locale;
 }
-const { doors } = Astro.props;
+const { locale } = Astro.props;
+const c = COPY[locale];
+
+const byId = new Map(c.specialties.map((s) => [s.id, s]));
+const doors = GROUPS.map((g) => ({
+  key: g.key,
+  art: g.art,
+  title: c.doors[g.key],
+  items: g.ids.map((id) => {
+    const s = byId.get(id);
+    if (!s) throw new Error(`Specialty "${id}" is grouped but missing in ${locale}`);
+    return { ...s, href: LANDINGS[id] && pathFor(LANDINGS[id], locale) };
+  }),
+}));
+// A specialty left out of every group would silently disappear from the page.
+const grouped = new Set(GROUPS.flatMap((g) => g.ids));
+const ungrouped = c.specialties.filter((s) => !grouped.has(s.id)).map((s) => s.id);
+if (ungrouped.length) throw new Error(`Specialties without a group in ${locale}: ${ungrouped.join(', ')}`);
+
 ---
 
 <div class="mt-6 lg:grid lg:grid-cols-[minmax(0,25rem)_minmax(0,1fr)] lg:gap-x-6 lg:gap-y-2" data-doors>
@@ -43,9 +183,14 @@ const { doors } = Astro.props;
           aria-expanded="false"
           aria-controls={`door-${door.key}`}
         >
-          <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-surface text-primary" aria-hidden="true">
-            <Icon name={door.icon} />
-          </span>
+          <img
+            src={`/watercolor/${door.art}.webp`}
+            alt=""
+            width="72"
+            height="72"
+            loading="lazy"
+            class="size-14 shrink-0 rounded-xl object-cover motion-safe:transition-transform motion-safe:group-hover:scale-105 sm:size-18"
+          />
           <span class="min-w-0 flex-1">
             <span class="block font-display text-base font-bold text-ink group-aria-expanded:text-primary">{door.title}</span>
             <span class="line-clamp-2 text-sm text-muted lg:line-clamp-1">{door.items.map((item) => item.title).join(' · ')}</span>

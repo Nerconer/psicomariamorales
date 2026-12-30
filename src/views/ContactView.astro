@@ -8,7 +8,7 @@ import SocialLinks from '../components/SocialLinks.astro';
 import Faq from '../components/ui/Faq.astro';
 import Icon from '../components/ui/Icon.astro';
 import WhatsAppIcon from '../components/ui/WhatsAppIcon.astro';
-import { SITE, WHATSAPP_BY_LOCALE } from '../consts';
+import { LOCATIONS, SITE, WHATSAPP_BY_LOCALE } from '../consts';
 import { PAGE_TITLES } from '../data/page-titles';
 import type { Locale } from '../i18n/config';
 
@@ -26,7 +26,7 @@ const COPY = {
     lead: 'Escríbeme por WhatsApp o llámame. Te respondo lo antes posible.',
     call: 'Llamar',
     privacy: 'No hace falta que me cuentes nada personal por aquí. Con decirme qué día y qué horario te van bien es suficiente.',
-    practice: 'Consulta en Barcelona',
+    practice: 'Consulta en',
     maps: 'Abrir en Google Maps',
     online: '¿No estás en Barcelona? Las sesiones online funcionan igual, desde cualquier lugar.',
     faqs: [
@@ -44,7 +44,7 @@ const COPY = {
     lead: "Escriu-me per WhatsApp o truca'm. Et responc al més aviat possible.",
     call: 'Trucar',
     privacy: "No cal que m'expliquis res personal per aquí. N'hi ha prou de dir-me quin dia i quin horari et van bé.",
-    practice: 'Consulta a Barcelona',
+    practice: 'Consulta a',
     maps: 'Obrir a Google Maps',
     online: 'No ets a Barcelona? Les sessions en línia funcionen igual, des de qualsevol lloc.',
     faqs: [
@@ -97,25 +97,27 @@ const iconClass = 'grid h-12 w-12 shrink-0 place-items-center rounded-full bg-su
       <div class="space-y-4">
         <DoctoraliaEmbed mode="calendar" location="contact" />
 
-        <div class="card p-5!">
-          <h2 class="flex items-center gap-2 font-display text-lg font-bold">
-            <Icon name="location" class="text-primary" /> {COPY.practice}
-          </h2>
-          <p class="mt-2 text-muted">{SITE.address}</p>
-          <p class="mt-1 text-muted">{locale === 'ca' ? SITE.scheduleCa : SITE.schedule}</p>
-          <a
-            href={SITE.maps}
-            target="_blank"
-            rel="noopener"
-            data-event="map_click"
-            data-event-location="contact"
-            class="btn-outline mt-4 min-h-11! px-5! py-2!">{COPY.maps}</a
-          >
-          <p class="mt-4 flex items-start gap-2 text-muted">
-            <Icon name="online" class="mt-0.5 text-primary" />
-            <span>{COPY.online}</span>
-          </p>
-        </div>
+        {LOCATIONS.map(place => (
+          <div class="card p-5!">
+            <h2 class="flex items-center gap-2 font-display text-lg font-bold">
+              <Icon name="location" class="text-primary" /> {COPY.practice} {place.locality}
+            </h2>
+            <p class="mt-2 text-muted">{place.address}</p>
+            <p class="mt-1 text-muted">{locale === 'ca' ? SITE.scheduleCa : SITE.schedule}</p>
+            <a
+              href={place.maps}
+              target="_blank"
+              rel="noopener"
+              data-event="map_click"
+              data-event-location="contact"
+              class="btn-outline mt-4 min-h-11! px-5! py-2!">{COPY.maps}</a
+            >
+          </div>
+        ))}
+        <p class="mt-4 flex items-start gap-2 text-muted">
+          <Icon name="online" class="mt-0.5 text-primary" />
+          <span>{COPY.online}</span>
+        </p>
       </div>
     </div>
   </section>

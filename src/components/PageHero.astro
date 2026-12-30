@@ -1,5 +1,5 @@
 ---
-import Wave from './Wave.astro';
+import { landscape } from '../data/landscape';
 
 interface Props {
   eyebrow?: string;
@@ -9,11 +9,34 @@ interface Props {
 const { eyebrow, title, lead } = Astro.props;
 ---
 
-<section class="bg-surface">
+<section class="page-hero bg-surface" style={landscape}>
   <div class="mx-auto w-[min(820px,calc(100%-2rem))] pb-8 pt-12 text-center md:pb-12 md:pt-20">
     {eyebrow && <p class="eyebrow">{eyebrow}</p>}
     <h1 class="text-[2.1rem] font-bold leading-tight text-primary md:text-5xl">{title}</h1>
     {lead && <p class="mx-auto mt-4 max-w-[60ch] text-lg">{lead}</p>}
   </div>
 </section>
-<Wave from="var(--color-surface)" to="var(--color-bg)" />
+<style>
+  .page-hero {
+    position: relative;
+    isolation: isolate;
+    padding-bottom: clamp(4rem, 9vw, 9rem);
+  }
+  .page-hero::before {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: clamp(6rem, 14vw, 13rem);
+    z-index: -1;
+    background: var(--hills) center bottom / 100% 160% no-repeat;
+    mask-image: linear-gradient(transparent, black 80%);
+  }
+  .page-hero::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 -1px;
+    height: clamp(1.25rem, 4vw, 4rem);
+    background: var(--color-bg);
+    clip-path: ellipse(67% 93% at 66% 100%);
+  }
+</style>

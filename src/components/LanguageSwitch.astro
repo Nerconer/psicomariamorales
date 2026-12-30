@@ -15,7 +15,7 @@ const t = useTranslations(locale);
 const versions = alternatesOf(Astro.url.pathname);
 const links = (Object.keys(LOCALES) as Locale[]).map((l) => {
   const version = versions.find((v) => v.locale === l);
-  return { locale: l, href: version?.path ?? (l === locale ? Astro.url.pathname : pathFor('home', l)), translated: Boolean(version) };
+  return { locale: l, href: version?.path ?? (l === locale && Astro.url.pathname !== '/404/' ? Astro.url.pathname : pathFor('home', l)), translated: Boolean(version) };
 });
 ---
 
@@ -25,6 +25,7 @@ const links = (Object.keys(LOCALES) as Locale[]).map((l) => {
       <a
         href={l.href}
         hreflang={l.translated ? LOCALES[l.locale].htmlLang : undefined}
+        data-language={l.locale}
         lang={LOCALES[l.locale].htmlLang}
         aria-current={l.locale === locale ? 'true' : undefined}
         data-event={l.locale === locale ? undefined : 'language_switch'}

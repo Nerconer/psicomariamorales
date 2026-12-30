@@ -8,24 +8,22 @@ import Icon from '../../components/ui/Icon.astro';
 import WhatsAppIcon from '../../components/ui/WhatsAppIcon.astro';
 import { buildRelatedMap } from '../../lib/related';
 import { categoryBadgeClass } from '../../lib/categories';
-import { getPublishedPosts, getDraftSlugs, unlinkDrafts } from '../../lib/posts';
+import { getPublishedPosts, unlinkDrafts } from '../../lib/posts';
 import { SERVICES, serviceSlug } from '../../data/services';
 import { SITE } from '../../consts';
 import mariaPortrait from '../../assets/img/maria-portrait.jpg';
 
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();
+  const published = new Set(posts.map(post => post.id));
   const relatedMap = buildRelatedMap(posts);
   return posts.map((post) => ({
     params: { slug: post.id },
-    props: { post, related: relatedMap.get(post.id) ?? [] },
+    props: { post, html: unlinkDrafts(post.rendered?.html ?? '', published), related: relatedMap.get(post.id) ?? [] },
   }));
 }
 
-const { post, related } = Astro.props;
-// Markdown posts have no components, so their rendered HTML is used directly.
-const html = unlinkDrafts(post.rendered?.html ?? '', await getDraftSlugs());
-
+const { post, related, html } = Astro.props;
 const formatDate = (d: Date) =>
   d.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
 
@@ -86,8 +84,14 @@ const breadcrumbSchema = {
 ---
 
 <Layout title={post.data.seoTitle ?? post.data.title} description={post.data.description} ogType="article">
-  <script is:inline type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
-  <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  <Fragment slot="head">
+    <meta property="article:published_time" content={articleSchema.datePublished} />
+    <meta property="article:modified_time" content={articleSchema.dateModified} />
+    <meta property="article:author" content={authorUrl} />
+    <meta property="article:section" content={post.data.tag} />
+  </Fragment>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(articleSchema).replaceAll('<', '\\u003c')} />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema).replaceAll('<', '\\u003c')} />
   <article data-article={post.id}>
     <header class="bg-surface">
       <div class="mx-auto w-[min(760px,calc(100%-2rem))] py-10 md:py-16">

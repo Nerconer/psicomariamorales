@@ -6,19 +6,21 @@ import '@fontsource-variable/plus-jakarta-sans/index.css';
 // Preloaded so the text does not jump when the font arrives (layout shift).
 import jakartaLatin from '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url';
 import '../styles/global.css';
+import '../styles/shared.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Analytics from '../components/Analytics.astro';
 import { CSP_META } from '../csp';
 import MobileActionBar from '../components/MobileActionBar.astro';
 import WhatsAppIcon from '../components/ui/WhatsAppIcon.astro';
-import { SITE, PRICES, PRICE_RANGE } from '../consts';
+import { LOCATIONS, defaultLocation, SITE, WHATSAPP_BY_LOCALE, PRICES, PRICE_RANGE } from '../consts';
 import { OG_KEYS } from '../data/og';
 import { LOCALES, DEFAULT_LOCALE, localeFromPath } from '../i18n/config';
 import { alternatesOf, ROUTES } from '../i18n/routes';
 import { useTranslations } from '../i18n/ui';
 
 interface Props {
+  home?: boolean;
   title: string;
   description?: string;
   ogType?: string;
@@ -85,16 +87,15 @@ const businessSchema = {
   logo: new URL('/apple-touch-icon.png', Astro.site).href,
   telephone: SITE.phone,
   email: SITE.email,
-  address: {
+  address: LOCATIONS.length ? LOCATIONS.map(place => ({
     '@type': 'PostalAddress',
-    streetAddress: SITE.postalAddress.street,
-    postalCode: SITE.postalAddress.postalCode,
-    addressLocality: SITE.postalAddress.locality,
-    addressRegion: 'Barcelona',
+    streetAddress: place.street,
+    postalCode: place.postalCode,
+    addressLocality: place.locality,
     addressCountry: 'ES',
-  },
-  geo: { '@type': 'GeoCoordinates', ...SITE.geo },
-  hasMap: SITE.maps,
+  })) : undefined,
+  geo: defaultLocation ? { '@type': 'GeoCoordinates', ...SITE.geo } : undefined,
+  hasMap: LOCATIONS.length ? LOCATIONS.map(place => place.maps) : undefined,
   areaServed: [
     { '@type': 'City', name: 'Barcelona' },
     { '@type': 'Country', name: 'España' },
@@ -103,7 +104,7 @@ const businessSchema = {
   priceRange: PRICE_RANGE,
   currenciesAccepted: 'EUR',
   paymentAccepted: 'Efectivo, transferencia, Bizum',
-  sameAs: [SITE.doctoralia, SITE.linkedin, SITE.instagram, SITE.copc, SITE.maps],
+  sameAs: [SITE.doctoralia, SITE.linkedin, SITE.instagram, SITE.copc, ...LOCATIONS.map(place => place.maps)],
   founder: personSchema,
   makesOffer: [
     offer('Primera sesión de terapia individual', 'firstSession'),
@@ -134,6 +135,41 @@ const businessSchema = {
     <!-- Production runs on GitHub Pages, which cannot send headers. See src/csp.ts. -->
     <meta http-equiv="Content-Security-Policy" content={CSP_META} />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      (() => {
+        const key = 'preferredLanguage';
+        document.addEventListener('click', (event) => {
+          const link = event.target.closest('a[data-language]');
+          if (!link || event.defaultPrevented) return;
+          try {
+            localStorage.setItem(key, link.dataset.language);
+          } catch {
+            // Let visitors return to Spanish even when storage is blocked.
+            if (link.pathname === '/') link.search = '?lang=es';
+          }
+        });
+
+        if (location.pathname !== '/') return;
+        const url = new URL(location.href);
+        if (url.searchParams.get('lang') === 'es') {
+          url.searchParams.delete('lang');
+          history.replaceState(history.state, '', url);
+          return;
+        }
+
+        let preferred;
+        try {
+          preferred = localStorage.getItem(key);
+        } catch {
+          // Browser language is still available without storage.
+        }
+        const language = preferred === 'es' || preferred === 'ca' ? preferred : navigator.language;
+        if (/^ca(-|$)/i.test(language)) {
+          url.pathname = '/ca/';
+          location.replace(url);
+        }
+      })();
+    </script>
     <!-- The SVG switches to white and lilac on dark browser themes. The .ico,
          for browsers without SVG icons, has a light disc that reads on any
          background. Bump ?v= when they change: browsers cache icons for long. -->
@@ -144,14 +180,14 @@ const businessSchema = {
     <title>{title} · {SITE.person}</title>
     <meta name="description" content={description} />
     <link rel="preload" href={jakartaLatin} as="font" type="font/woff2" crossorigin />
-    <link rel="canonical" href={canonical} />
+    {Astro.url.pathname !== '/404/' && <link rel="canonical" href={canonical} />}
     {
       alternates.map((a) => (
         <link rel="alternate" hreflang={LOCALES[a.locale].hreflang} href={new URL(a.path, Astro.site)} />
       ))
     }
     {defaultAlternate && <link rel="alternate" hreflang="x-default" href={new URL(defaultAlternate.path, Astro.site)} />}
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    {import.meta.env.PUBLIC_DEV_PREVIEW !== 'true' && <link rel="sitemap" href="/sitemap-index.xml" />}
 
     <meta property="og:site_name" content={SITE.person} />
     <meta property="og:title" content={title} />
@@ -182,14 +218,14 @@ const businessSchema = {
       content={imageAlt}
     />
 
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(businessSchema)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(businessSchema).replaceAll('<', '\\u003c')} />
 
     <slot name="head" />
 
     <Analytics />
 
   </head>
-  <body>
+  <body class:list={[{ home: Astro.props.home }]}>
     <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:text-primary-strong focus:shadow-lg">{t('a11y.skip')}</a>
     <Header />
     <main id="contenido">
@@ -197,18 +233,23 @@ const businessSchema = {
     </main>
     <Footer />
 
-    <!-- Floating WhatsApp button (desktop). Mobile uses the action bar. -->
-    <a
-      href={SITE.whatsapp}
-      target="_blank"
-      rel="noopener"
-      aria-label={t('cta.whatsappLong')}
-      data-event="whatsapp_click"
-      data-event-location="floating_button"
-      class="fixed bottom-5 right-5 z-50 hidden h-14 w-14 place-items-center rounded-full bg-[#128c4a] text-white shadow-lg transition-transform duration-200 hover:scale-105 md:grid"
-    >
-      <WhatsAppIcon size={28} />
-    </a>
+    <nav aria-label={t('cta.whatsappLong')}>
+      <!-- Floating WhatsApp is separate from the phone and booking actions. -->
+      <a
+        href={WHATSAPP_BY_LOCALE[locale]}
+        target="_blank"
+        rel="noopener"
+        aria-label={t('cta.whatsappLong')}
+        data-event="whatsapp_click"
+        data-event-location="floating_button"
+        class="fixed bottom-5 right-5 z-50 hidden h-14 w-14 place-items-center rounded-full bg-[#128c4a] text-white shadow-lg transition-transform duration-200 hover:scale-105 md:grid"
+      >
+        <WhatsAppIcon size={28} />
+      </a>
+    </nav>
     <MobileActionBar />
+    <script>
+      import "../scripts/transitions";
+    </script>
   </body>
 </html>

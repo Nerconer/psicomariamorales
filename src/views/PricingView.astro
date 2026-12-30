@@ -6,7 +6,7 @@ import CtaFinal from '../components/CtaFinal.astro';
 import Wave from '../components/Wave.astro';
 import DoctoraliaEmbed from '../components/DoctoraliaEmbed.astro';
 import Icon from '../components/ui/Icon.astro';
-import { SITE, INDIVIDUAL_MINUTES, PRICES, formatPrice, FREE_CALL_BY_LOCALE } from '../consts';
+import { SITE, PAYMENT, INDIVIDUAL_MINUTES, PRICES, formatPrice, FREE_CALL_BY_LOCALE } from '../consts';
 import { PAGE_TITLES } from '../data/page-titles';
 import type { Locale } from '../i18n/config';
 
@@ -23,17 +23,16 @@ const COPY = {
     title: PAGE_TITLES.pricing.es,
     lead: `Las sesiones individuales duran ${INDIVIDUAL_MINUTES} minutos y las sesiones de pareja ${PRICES.couple.minutes} minutos.`,
     rates: [
-      { title: 'Primera sesión', key: 'firstSession', desc: 'Para conocernos y ver qué necesitas. Terapia individual, online o en Barcelona.', featured: true },
+      { title: 'Primera sesión individual', key: 'firstSession', desc: 'Para conocernos y ver qué necesitas. Terapia individual, online o en Barcelona.', featured: true },
       { title: 'Terapia online', key: 'online', desc: 'Por videollamada, desde donde estés.', featured: false },
       { title: 'Presencial', key: 'inPerson', desc: 'En la consulta de Barcelona.', featured: false },
       { title: 'Terapia de pareja', key: 'couple', desc: 'Para los dos, online o en Barcelona.', featured: false },
     ],
     book: 'Reservar',
     doubts: '¿Tienes dudas antes de reservar?',
-    freeCall: `Pide una llamada gratuita de ${SITE.freeCallMinutes} minutos`,
+    freeCall: `Pide una videollamada gratuita de ${SITE.freeCallMinutes} minutos`,
     calendarTitle: 'Consulta la disponibilidad',
     payTitle: 'Pago',
-    pay: 'Efectivo, transferencia o Bizum, al acabar la sesión.',
     cancelTitle: 'Cancelación',
     cancel: `Si no puedes venir, avísame con ${SITE.cancellationHours} horas de antelación y la cambiamos sin coste.`,
     review: 'Los precios se revisan una vez al año.',
@@ -44,17 +43,16 @@ const COPY = {
     title: PAGE_TITLES.pricing.ca,
     lead: `Les sessions individuals duren ${INDIVIDUAL_MINUTES} minuts i les sessions de parella, ${PRICES.couple.minutes} minuts.`,
     rates: [
-      { title: 'Primera sessió', key: 'firstSession', desc: 'Per conèixer-nos i veure què necessites. Teràpia individual, en línia o a Barcelona.', featured: true },
+      { title: 'Primera sessió individual', key: 'firstSession', desc: 'Per conèixer-nos i veure què necessites. Teràpia individual, en línia o a Barcelona.', featured: true },
       { title: 'Teràpia en línia', key: 'online', desc: "Per videotrucada, des d'on siguis.", featured: false },
       { title: 'Presencial', key: 'inPerson', desc: 'A la consulta de Barcelona.', featured: false },
       { title: 'Teràpia de parella', key: 'couple', desc: 'Per a tots dos, en línia o a Barcelona.', featured: false },
     ],
     book: 'Reservar',
     doubts: 'Tens dubtes abans de reservar?',
-    freeCall: `Demana una trucada gratuïta de ${SITE.freeCallMinutes} minuts`,
+    freeCall: `Demana una videotrucada gratuïta de ${SITE.freeCallMinutes} minuts`,
     calendarTitle: 'Consulta la disponibilitat',
     payTitle: 'Pagament',
-    pay: 'Efectiu, transferència o Bizum, en acabar la sessió.',
     cancelTitle: 'Cancel·lació',
     cancel: `Si no pots venir, avisa'm amb ${SITE.cancellationHours} hores d'antelació i la canviem sense cost.`,
     review: "Els preus es revisen un cop l'any.",
@@ -63,7 +61,7 @@ const COPY = {
   metaTitle: string; description: string; title: string; lead: string;
   rates: Array<{ title: string; key: keyof typeof PRICES; desc: string; featured: boolean }>;
   book: string; doubts: string; freeCall: string; calendarTitle: string;
-  payTitle: string; pay: string; cancelTitle: string; cancel: string; review: string;
+  payTitle: string; cancelTitle: string; cancel: string; review: string;
 };
 ---
 
@@ -135,7 +133,7 @@ const COPY = {
     <div class="mx-auto grid w-[min(1120px,calc(100%-2rem))] gap-4 md:grid-cols-2">
       <div class="card">
         <h2 class="flex items-center gap-2 text-xl font-bold text-primary"><Icon name="check" /> {COPY.payTitle}</h2>
-        <p class="mt-2 text-muted">{COPY.pay}</p>
+        <p class="mt-2 text-muted">{PAYMENT[locale]}</p>
       </div>
       <div class="card">
         <h2 class="flex items-center gap-2 text-xl font-bold text-primary"><Icon name="calendar" /> {COPY.cancelTitle}</h2>

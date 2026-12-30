@@ -1,8 +1,4 @@
 ---
-// Fixed bar on mobile with the three ways to get in touch, always one tap
-// away. The body keeps bottom padding so it never hides the end of the page.
-// The phone number is written out because many older visitors look for the
-// digits, not for an icon. WhatsApp keeps only its well-known icon.
 import { SITE, WHATSAPP_BY_LOCALE } from '../consts';
 import { localeFromPath } from '../i18n/config';
 import { useTranslations } from '../i18n/ui';
@@ -15,7 +11,7 @@ const t = useTranslations(locale);
 
 <nav
   aria-label={t('nav.quick')}
-  class="quick-contact fixed inset-x-3 bottom-3 z-50 grid grid-cols-[3rem_minmax(0,1.15fr)_minmax(0,1fr)] gap-1.5 rounded-full border border-line/50 bg-white p-1.5 shadow-[0_12px_32px_-12px_rgb(42_31_53/0.45)] md:hidden"
+  class="quick-contact fixed inset-x-3 bottom-3 z-50 grid grid-cols-[1.25fr_3rem_1fr] gap-1.5 rounded-full border border-line/50 bg-white p-1.5 shadow-[0_12px_32px_-12px_rgb(42_31_53/0.45)] md:hidden"
 >
   <a
     href={WHATSAPP_BY_LOCALE[locale]}
@@ -24,9 +20,9 @@ const t = useTranslations(locale);
     aria-label={t('cta.whatsappLong')}
     data-event="whatsapp_click"
     data-event-location="mobile_bar"
-    class="grid min-h-12 place-items-center rounded-full"
+    class="btn-contact px-1! text-sm!"
   >
-    <WhatsAppIcon size={24} class="text-[#128c4a]" />
+    <WhatsAppIcon size={20} /> {t('cta.whatsapp')}
   </a>
   <a
     href={SITE.phoneHref}
@@ -35,8 +31,7 @@ const t = useTranslations(locale);
     data-event-location="mobile_bar"
     class="flex min-h-12 items-center justify-center gap-1.5 whitespace-nowrap rounded-full text-[0.95rem] font-bold text-ink max-[359px]:text-sm"
   >
-    <Icon name="phone" size={18} class="text-primary max-[359px]:hidden" />
-    {SITE.phoneLocal}
+    <Icon name="phone" size={18} class="text-primary" />
   </a>
   <a
     href={SITE.doctoralia}
@@ -44,7 +39,7 @@ const t = useTranslations(locale);
     rel="noopener"
     data-event="booking_click"
     data-event-location="mobile_bar"
-    class="flex min-h-12 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-sun text-[0.95rem] font-bold text-ink max-[359px]:text-sm"
+    class="flex min-h-12 items-center justify-center gap-1.5 whitespace-nowrap rounded-full text-sm font-bold text-ink max-[359px]:text-sm"
   >
     <Icon name="calendar" size={18} class="max-[374px]:hidden" />
     {t('cta.book')}

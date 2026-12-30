@@ -86,6 +86,9 @@ h3 {
 }
 
 @layer components {
+  .btn-contact {
+    @apply btn bg-[#176348] text-white hover:bg-[#104a36];
+  }
   .btn-primary {
     @apply btn bg-sun text-ink shadow-soft hover:bg-sun-strong;
   }

@@ -118,10 +118,6 @@ const panelLinkClass = 'whitespace-nowrap rounded-xl px-3 py-2.5 font-semibold t
       </details>
     </nav>
 
-    <!-- The number is written out, not hidden behind a "call" button: many
-         older visitors look for the digits, and on a computer a tel: link
-         often does nothing. Here from md: below it the fixed bar at the
-         bottom shows it. -->
     <div class="flex shrink-0 items-center gap-2">
       <a
         href={SITE.phoneHref}
@@ -137,14 +133,14 @@ const panelLinkClass = 'whitespace-nowrap rounded-xl px-3 py-2.5 font-semibold t
       <LanguageSwitch />
 
       <a
-        href={SITE.doctoralia}
+        href={WHATSAPP_BY_LOCALE[locale]}
         target="_blank"
         rel="noopener"
-        data-event="booking_click"
+        data-event="whatsapp_click"
         data-event-location="header"
-        class="btn-primary ml-1 hidden min-h-11! px-5! py-2! lg:inline-flex"
+        class="btn-contact ml-1 hidden min-h-11! px-5! py-2! md:inline-flex"
       >
-        {t('cta.book')}
+        <WhatsAppIcon size={18} /> {t('cta.whatsapp')}
       </a>
 
       <button
@@ -185,27 +181,27 @@ const panelLinkClass = 'whitespace-nowrap rounded-xl px-3 py-2.5 font-semibold t
     }
     <div class="mt-5 grid gap-3">
       <a
-        href={SITE.doctoralia}
+        href={WHATSAPP_BY_LOCALE[locale]}
         target="_blank"
         rel="noopener"
-        data-event="booking_click"
+        data-event="whatsapp_click"
         data-event-location="mobile_menu"
-        class="btn-primary w-full"
+        class="btn-contact w-full px-4!"
       >
-        <Icon name="calendar" size={20} />
-        {t('cta.book')}
+        <WhatsAppIcon size={20} />
+        {t('cta.whatsappLong')}
       </a>
       <div class="grid gap-3 min-[360px]:grid-cols-2">
         <a
-          href={WHATSAPP_BY_LOCALE[locale]}
+          href={SITE.doctoralia}
           target="_blank"
           rel="noopener"
-          data-event="whatsapp_click"
+          data-event="booking_click"
           data-event-location="mobile_menu"
-          class="btn-whatsapp w-full px-4!"
+          class="btn-outline w-full px-3!"
         >
-          <WhatsAppIcon size={20} class="text-[#128c4a]" />
-          {t('cta.whatsapp')}
+          <Icon name="calendar" size={20} />
+          {t('cta.book')}
         </a>
         <a
           href={SITE.phoneHref}

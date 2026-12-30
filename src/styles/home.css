@@ -259,7 +259,8 @@
   margin: 48px auto 0;
   gap: 9px;
 }
-.home section {
+/* The document already offsets anchor targets below the sticky header. */
+.home section:not(#consultas) {
   scroll-margin-top: 82px;
 }
 .home #empezar {
@@ -309,22 +310,7 @@
 .home #empezar ol + div {
   justify-content: center;
   align-items: center;
-  gap: 32px;
-}
-.home #empezar .btn-primary {
-  white-space: normal;
-  height: auto;
-  padding: 16px 22px;
-  text-align: center;
-}
-.home #empezar .btn-whatsapp {
-  background: none;
-  color: #54285e;
-  border: 0;
-  padding: 0;
-  text-decoration: underline;
-  text-underline-offset: 5px;
-  box-shadow: none;
+  gap: 12px;
 }
 .home #test {
   text-align: center;
@@ -630,7 +616,7 @@
     order: 3;
   }
   .home .whats {
-    order: 2;
+    order: -1;
     margin: 5px 0 4px;
     line-height: 1.6;
   }
@@ -828,9 +814,6 @@
 .home #empezar .card p:first-of-type {
   font-size: clamp(24px, 2.06vw, 31px);
 }
-.home #empezar .btn-whatsapp svg {
-  color: #14884a;
-}
 .home #empezar .num {
   background: #fff;
   font:
@@ -969,9 +952,14 @@
   mix-blend-mode: multiply;
 }
 .home #lavender {
-  left: -2%;
+  left: -5%;
   height: clamp(150px, 18vw, 315px);
   width: min(14vw, 245px);
+}
+@media (min-width: 861px) {
+  .home #lavender {
+    mask-image: linear-gradient(to right, black 60%, transparent 79%);
+  }
 }
 .home #olive {
   right: -1.6%;
@@ -1017,16 +1005,25 @@
   margin: 0;
 }
 .home .acts .whats {
-  color: #1f513e;
-  background: #ffffffbf;
-  border: 1.3px solid #478675;
-  transition:
-    background 0.25s,
-    border-color 0.25s;
+  background: #176348;
+  color: white;
 }
 .home .acts .whats:hover {
-  background: #e8f4e8;
-  border-color: #1b6047;
+  background: #104a36;
+}
+.home .acts .reserve {
+  color: var(--plum);
+  background: #ffffffbf;
+  border: 1px solid #86587c;
+}
+.home .acts .reserve:hover {
+  background: #fff;
+}
+.home .fees a {
+  color: var(--plum);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 650;
 }
 .home .free {
   margin: 18px 0 0;
@@ -1189,7 +1186,7 @@
     font-size: 12px;
   }
   .home #lavender {
-    left: -3%;
+    left: -6%;
   }
 }
 @media (min-width: 861px) and (max-width: 1000px) {

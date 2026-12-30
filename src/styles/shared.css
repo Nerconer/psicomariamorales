@@ -112,14 +112,9 @@ body [data-event-location='mobile_bar'] {
     gap: 4px;
   }
 }
-@media (max-width: 370px) {
-  body .quick-contact {
-    inset-inline: 5px;
-    gap: 2px;
-    padding: 4px;
-  }
-  body .quick-contact a:last-child svg {
-    display: none;
+@media (max-width: 767px) {
+  .quick-contact {
+    inset-inline: 12px;
   }
 }
 @media (max-width: 767px) {
@@ -211,22 +206,37 @@ body #contacto {
     opacity 0.25s,
     visibility 0.25s;
 }
-.quick-contact.quiet {
-  opacity: 0;
-  visibility: hidden;
+.scroll-book,
+body:not(.show-booking) .quick-contact,
+.show-booking header [data-event-location="header"].btn-contact {
+  display: none;
+}
+@media (min-width: 768px) {
+  .show-booking .scroll-book {
+    display: inline-flex;
+    white-space: nowrap;
+  }
+}
+body .intro .acts .whats {
+  color: #102e21;
+}
+body a[data-event="booking_click"]:is([class*="btn-"], .reserve, [data-event-location="mobile_bar"]) {
+  background-color: var(--color-booking);
+  border-color: transparent;
+  color: #392410;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .whats {
-    --shine: rgb(25 164 98 / 28%);
+  body a[data-event="booking_click"]:is(:hover, :focus-visible, :active),
+  .entering a[data-event="booking_click"],
+  .show-booking .scroll-book,
+  .show-booking .quick-contact [data-event="booking_click"] {
+    animation: gleam 0.85s ease-in-out;
   }
   :is(
-    .reserve,
     .btn-primary,
     .btn-sun,
     .testlink,
-    .whats,
-    .choose button[aria-pressed='true'],
-    .quick-contact .btn-contact
+    .choose button[aria-pressed='true']
   ):hover {
     animation: gleam 0.77s ease-in-out;
   }

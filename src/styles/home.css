@@ -1004,21 +1004,6 @@
   width: 20px;
   margin: 0;
 }
-.home .acts .whats {
-  background: #176348;
-  color: white;
-}
-.home .acts .whats:hover {
-  background: #104a36;
-}
-.home .acts .reserve {
-  color: var(--plum);
-  background: #ffffffbf;
-  border: 1px solid #86587c;
-}
-.home .acts .reserve:hover {
-  background: #fff;
-}
 .home .fees a {
   color: var(--plum);
   text-decoration: underline;

@@ -19,6 +19,11 @@ if ('IntersectionObserver' in window) {
     '#maria .education > h3',
     '#maria .education > .training > li',
     '#opiniones h2 + div',
+    '#consultas h2 + div > div',
+    '#faq h2 + div + a',
+    '#maria .education > p',
+    '#ayuda .testlink',
+    '#faq .mt-10',
     'main .orientation-quiz',
     'main details',
     '#contacto > div',
@@ -26,7 +31,8 @@ if ('IntersectionObserver' in window) {
   ].join(', ');
 
   // Wait until the leading edge is inside the screen, clear of the mobile bar.
-  const inset = Math.min(88, Math.round(innerHeight * 0.08));
+  const mobile = innerWidth < 768
+  const inset = mobile ? 96 : Math.min(88, Math.round(innerHeight * 0.08));
   const entrance = new IntersectionObserver(
     (entries) => {
       let order = 0;
@@ -38,7 +44,7 @@ if ('IntersectionObserver' in window) {
 
         // Stagger blocks that enter together, with a short cap for fast scrolling.
         if (target instanceof HTMLElement) {
-          target.style.setProperty('--reveal-delay', `${Math.min(order++, 3) * 90}ms`);
+          target.style.setProperty('--reveal-delay', `${Math.min(order++, 3) * (mobile ? 130 : 90)}ms`);
           target.classList.add('entering');
         }
       }
@@ -49,7 +55,7 @@ if ('IntersectionObserver' in window) {
   // Keep the first screen visible and avoid animating nested targets twice.
   if (motion.matches) {
     const belowFold = Array.from(document.querySelectorAll(targets)).filter(
-      (item) => !item.parentElement?.closest(targets) && item.getBoundingClientRect().top >= innerHeight
+      (item) => !item.parentElement?.closest(targets) && item.getBoundingClientRect().top >= innerHeight - inset
     );
     for (const item of belowFold) {
       item.classList.add('reveal-pending');
@@ -75,17 +81,14 @@ if ('IntersectionObserver' in window) {
   });
 
   if (bar) {
-    const visible = new Set<Element>();
-    const contacts = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) visible.add(entry.target);
-        else visible.delete(entry.target);
-      }
-      bar.classList.toggle('quiet', visible.size > 0);
-    });
-    document
-      .querySelectorAll('.intro .acts, #empezar ol + div, [data-step="result"], #contacto, footer')
-      .forEach((item) => contacts.observe(item));
+    const heroActions = document.querySelector('.intro .acts')
+    const updateContact = () => {
+      const scrolled = heroActions ? heroActions.getBoundingClientRect().bottom <= 80 : scrollY > 80
+      document.body.classList.toggle('show-booking', scrolled)
+    }
+    updateContact()
+    window.addEventListener('scroll', updateContact, { passive: true })
+    window.addEventListener('resize', updateContact)
   }
 }
 

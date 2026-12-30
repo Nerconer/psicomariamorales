@@ -2,7 +2,7 @@
 @plugin '@tailwindcss/typography';
 
 @theme {
-  --color-whatsapp: #25d366;
+  --color-ochre: #ffbc46;
   --color-booking: #ffda92;
   --color-bg: #fff;
   --color-surface: #faf4ef;
@@ -89,7 +89,7 @@ h3 {
 
 @layer components {
   .btn-contact {
-    @apply btn bg-whatsapp text-[#102e21] hover:bg-[#45df7e];
+    @apply btn bg-ochre text-[#321807] hover:bg-[#ffc25b];
   }
   .btn-primary {
     @apply btn bg-sun text-ink shadow-soft hover:bg-sun-strong;

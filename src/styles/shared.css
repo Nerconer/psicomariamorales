@@ -218,7 +218,8 @@ body:not(.show-booking) .quick-contact,
   }
 }
 body .intro .acts .whats {
-  color: #102e21;
+  color: #321807;
+  box-shadow: 0 6px 15px #ae590819;
 }
 body a[data-event="booking_click"]:is([class*="btn-"], .reserve, [data-event-location="mobile_bar"]) {
   background-color: var(--color-booking);
@@ -236,6 +237,7 @@ body a[data-event="booking_click"]:is([class*="btn-"], .reserve, [data-event-loc
     .btn-primary,
     .btn-sun,
     .testlink,
+    .btn-contact,
     .choose button[aria-pressed='true']
   ):hover {
     animation: gleam 0.77s ease-in-out;

@@ -621,53 +621,53 @@ const [start, end] = c.h1.split('Barcelona');
     <p class="mx-auto mt-12 max-w-[60ch] text-balance text-lg text-primary"><strong>{c.processEnd}</strong></p>
   </section>
   <Wave from="var(--color-bg)" to="var(--color-surface)" />
-  <!-- Reviews -->
-  <section class="bg-surface py-14 md:py-20" id="opiniones">
-    <div class="mx-auto w-[min(820px,calc(100%-2rem))]">
-      <h2 class="text-3xl font-bold text-primary md:text-4xl">
-        {ca ? 'Opinions' : 'Opiniones'}{' '}
-        <i>
-          de {ca ? 'pacients' : 'pacientes'}
-        </i>
-      </h2>
-      <div class="mt-6">
-        <DoctoraliaBadge />
-        <GoogleReviewsLink />
-      </div>
-    </div>
-  </section>
-
-  <Wave from="var(--color-surface)" to="var(--color-bg)" flip />
-  <section id="consultas" class="mx-auto w-[min(1120px,90%)] py-9 md:py-16">
-    <h2 class="text-3xl font-bold text-primary md:text-4xl">{ca ? 'On soc?' : '¿Dónde estoy?'}</h2>
-    <div class="mt-6 grid gap-5 sm:gap-8 sm:grid-cols-[repeat(auto-fit,minmax(265px,1fr))]">
-      {LOCATIONS.map(place => (
-        <div class="flex flex-col items-start">
-          <h3 class="flex items-center gap-2 text-xl font-bold text-primary">
-            <Icon name="location" /> {place.district || place.locality}
-          </h3>
-          <p class="mt-2 mb-3">{place.street}<br />{place.postalCode} {place.locality}</p>
-          <a class="btn-outline mt-auto" href={place.maps} target="_blank" rel="noopener"
-            data-event="map_click" data-event-location="home">
-            {ca ? 'Com arribar-hi' : 'Cómo llegar'}<span class="sr-only"> · {place.street}</span>
-          </a>
+  <div class="bg-surface">
+    <div class="practice-info">
+      <section id="opiniones">
+        <h2 class="font-bold text-primary">
+          {ca ? 'Opinions' : 'Opiniones'} <i>de {ca ? 'pacients' : 'pacientes'}</i>
+        </h2>
+        <div class="review-links">
+          <DoctoraliaBadge />
+          <GoogleReviewsLink />
         </div>
-      ))}
-      <div class="flex flex-col items-start">
-        <h3 class="flex items-center gap-2 text-xl font-bold text-primary">
-          <Icon name="online" /> {ca ? 'Teràpia en línia' : 'Terapia online'}
-        </h3>
-        <p class="mt-2 mb-3 max-w-[36ch]">{ca
-          ? 'Ens veiem per videotrucada. Només et cal un lloc tranquil i connexió a internet.'
-          : 'Nos vemos por videollamada. Solo necesitas un lugar tranquilo y conexión a internet.'}</p>
-        <a class="btn-outline mt-auto" href={to('online')}>{ca ? 'Com funciona' : 'Cómo funciona'}</a>
-      </div>
-    </div>
-  </section>
+      </section>
 
-  <Wave from="var(--color-bg)" to="var(--color-surface)" />
+      <section id="consultas">
+        <h2 class="font-bold text-primary">{ca ? 'On soc?' : '¿Dónde estoy?'}</h2>
+        <div class="visit-options">
+          {LOCATIONS.map(place => (
+            <div>
+              <Icon name="location" size={24} />
+              <div>
+                <h3>{place.district || place.locality}</h3>
+                <p>{place.street}, <span class="inline-block">{place.postalCode} {place.locality}</span></p>
+                <a href={place.maps} target="_blank" rel="noopener" data-event="map_click" data-event-location="home">
+                  {ca ? 'Com arribar-hi' : 'Cómo llegar'}<span class="sr-only"> · {place.street}</span>
+                  <Icon name="arrow" size={17} />
+                </a>
+              </div>
+            </div>
+          ))}
+          <div>
+            <Icon name="online" size={24} />
+            <div>
+              <h3>{ca ? 'Teràpia en línia' : 'Terapia online'}</h3>
+              <p>{ca ? 'Per videotrucada, des d’un lloc tranquil amb connexió a internet.'
+                : 'Por videollamada, desde un lugar tranquilo con conexión a internet.'}</p>
+              <a href={to('online')}>
+                {ca ? 'Com funciona' : 'Cómo funciona'}
+                <Icon name="arrow" size={17} />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <Wave from="var(--color-surface)" to="var(--color-bg)" flip />
   <!-- FAQ -->
-  <section class="bg-surface py-14 md:py-20" id="faq">
+  <section class="py-14 md:py-20" id="faq">
     <div class="mx-auto w-[min(820px,calc(100%-2rem))]">
       <h2 class="text-3xl font-bold text-primary md:text-4xl">
         {c.faqTitle}
@@ -684,7 +684,7 @@ const [start, end] = c.h1.split('Barcelona');
     </div>
   </section>
 
-  <CtaFinal from="var(--color-surface)" />
+  <CtaFinal />
 </Layout>
 <script>
   // Keep the topic buttons independent of the decorative canvas.

@@ -1,4 +1,4 @@
-// Run only in the development workflow. Never write business data to Git.
+// Run only in the matching deployment workflow. Never write business data to Git.
 import { readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
@@ -50,8 +50,28 @@ export async function inject(rates) {
     revision.push(locations);
     await writeFile('src/data/locations.json', JSON.stringify(locations));
   }
+  let contactSource;
+  if (rates.contact != null) {
+    const { phone, email, opens, closes } = rates.contact;
+    assert(typeof phone === 'string' && /^\+?[0-9 ()-]+$/.test(phone));
+    const digits = phone.replace(/\D/g, '');
+    assert(/^\d{7,15}$/.test(digits));
+    const international = !phone.startsWith('+') && digits.length === 9 ? '34' + digits : digits;
+    assert(typeof email === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email));
+    for (const hour of [opens, closes]) assert(/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(hour));
+    assert(opens < closes);
+    revision.push({ phone, email, opens, closes });
+    contactSource = { phone: '+' + international, email, opens: opens.replace(/^0/, ''), closes: closes.replace(/^0/, '') };
+  }
   const file = 'src/data/practice.ts';
-  const source = await readFile(file, 'utf8');
+  let source = await readFile(file, 'utf8');
+  if (contactSource) {
+    for (const [key, value] of Object.entries(contactSource)) {
+      const field = new RegExp("^  " + key + ": '[^']*',", 'm');
+      assert(field.test(source), 'Contact module has changed');
+      source = source.replace(field, () => '  ' + key + ': ' + JSON.stringify(value) + ',');
+    }
+  }
   const block = /export const PRICES = \{[\s\S]*?\} as const;/;
   assert(block.test(source), 'Pricing module has changed');
   await writeFile(file, source.replace(block, 'export const PRICES = ' + JSON.stringify(prices) + ' as const;'));
@@ -59,17 +79,20 @@ export async function inject(rates) {
 }
 
 if (import.meta.main) {
-  const { GITHUB_REF, ACTIONS_ID_TOKEN_REQUEST_URL, ACTIONS_ID_TOKEN_REQUEST_TOKEN, DEV_RATES_URL } = process.env;
-  assert.equal(GITHUB_REF, 'refs/heads/develop');
-  const url = new URL(DEV_RATES_URL);
+  const { GITHUB_REF, ACTIONS_ID_TOKEN_REQUEST_URL, ACTIONS_ID_TOKEN_REQUEST_TOKEN, PRACTICE_URL } = process.env;
+  const production = GITHUB_REF === 'refs/heads/main';
+  assert(production || GITHUB_REF === 'refs/heads/develop');
+  const url = new URL(PRACTICE_URL);
   assert.equal(url.protocol, 'https:');
   const issuer = new URL(ACTIONS_ID_TOKEN_REQUEST_URL);
-  issuer.searchParams.set('audience', 'website-development-pricing');
+  issuer.searchParams.set('audience', production ? 'website-production-pricing' : 'website-development-pricing');
   const token = await fetch(issuer, { headers: { Authorization: 'Bearer ' + ACTIONS_ID_TOKEN_REQUEST_TOKEN }, redirect: 'error' });
-  assert(token.ok, 'Unable to identify development workflow');
+  assert(token.ok, 'Unable to identify deployment workflow');
   const { value } = await token.json();
   assert(value);
   const response = await fetch(url, { headers: { Authorization: 'Bearer ' + value }, redirect: 'error' });
-  assert(response.ok, 'Development pricing unavailable: ' + response.status);
-  await inject(await response.json());
+  assert(response.ok, 'Practice data unavailable: ' + response.status);
+  const data = await response.json();
+  if (production) assert(data.contact && Array.isArray(data.locations) && Array.isArray(data.blog), 'Incomplete website data');
+  await inject(data);
 }

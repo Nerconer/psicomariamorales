@@ -25,9 +25,9 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - name: Load preview prices and durations
+      - name: Load published website data
         env:
-          DEV_RATES_URL: ${{ vars.DEV_RATES_URL }}
+          PRACTICE_URL: ${{ vars.DEV_RATES_URL }}
         run: node scripts/preview-rates.mjs
       - run: npm ci
       - run: npm run check

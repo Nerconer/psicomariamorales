@@ -84,7 +84,7 @@ if ('IntersectionObserver' in window) {
       bar.classList.toggle('quiet', visible.size > 0);
     });
     document
-      .querySelectorAll('.intro .reserve, .orientation-quiz, #contacto, footer')
+      .querySelectorAll('.intro .acts, #empezar ol + div, [data-step="result"], #contacto, footer')
       .forEach((item) => contacts.observe(item));
   }
 }

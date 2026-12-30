@@ -22,7 +22,7 @@ const t = useTranslations(locale);
 const {
   title = t('cta.title'),
   text = t('cta.text'),
-  primaryLabel = t('cta.bookFirst'),
+  primaryLabel = t('cta.book'),
   primaryHref = SITE.doctoralia,
   from = 'var(--color-bg)',
 } = Astro.props;
@@ -37,26 +37,26 @@ const external = primaryHref.startsWith('http');
     <p class="mx-auto mt-4 max-w-[52ch] text-ink">{text}</p>
     <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap">
       <a
-        href={primaryHref}
-        target={external ? '_blank' : undefined}
-        rel={external ? 'noopener' : undefined}
-        data-event={external ? 'booking_click' : 'contact_page_click'}
-        data-event-location="final_cta"
-        class="btn-sun"
-      >
-        <Icon name="calendar" size={20} />
-        {primaryLabel}
-      </a>
-      <a
         href={WHATSAPP_BY_LOCALE[locale]}
         target="_blank"
         rel="noopener"
         data-event="whatsapp_click"
         data-event-location="final_cta"
-        class="btn-sun-outline"
+        class="btn-contact"
       >
         <WhatsAppIcon size={20} />
         WhatsApp
+      </a>
+      <a
+        href={primaryHref}
+        target={external ? '_blank' : undefined}
+        rel={external ? 'noopener' : undefined}
+        data-event={external ? 'booking_click' : 'contact_page_click'}
+        data-event-location="final_cta"
+        class="btn-sun-outline"
+      >
+        <Icon name="calendar" size={20} />
+        {primaryLabel}
       </a>
       <a href={SITE.phoneHref} data-event="phone_click" data-event-location="final_cta" class="btn-sun-outline">
         <Icon name="phone" size={20} />

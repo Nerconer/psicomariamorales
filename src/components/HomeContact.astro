@@ -1,6 +1,4 @@
 ---
-import { Image } from 'astro:assets';
-import portrait from '../assets/img/maria-portrait.jpg';
 import { SITE, FREE_CALL_BY_LOCALE, WHATSAPP_BY_LOCALE } from '../consts';
 import { localeFromPath } from '../i18n/config';
 import { useTranslations } from '../i18n/ui';
@@ -28,7 +26,6 @@ const copy = {
 <Wave from="var(--color-bg)" to="var(--cream)" />
 <section id="contacto" aria-labelledby="conversation-title">
   <div class="conversation">
-    <Image src={portrait} width={436} alt="" loading="lazy" />
     <div>
       <h2 id="conversation-title">{t('cta.title')}</h2>
       <p>{copy.intro}</p>
@@ -56,26 +53,18 @@ const copy = {
       </a>
     </div>
   </div>
+  <span class="botanical" aria-hidden="true"></span>
 </section>
 <Wave from="var(--cream)" to="var(--color-surface)" flip />
 
 <style>
   .conversation {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 64px;
     text-align: center;
     padding: 32px 20px;
     color: #493426;
   }
-  .conversation img {
-    width: 218px;
-    height: 280px;
-    object-fit: cover;
-    border-radius: 110px 110px 24px 24px;
-  }
   .conversation div {
+    margin-inline: auto;
     max-width: 455px;
   }
   body #contacto .conversation h2 + p {
@@ -105,10 +94,50 @@ const copy = {
     text-underline-offset: 4px;
     padding: 8px 0;
   }
-  @media (max-width: 850px) {
-    .conversation img {
-      display: none;
+  @media (min-width: 851px) {
+    #contacto {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
     }
+    .conversation div {
+      max-width: 560px;
+    }
+    body #contacto .conversation h2 + p {
+      max-width: 470px;
+    }
+    .conversation .offer {
+      max-width: 40ch;
+    }
+    .botanical {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      mask-image: linear-gradient(transparent, black 21%, black 78%, transparent);
+      mix-blend-mode: multiply;
+    }
+    .botanical::before,
+    .botanical::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 35vw;
+      aspect-ratio: 1;
+      background: center / contain no-repeat url('/watercolor/bloom.webp');
+      opacity: 0.32;
+      filter: saturate(0.67);
+      mask-image: linear-gradient(transparent 8%, black 29%, black 77%, transparent 93%);
+    }
+    .botanical::before {
+      left: -15vw;
+      transform: translateY(-46%) rotate(31deg);
+    }
+    .botanical::after {
+      right: -14vw;
+      transform: translateY(-49%) rotate(-32deg);
+    }
+  }
+  @media (max-width: 850px) {
     .conversation {
       padding: 30px 20px 20px;
     }

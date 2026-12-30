@@ -217,9 +217,6 @@ body:not(.show-booking) .quick-contact,
     white-space: nowrap;
   }
 }
-body .intro .acts .whats {
-  color: #102e21;
-}
 body a[data-event="booking_click"]:is([class*="btn-"], .reserve, [data-event-location="mobile_bar"]) {
   background-color: var(--color-ochre);
   border-color: transparent;

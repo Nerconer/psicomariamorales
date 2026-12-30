@@ -29,6 +29,10 @@ jobs:
         with:
           node-version: 24
           cache: npm
+      - name: Load published website data
+        env:
+          PRACTICE_URL: ${{ vars.PROD_RATES_URL }}
+        run: node scripts/preview-rates.mjs
       - run: npm ci
       - run: npm run check
       - run: npm run build

@@ -2,7 +2,7 @@ const bar = document.querySelector('.quick-contact');
 if ('IntersectionObserver' in window) {
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
   const targets = [
-    'main h2',
+    'main h2:not(#consultas h2)',
     'main .card',
     'main .reason',
     'main article > p',
@@ -19,7 +19,8 @@ if ('IntersectionObserver' in window) {
     '#maria .education > h3',
     '#maria .education > .training > li',
     '#opiniones h2 + div',
-    '#consultas h2 + div > div',
+    // In the stacked layout, show the addresses immediately, even on a fast scroll.
+    ...(matchMedia('(min-width: 860px)').matches ? ['#consultas h2', '#consultas .visit-options > div'] : []),
     '#faq h2 + div + a',
     '#maria .education > p',
     '#ayuda .testlink',

@@ -250,12 +250,7 @@ body a[data-event="booking_click"]:is([class*="btn-"], .reserve, [data-event-loc
   .btn-contact:is(:hover, :focus-visible, :active) {
     animation: gleam 0.77s ease-in-out;
   }
-  :is(
-    .btn-primary,
-    .btn-sun,
-    .testlink,
-    .choose button[aria-pressed='true']
-  ):hover {
+  :is(.btn-primary, .btn-sun, .testlink):hover {
     animation: gleam 0.77s ease-in-out;
   }
   @keyframes gleam {

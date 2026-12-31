@@ -1129,14 +1129,16 @@
   border: 1.4px solid #723969;
   border-radius: 48px;
   transition:
-    background 0.26s,
+    background-color 0.26s,
+    border-color 0.26s,
     color 0.26s,
     box-shadow 0.3s;
 }
-.home .choose button:hover {
+.home .choose button[aria-pressed='false']:hover {
   background: #f8f0f8;
 }
 .home .choose button[aria-pressed='true'] {
+  cursor: default;
   color: white;
   background: #60275e;
   border-color: #60275e;

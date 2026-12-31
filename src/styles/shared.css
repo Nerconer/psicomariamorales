@@ -228,10 +228,12 @@ body a[data-event="booking_click"]:is([class*="btn-"], .reserve, [data-event-loc
     animation: gleam 0.85s ease-in-out;
   }
   /* Run the entrance on a separate layer so each hover can replay the shine. */
+  .returning-whatsapp,
   .show-booking :is(.scroll-book, .quick-contact [data-event="booking_click"]) {
     isolation: isolate;
     position: relative;
   }
+  .returning-whatsapp::before,
   .show-booking :is(.scroll-book, .quick-contact [data-event="booking_click"])::before {
     z-index: -1;
     content: '';
@@ -241,9 +243,11 @@ body a[data-event="booking_click"]:is([class*="btn-"], .reserve, [data-event-loc
     pointer-events: none;
     animation: gleam 0.85s ease-in-out;
   }
-  .btn-contact:is(:hover, :focus-visible, :active) {
+  .btn-contact {
     --shine-edge: #65eab219;
     --shine-center: #a0ffda33;
+  }
+  .btn-contact:is(:hover, :focus-visible, :active) {
     animation: gleam 0.77s ease-in-out;
   }
   :is(

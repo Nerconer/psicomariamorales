@@ -83,9 +83,20 @@ if ('IntersectionObserver' in window) {
 
   if (bar) {
     const heroActions = document.querySelector('.intro .acts')
-    const updateContact = () => {
+    const headerWhatsApp = document.querySelector('header .btn-contact[data-event-location="header"]')
+    headerWhatsApp?.addEventListener('animationend', (event) => {
+      if (event instanceof AnimationEvent && event.pseudoElement === '::before') {
+        headerWhatsApp.classList.remove('returning-whatsapp')
+      }
+    })
+    const updateContact = (event?: Event) => {
       const scrolled = heroActions ? heroActions.getBoundingClientRect().bottom <= 80 : scrollY > 80
+      if (scrolled === document.body.classList.contains('show-booking')) return
       document.body.classList.toggle('show-booking', scrolled)
+      headerWhatsApp?.classList.toggle(
+        'returning-whatsapp',
+        !scrolled && event?.type === 'scroll' && motion.matches && matchMedia('(min-width: 768px)').matches
+      )
     }
     updateContact()
     window.addEventListener('scroll', updateContact, { passive: true })

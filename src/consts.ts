@@ -10,7 +10,7 @@ export function whatsappUrl(text: string) {
 }
 
 export const FREE_CALL_WHATSAPP = whatsappUrl(
-  `Hola Maria, me gustaría pedir la llamada informativa gratuita de ${PRACTICE.freeCallMinutes} minutos.`
+  `Hola Maria, me gustaría pedir la videollamada gratuita de ${PRACTICE.freeCallMinutes} minutos.`
 );
 
 // Same links with the first message in Catalan, for the Catalan pages.
@@ -19,9 +19,14 @@ export const WHATSAPP_BY_LOCALE = {
   ca: whatsappUrl("Hola Maria, m'agradaria demanar informació."),
 } as const;
 
+export const PAYMENT = {
+  es: 'Efectivo, transferencia o Bizum, al acabar la sesión.',
+  ca: 'Efectiu, transferència o Bizum, en acabar la sessió.',
+} as const;
+
 export const FREE_CALL_BY_LOCALE = {
   es: FREE_CALL_WHATSAPP,
-  ca: whatsappUrl(`Hola Maria, m'agradaria demanar la trucada informativa gratuïta de ${PRACTICE.freeCallMinutes} minuts.`),
+  ca: whatsappUrl(`Hola Maria, m'agradaria demanar la videotrucada gratuïta de ${PRACTICE.freeCallMinutes} minuts.`),
 } as const;
 
 const { phone, postalAddress, district, opens, closes } = PRACTICE;

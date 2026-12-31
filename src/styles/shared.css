@@ -24,9 +24,6 @@ body > header > div > a:first-child img {
   width: 50px;
   height: 50px;
 }
-body > header .btn-primary,
-body .reserve,
-body #empezar .btn-primary,
 body .btn-sun,
 body #test .btn-primary {
   background: var(--gold);
@@ -40,15 +37,12 @@ body #test .btn-primary {
     color 0.3s,
     box-shadow 0.3s;
 }
-body .reserve:hover,
-body > header .btn-primary:hover,
-body #empezar .btn-primary:hover,
 body .btn-sun:hover,
 body #test .btn-primary:hover {
   background: #ffcb54;
   box-shadow: 0 7px 21px #ae590838;
 }
-body > header .btn-primary svg {
+body > header .btn-contact svg {
   width: 18px;
   height: 18px;
 }
@@ -65,7 +59,7 @@ body [data-event-location='mobile_bar'] {
     font-size: 14px;
     padding-inline: 7px;
   }
-  body > header .btn-primary {
+  body > header .btn-contact {
     padding-inline: 14px !important;
     font-size: 14px;
   }
@@ -118,59 +112,12 @@ body [data-event-location='mobile_bar'] {
     gap: 4px;
   }
 }
-body [data-event-location='floating_button'] {
-  opacity: 1;
-  visibility: visible;
-  display: grid;
-  bottom: max(20px, env(safe-area-inset-bottom));
-  background: #0b8042;
-}
 @media (max-width: 767px) {
-  body .quick-contact {
-    grid-template-columns: minmax(0, 1.13fr) minmax(0, 1fr);
-    right: 72px;
-    bottom: max(12px, env(safe-area-inset-bottom));
-  }
-  body [data-event-location='floating_button'] {
-    right: 12px;
-    bottom: max(17px, env(safe-area-inset-bottom));
-    height: 52px;
-    width: 52px;
-  }
-  body [data-event-location='mobile_bar']:first-child {
-    display: none;
-  }
-}
-@media (max-width: 370px) {
-  body .quick-contact {
-    left: 6px;
-    right: 63px;
-    padding: 4px;
-    gap: 1px;
-  }
-  body [data-event-location='mobile_bar'] svg {
-    display: none;
-  }
-  body [data-event-location='mobile_bar'] {
-    font-size: 13px;
-  }
-  body [data-event-location='floating_button'] {
-    right: 7px;
-    width: 48px;
-    height: 48px;
-  }
-}
-@media (max-width: 375px) {
-  body .quick-contact a:last-child svg {
-    display: none;
+  .quick-contact {
+    inset-inline: 12px;
   }
 }
 @media (max-width: 767px) {
-  body [data-event-location='floating_button'] {
-    box-shadow:
-      0 3px 18px #204a3340,
-      0 0 0 3px #ffffffdb;
-  }
   body .quiz-option,
   body #faq summary,
   body #contacto a {
@@ -191,9 +138,7 @@ body #contacto .btn-sun-outline:hover {
   background: #fffaf0;
   border-color: var(--plum);
 }
-body #contacto [data-event='whatsapp_click'] svg {
-  color: #0a6c45;
-}
+
 body #contacto .btn-sun {
   background: #ffb029;
   box-shadow: 0 6px 15px #ae590822;
@@ -256,27 +201,56 @@ body #contacto {
   background: var(--cream);
 }
 .quick-contact {
+  bottom: max(12px, env(safe-area-inset-bottom));
   transition:
     opacity 0.25s,
     visibility 0.25s;
 }
-.quick-contact.quiet {
-  opacity: 0;
-  visibility: hidden;
+.scroll-book,
+body:not(.show-booking) .quick-contact,
+.show-booking header [data-event-location="header"].btn-contact {
+  display: none;
+}
+@media (min-width: 768px) {
+  .show-booking .scroll-book {
+    display: inline-flex;
+    white-space: nowrap;
+  }
+}
+body a[data-event="booking_click"]:is([class*="btn-"], .reserve, [data-event-location="mobile_bar"]) {
+  background-color: var(--color-ochre);
+  border-color: transparent;
+  color: #321807;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .whats {
-    --shine: rgb(25 164 98 / 28%);
+  body a[data-event="booking_click"]:is(:hover, :focus-visible, :active),
+  .entering a[data-event="booking_click"] {
+    animation: gleam 0.85s ease-in-out;
   }
-  :is(
-    .reserve,
-    .btn-primary,
-    .btn-sun,
-    .testlink,
-    .whats,
-    .choose button[aria-pressed='true'],
-    .quick-contact .bg-sun
-  ):hover {
+  /* Run the entrance on a separate layer so each hover can replay the shine. */
+  .returning-whatsapp,
+  .show-booking :is(.scroll-book, .quick-contact [data-event="booking_click"]) {
+    isolation: isolate;
+    position: relative;
+  }
+  .returning-whatsapp::before,
+  .show-booking :is(.scroll-book, .quick-contact [data-event="booking_click"])::before {
+    z-index: -1;
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    animation: gleam 0.85s ease-in-out;
+  }
+  .btn-contact {
+    --shine-edge: #65eab219;
+    --shine-center: #a0ffda33;
+  }
+  .btn-contact:is(:hover, :focus-visible, :active) {
+    animation: gleam 0.77s ease-in-out;
+  }
+  :is(.btn-primary, .btn-sun, .testlink):hover {
     animation: gleam 0.77s ease-in-out;
   }
   @keyframes gleam {
@@ -285,9 +259,9 @@ body #contacto {
       background-image: linear-gradient(
         112deg,
         transparent 37%,
-        var(--shine, #ffc76055) 43%,
-        var(--shine, #fffc) 49%,
-        var(--shine, #ffc76055) 55%,
+        var(--shine-edge, #ffc76055) 43%,
+        var(--shine-center, #fffc) 49%,
+        var(--shine-edge, #ffc76055) 55%,
         transparent 62%
       );
       background-size: 300% 100%;
@@ -344,7 +318,7 @@ body #contacto {
     --hills: var(--hills-small);
   }
 }
-body:has(#menu-toggle[aria-expanded='true']) :is(.quick-contact, [data-event-location='floating_button']) {
+body:has(#menu-toggle[aria-expanded='true']) .quick-contact {
   visibility: hidden;
 }
 

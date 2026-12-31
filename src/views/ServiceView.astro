@@ -31,7 +31,7 @@ const COPY = {
     first: 'Primera sesión',
     length: `Sesiones de ${INDIVIDUAL_MINUTES} minutos, en castellano o en catalán.`,
     book: 'Reservar primera sesión',
-    freeCall: `Pedir llamada gratuita de ${SITE.freeCallMinutes} min`,
+    freeCall: `Pedir videollamada gratuita de ${SITE.freeCallMinutes} min`,
     faq: 'Dudas',
     approaches: 'Ver todos los enfoques que utilizo',
   },
@@ -42,7 +42,7 @@ const COPY = {
     first: 'Primera sessió',
     length: `Sessions de ${INDIVIDUAL_MINUTES} minuts, en català o en castellà.`,
     book: 'Reservar la primera sessió',
-    freeCall: `Demanar trucada gratuïta de ${SITE.freeCallMinutes} min`,
+    freeCall: `Demanar videotrucada gratuïta de ${SITE.freeCallMinutes} min`,
     faq: 'Dubtes',
     approaches: 'Veure tots els enfocaments que faig servir',
   },
@@ -88,11 +88,11 @@ const location = `service_${service.key}`;
         </ul>
         <p class="mt-3 text-sm text-muted">{COPY.length}</p>
         <div class="mt-5 grid gap-3">
-          <a href={SITE.doctoralia} target="_blank" rel="noopener" data-event="booking_click" data-event-location={location} class="btn-primary">
-            <Icon name="calendar" size={20} /> {COPY.book}
+          <a href={WHATSAPP_BY_LOCALE[locale]} target="_blank" rel="noopener" data-event="whatsapp_click" data-event-location={location} class="btn-contact">
+            <WhatsAppIcon size={20} /> WhatsApp
           </a>
-          <a href={WHATSAPP_BY_LOCALE[locale]} target="_blank" rel="noopener" data-event="whatsapp_click" data-event-location={location} class="btn-whatsapp">
-            <WhatsAppIcon size={20} class="text-[#128c4a]" /> WhatsApp
+          <a href={SITE.doctoralia} target="_blank" rel="noopener" data-event="booking_click" data-event-location={location} class="btn-outline">
+            <Icon name="calendar" size={20} /> {COPY.book}
           </a>
           <a
             href={FREE_CALL_BY_LOCALE[locale]}

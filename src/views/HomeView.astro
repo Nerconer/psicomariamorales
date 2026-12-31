@@ -10,15 +10,16 @@ import Ink from '../components/ui/Ink.astro';
 import { ABOUT, COMPLEMENTARY } from '../data/about';
 import '../styles/home.css';
 import Layout from '../layouts/Layout.astro';
-import CtaFinal from '../components/CtaFinal.astro';
+import HomeContact from '../components/HomeContact.astro';
 import DoctoraliaBadge from '../components/DoctoraliaBadge.astro';
 import SocialLinks from '../components/SocialLinks.astro';
 import GoogleReviewsLink from '../components/GoogleReviewsLink.astro';
 import OrientationQuiz from '../components/OrientationQuiz.astro';
+import Wave from '../components/Wave.astro';
 import Faq from '../components/ui/Faq.astro';
 import Icon from '../components/ui/Icon.astro';
 import WhatsAppIcon from '../components/ui/WhatsAppIcon.astro';
-import { SITE, INDIVIDUAL_MINUTES, PRICES, formatPrice, WHATSAPP_BY_LOCALE, whatsappUrl } from '../consts';
+import { SITE, LOCATIONS, PAYMENT, PRICES, formatPrice, WHATSAPP_BY_LOCALE, FREE_CALL_BY_LOCALE } from '../consts';
 import { PAGE_TITLES, HOME_SUBTITLE } from '../data/page-titles';
 import type { Locale } from '../i18n/config';
 import { pathFor } from '../i18n/routes';
@@ -33,7 +34,6 @@ const to = (key: Parameters<typeof pathFor>[0]) => pathFor(key, locale);
 const first = formatPrice(PRICES.firstSession.amount);
 const online = formatPrice(PRICES.online.amount);
 const inPerson = formatPrice(PRICES.inPerson.amount);
-const minutes = INDIVIDUAL_MINUTES;
 const couple = formatPrice(PRICES.couple.amount);
 
 const COPY = {
@@ -44,20 +44,13 @@ const COPY = {
     role: SITE.role,
     h1: PAGE_TITLES.home.es,
     sub: HOME_SUBTITLE.es,
-    book: `Reservar primera sesión · ${first}`,
+    book: 'Reservar cita',
     whatsapp: 'Escríbeme por WhatsApp',
     doubts: '¿Tienes dudas?',
     preferCall: '¿Prefieres llamar?',
     freeCall: `Pide una videollamada gratuita de ${SITE.freeCallMinutes} minutos`,
+    audience: `Adultos y adolescentes desde ${SITE.minimumAge} años · Castellano y catalán`,
     experience: `Más de ${SITE.experienceYears} años de experiencia acompañando a personas`,
-    chips: [
-      `Online desde casa · ${online}`,
-      `Sesiones de ${minutes} min`,
-      'Castellano y català',
-      `Presencial en Barcelona · ${inPerson}`,
-      `Terapia de pareja · ${couple}`,
-      `Adultos y adolescentes desde ${SITE.minimumAge} años`,
-    ],
     lead: 'Lo que te ocurre tiene una historia y comprenderla puede ser el inicio del cambio.',
     closing: [
       'A lo largo de la vida aprendemos distintas formas de afrontar lo que nos sucede. Sin embargo, algunas de ellas pueden dejar de ayudarnos y generar ansiedad, inseguridad, dificultades en nuestras relaciones o malestar emocional.',
@@ -105,31 +98,17 @@ const COPY = {
     stepsIntro: 'Tres pasos, y en cada uno decides tú si seguir.',
     steps: [
       {
-        title: 'Llamada gratuita o reserva directa',
-        text: `Si tienes dudas, podemos acordar una videollamada gratuita de ${SITE.freeCallMinutes} minutos por WhatsApp ({phone}) para ponernos cara y resolver tus dudas.`,
+        title: 'Escríbeme o reserva cita',
+        text: `Si tienes dudas, podemos acordar una videollamada gratuita de ${SITE.freeCallMinutes} minutos por WhatsApp para conocernos.`,
       },
       {
-        title: `Primera sesión, ${first}`,
+        title: `Primera sesión individual · ${first}`,
         text: `${PRICES.firstSession.minutes} minutos para conocernos y ver qué necesitas. Online o en Barcelona.`,
       },
       { title: 'Seguimos a tu ritmo', text: 'Acordamos cada cuánto nos vemos y lo vamos revisando sobre la marcha.' },
     ],
-    callMessage: `Hola Maria, me gustaría acordar una videollamada gratuita de ${SITE.freeCallMinutes} minutos.`,
-    stepsFreeCall: 'Pedir videollamada gratuita',
     faqTitle: 'Antes de reservar, resuelve tus dudas',
     faqs: [
-      {
-        q: '¿Puedo ir a terapia aunque esté bien?',
-        a: 'Sí. Mucha gente viene para entenderse mejor, tomar una decisión o mejorar su relación, sin que haya una crisis.',
-      },
-      {
-        q: '¿Funciona igual la terapia online?',
-        a: 'Sí. La forma de trabajar es la misma. Solo necesitas un sitio tranquilo y conexión a internet.',
-      },
-      {
-        q: '¿Necesito saber qué me pasa para empezar?',
-        a: 'No. Muchas personas llegan sintiendo malestar, bloqueo o confusión, sin tener todavía claro qué les ocurre. Ese también es un buen punto de partida.',
-      },
       {
         q: '¿Qué pasa en la primera sesión?',
         a: 'Nos conocemos, me cuentas qué te trae y vemos qué necesitas. También resolvemos tus dudas sobre el proceso.',
@@ -138,11 +117,7 @@ const COPY = {
         q: '¿Cuánto dura la terapia?',
         a: 'Depende de cada persona y de lo que quiera trabajar. Lo vamos revisando sobre la marcha.',
       },
-      {
-        q: '¿Atiendes a adolescentes?',
-        a: `Sí, a partir de ${SITE.minimumAge} años. También a adultos, online o en Barcelona.`,
-      },
-      { q: '¿En qué idioma son las sesiones?', a: 'En castellano o en catalán, como prefieras.' },
+      { q: '¿Cómo y cuándo se paga?', a: PAYMENT.es },
       {
         q: '¿La primera sesión me compromete a seguir?',
         a: 'No. La primera sesión es un espacio para conocernos, valorar tus necesidades y decidir si te sientes a gusto. Tú decides si quieres continuar.',
@@ -168,20 +143,13 @@ const COPY = {
     role: SITE.roleCa,
     h1: PAGE_TITLES.home.ca,
     sub: HOME_SUBTITLE.ca,
-    book: `Reservar la primera sessió · ${first}`,
+    book: 'Reservar cita',
     whatsapp: 'Escriu-me per WhatsApp',
     doubts: 'Tens dubtes?',
     preferCall: 'Prefereixes trucar?',
     freeCall: `Demana una videotrucada gratuïta de ${SITE.freeCallMinutes} minuts`,
+    audience: `Adults i adolescents a partir de ${SITE.minimumAge} anys · Català i castellà`,
     experience: `Més de ${SITE.experienceYears} anys d’experiència acompanyant persones`,
-    chips: [
-      `En línia des de casa · ${online}`,
-      `Sessions de ${minutes} min`,
-      'Català i castellà',
-      `Presencial a Barcelona · ${inPerson}`,
-      `Teràpia de parella · ${couple}`,
-      `Adults i adolescents des de ${SITE.minimumAge} anys`,
-    ],
     lead: 'El que et passa té una història i comprendre-la pot ser l’inici del canvi.',
     closing: [
       'Al llarg de la vida aprenem diferents maneres d’afrontar el que ens passa. Tanmateix, algunes poden deixar d’ajudar-nos i generar ansietat, inseguretat, dificultats en les nostres relacions o malestar emocional.',
@@ -229,31 +197,17 @@ const COPY = {
     stepsIntro: 'Tres passos, i en cadascun decideixes tu si continuar.',
     steps: [
       {
-        title: 'Trucada gratuïta o reserva directa',
-        text: `Si tens dubtes, podem acordar una videotrucada gratuïta de ${SITE.freeCallMinutes} minuts per WhatsApp ({phone}) per posar-nos cara i resoldre els teus dubtes.`,
+        title: 'Escriu-me o reserva cita',
+        text: `Si tens dubtes, podem acordar una videotrucada gratuïta de ${SITE.freeCallMinutes} minuts per WhatsApp per conèixer-nos.`,
       },
       {
-        title: `Primera sessió, ${first}`,
+        title: `Primera sessió individual · ${first}`,
         text: `${PRICES.firstSession.minutes} minuts per conèixer-nos i veure què necessites. En línia o a Barcelona.`,
       },
       { title: 'Continuem al teu ritme', text: 'Acordem cada quan ens veiem i ho anem revisant sobre la marxa.' },
     ],
-    callMessage: `Hola Maria, m’agradaria acordar una videotrucada gratuïta de ${SITE.freeCallMinutes} minuts.`,
-    stepsFreeCall: 'Demanar videotrucada gratuïta',
     faqTitle: 'Abans de reservar, resol els teus dubtes',
     faqs: [
-      {
-        q: 'Puc anar a teràpia encara que estigui bé?',
-        a: "Sí. Molta gent ve per entendre's millor, prendre una decisió o millorar la seva relació, sense que hi hagi una crisi.",
-      },
-      {
-        q: 'Funciona igual la teràpia en línia?',
-        a: 'Sí. La manera de treballar és la mateixa. Només necessites un lloc tranquil i connexió a internet.',
-      },
-      {
-        q: 'He de saber què em passa per començar?',
-        a: 'No. Moltes persones arriben amb malestar, bloqueig o confusió, sense tenir encara clar què els passa. Aquest també és un bon punt de partida.',
-      },
       {
         q: 'Què passa a la primera sessió?',
         a: "Ens coneixem, m'expliques què t'hi porta i veiem què necessites. També resolem els teus dubtes sobre el procés.",
@@ -262,8 +216,7 @@ const COPY = {
         q: 'Quant dura la teràpia?',
         a: 'Depèn de cada persona i del que vulgui treballar. Ho anem revisant sobre la marxa.',
       },
-      { q: 'Atens adolescents?', a: `Sí, a partir de ${SITE.minimumAge} anys. També adults, en línia o a Barcelona.` },
-      { q: 'En quina llengua són les sessions?', a: 'En català o en castellà, com prefereixis.' },
+      { q: 'Com i quan es paga?', a: PAYMENT.ca },
       {
         q: 'La primera sessió em compromet a continuar?',
         a: 'No. La primera sessió és un espai per conèixer-nos, valorar les teves necessitats i decidir si t’hi sents a gust. Tu decideixes si vols continuar.',
@@ -351,6 +304,17 @@ const [start, end] = c.h1.split('Barcelona');
       <div class="actions">
         <div class="acts">
           <a
+            href={WHATSAPP_BY_LOCALE[locale]}
+            target="_blank"
+            rel="noopener"
+            data-event="whatsapp_click"
+            data-event-location="hero"
+            class="whats btn-contact"
+          >
+            <WhatsAppIcon size={20} />
+            {c.whatsapp}
+          </a>
+          <a
             href={SITE.doctoralia}
             target="_blank"
             rel="noopener"
@@ -361,22 +325,11 @@ const [start, end] = c.h1.split('Barcelona');
             <Icon name="calendar" size={20} />
             {c.book}
           </a>
-          <a
-            href={WHATSAPP_BY_LOCALE[locale]}
-            target="_blank"
-            rel="noopener"
-            data-event="whatsapp_click"
-            data-event-location="hero"
-            class="whats"
-          >
-            <WhatsAppIcon size={20} class="text-[#128c4a]" />
-            {c.whatsapp}
-          </a>
         </div>
         <p class="free">
           {c.doubts}{' '}
           <a
-            href={whatsappUrl(c.callMessage)}
+            href={FREE_CALL_BY_LOCALE[locale]}
             target="_blank"
             rel="noopener"
             data-event="free_call_click"
@@ -400,17 +353,19 @@ const [start, end] = c.h1.split('Barcelona');
 
         <div class="fees">
           <p>
-            <span>{c.chips[3]}</span>
-            <span>{c.chips[0]}</span>
-            <span>{c.chips[1]}</span>
+            {ca ? 'Primera sessió individual' : 'Primera sesión individual'} · {first} · {PRICES.firstSession.minutes} min
           </p>
           <p>
-            <span>{c.chips[5]}</span>
-            <span>{c.chips[2]}</span>
-            <span>{c.chips[4]}</span>
+            <span>{ca ? 'En línia' : 'Online'} · {online} · {PRICES.online.minutes} min</span>
+            <span><a href="#consultas">{ca ? 'Presencial a Barcelona' : 'Presencial en Barcelona'}</a> · {inPerson} · {PRICES.inPerson.minutes} min</span>
+          </p>
+          <p>
+            <span>{ca ? 'Teràpia de parella' : 'Terapia de pareja'} · {couple} · {PRICES.couple.minutes} min</span>
+            <span><a href={to('pricing')}>{ca ? 'Veure tarifes' : 'Ver tarifas'}</a></span>
           </p>
         </div>
         <p class="mt-4 text-balance text-sm font-semibold text-primary max-[620px]:text-center">{c.experience}</p>
+        <p class="mt-1 text-balance text-sm text-muted max-[620px]:text-center">{c.audience}</p>
       </div>
     </div>
     <svg class="wave" viewBox="0 0 1440 85" preserveAspectRatio="none" aria-hidden="true">
@@ -472,79 +427,59 @@ const [start, end] = c.h1.split('Barcelona');
       </h2>
       <p class="mt-3 text-muted">{c.stepsIntro}</p>
       <ol class="mt-8 grid gap-4 md:grid-cols-3">
-        {c.steps.map((s, i) => {
-          // The first step offers a call, so the number is shown in figures
-          // and can be dialled from the text itself.
-          const [before, after] = s.text.split('{phone}');
-          return (
-            <li class="card defer-art">
-              <span class="num grid h-9 w-9 place-items-center rounded-full bg-sun font-display font-bold text-ink">
-                {i + 1}
-              </span>
-              <div class="step-crop" aria-hidden="true">
-                <div class={`stepart step${i + 1}`}>
-                  {i === 0 && (
-                    <svg aria-hidden="true" viewBox="0 0 360 360">
-                      <g text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif">
-                        <text x="180" y="71" font-size="16">
-                          {ca ? 'Trucant…' : 'Llamando…'}
-                        </text>
-                        <text x="180" y="107" font-size="19" font-weight="600">
-                          {SITE.phoneLocal.replaceAll(' ', '')}
-                        </text>
-                      </g>
-                      <circle cx="180" cy="254" r="22" fill="#e24d41" />
-                      <path
-                        fill="#fff"
-                        d="M167 255Q180 243 193 255L191 261L185 259L185 255Q180 253 175 255L175 259L169 261Z"
-                      />
-                    </svg>
-                  )}
-                </div>
-              </div>
-              <p class="mt-4 font-display text-xl font-bold text-ink">{s.title}</p>
-              <p class="mt-2 text-muted">
-                {before}
-                {after !== undefined && (
-                  <>
-                    <a
-                      href={SITE.phoneHref}
-                      data-event="phone_click"
-                      data-event-location="home_steps"
-                      class="whitespace-nowrap font-bold text-primary underline decoration-line underline-offset-4 hover:decoration-primary"
-                    >
-                      {SITE.phoneLocal}
-                    </a>
-                    {after}
-                  </>
+        {c.steps.map((s, i) => (
+          <li class="card defer-art">
+            <span class="num grid h-9 w-9 place-items-center rounded-full bg-sun font-display font-bold text-ink">
+              {i + 1}
+            </span>
+            <div class="step-crop" aria-hidden="true">
+              <div class={`stepart step${i + 1}`}>
+                {i === 0 && (
+                  <svg aria-hidden="true" viewBox="0 0 360 360">
+                    <g text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif">
+                      <text x="180" y="71" font-size="16">
+                        {ca ? 'Trucant…' : 'Llamando…'}
+                      </text>
+                      <text x="180" y="107" font-size="19" font-weight="600">
+                        {SITE.phoneLocal.replaceAll(' ', '')}
+                      </text>
+                    </g>
+                    <circle cx="180" cy="254" r="22" fill="#e24d41" />
+                    <path
+                      fill="#fff"
+                      d="M167 255Q180 243 193 255L191 261L185 259L185 255Q180 253 175 255L175 259L169 261Z"
+                    />
+                  </svg>
                 )}
-              </p>
-            </li>
-          );
-        })}
+              </div>
+            </div>
+            <p class="mt-4 font-display text-xl font-bold text-ink">{s.title}</p>
+            <p class="mt-2 text-muted">{s.text}</p>
+          </li>
+        ))}
       </ol>
       <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <a
+          href={FREE_CALL_BY_LOCALE[locale]}
+          target="_blank"
+          rel="noopener"
+          data-event="free_call_click"
+          data-event-location="home_steps"
+          class="btn-contact"
+        >
+          <WhatsAppIcon size={20} />
+          {c.freeCall}
+        </a>
         <a
           href={SITE.doctoralia}
           target="_blank"
           rel="noopener"
           data-event="booking_click"
           data-event-location="home_steps"
-          class="btn-primary"
+          class="btn-outline"
         >
           <Icon name="calendar" size={20} />
-          {c.book}
-        </a>
-        <a
-          href={whatsappUrl(c.callMessage)}
-          target="_blank"
-          rel="noopener"
-          data-event="free_call_click"
-          data-event-location="home_steps"
-          class="btn-whatsapp"
-        >
-          <WhatsAppIcon size={20} class="text-[#128c4a]" />
-          {c.stepsFreeCall}
+          {ca ? 'Reservar la primera sessió' : 'Reservar primera sesión'} · {first}
         </a>
       </div>
     </div>
@@ -566,6 +501,8 @@ const [start, end] = c.h1.split('Barcelona');
     </div>
   </section>
 
+  <Wave from="var(--color-bg)" to="var(--color-surface)" />
+  <div class="bg-surface">
   <section id="maria">
     <div class="story">
       <h2>
@@ -656,7 +593,9 @@ const [start, end] = c.h1.split('Barcelona');
       </details>
     </div>
   </section>
-  <section id="proceso" class="mx-auto w-[min(1120px,87%)] border-t border-line py-14 text-center md:py-20">
+  </div>
+  <Wave from="var(--color-surface)" to="var(--color-bg)" flip />
+  <section id="proceso" class="mx-auto w-[min(1120px,87%)] py-14 text-center md:py-20">
     <h2>
       {ca ? 'Com és el procés' : '¿Cómo es el proceso'} <i>{ca ? 'terapèutic?' : 'terapéutico?'}</i>
     </h2>
@@ -681,22 +620,52 @@ const [start, end] = c.h1.split('Barcelona');
     </ol>
     <p class="mx-auto mt-12 max-w-[60ch] text-balance text-lg text-primary"><strong>{c.processEnd}</strong></p>
   </section>
-  <!-- Reviews -->
-  <section class="bg-surface py-14 md:py-20" id="opiniones">
-    <div class="mx-auto w-[min(820px,calc(100%-2rem))]">
-      <h2 class="text-3xl font-bold text-primary md:text-4xl">
-        {ca ? 'Opinions' : 'Opiniones'}{' '}
-        <i>
-          de {ca ? 'pacients' : 'pacientes'}
-        </i>
-      </h2>
-      <div class="mt-6">
-        <DoctoraliaBadge />
-        <GoogleReviewsLink />
-      </div>
-    </div>
-  </section>
+  <Wave from="var(--color-bg)" to="var(--color-surface)" />
+  <div class="bg-surface">
+    <div class="practice-info">
+      <section id="opiniones">
+        <h2 class="font-bold text-primary">
+          {ca ? 'Opinions' : 'Opiniones'} <i>de {ca ? 'pacients' : 'pacientes'}</i>
+        </h2>
+        <div class="review-links">
+          <DoctoraliaBadge />
+          <GoogleReviewsLink />
+        </div>
+      </section>
 
+      <section id="consultas">
+        <h2 class="font-bold text-primary">{ca ? 'On soc?' : '¿Dónde estoy?'}</h2>
+        <div class="visit-options">
+          {LOCATIONS.map(place => (
+            <div>
+              <Icon name="location" size={24} />
+              <div>
+                <h3>{place.district || place.locality}</h3>
+                <p>{place.street}, <span class="inline-block">{place.postalCode} {place.locality}</span></p>
+                <a href={place.maps} target="_blank" rel="noopener" data-event="map_click" data-event-location="home">
+                  {ca ? 'Com arribar-hi' : 'Cómo llegar'}<span class="sr-only"> · {place.street}</span>
+                  <Icon name="arrow" size={17} />
+                </a>
+              </div>
+            </div>
+          ))}
+          <div>
+            <Icon name="online" size={24} />
+            <div>
+              <h3>{ca ? 'Teràpia en línia' : 'Terapia online'}</h3>
+              <p>{ca ? 'Per videotrucada, des d’un lloc tranquil amb connexió a internet.'
+                : 'Por videollamada, desde un lugar tranquilo con conexión a internet.'}</p>
+              <a href={to('online')}>
+                {ca ? 'Com funciona' : 'Cómo funciona'}
+                <Icon name="arrow" size={17} />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <Wave from="var(--color-surface)" to="var(--color-bg)" flip />
   <!-- FAQ -->
   <section class="py-14 md:py-20" id="faq">
     <div class="mx-auto w-[min(820px,calc(100%-2rem))]">
@@ -706,13 +675,16 @@ const [start, end] = c.h1.split('Barcelona');
       <div class="mt-6">
         <Faq items={[...c.faqs]} schema />
       </div>
+      <a class="mt-6 inline-block font-bold text-primary underline underline-offset-4" href={to('pricing') + '#reservar'}>
+        {ca ? 'Consultar horaris disponibles' : 'Consultar horarios disponibles'}
+      </a>
       <div class="mt-10">
         <SocialLinks location="home" />
       </div>
     </div>
   </section>
 
-  <CtaFinal />
+  <HomeContact />
 </Layout>
 <script>
   // Keep the topic buttons independent of the decorative canvas.

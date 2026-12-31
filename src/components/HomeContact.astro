@@ -1,0 +1,175 @@
+---
+import { SITE, FREE_CALL_BY_LOCALE, WHATSAPP_BY_LOCALE } from '../consts';
+import { localeFromPath } from '../i18n/config';
+import { useTranslations } from '../i18n/ui';
+import Wave from './Wave.astro';
+import WhatsAppIcon from './ui/WhatsAppIcon.astro';
+
+const locale = localeFromPath(Astro.url.pathname);
+const t = useTranslations(locale);
+const copy = {
+  es: {
+    intro: 'Dar el primer paso puede generar dudas. Podemos empezar hablando de lo que te preocupa.',
+    write: 'Escríbeme por WhatsApp',
+    offer: `También podemos conocernos en una videollamada gratuita de ${SITE.freeCallMinutes} minutos.`,
+    request: 'Solicitar videollamada gratuita',
+  },
+  ca: {
+    intro: 'Fer el primer pas pot generar dubtes. Podem començar parlant del que et preocupa.',
+    write: 'Escriu-me per WhatsApp',
+    offer: `També ens podem conèixer en una videotrucada gratuïta de ${SITE.freeCallMinutes} minuts.`,
+    request: 'Demanar videotrucada gratuïta',
+  },
+}[locale];
+---
+
+<Wave from="var(--color-bg)" to="var(--cream)" />
+<section id="contacto" aria-labelledby="conversation-title">
+  <div class="conversation">
+    <div>
+      <h2 id="conversation-title">{t('cta.title')}</h2>
+      <p>{copy.intro}</p>
+      <a
+        class="btn-contact"
+        href={WHATSAPP_BY_LOCALE[locale]}
+        target="_blank"
+        rel="noopener"
+        data-event="whatsapp_click"
+        data-event-location="final_cta"
+      >
+        <WhatsAppIcon size={20} />
+        {copy.write}
+      </a>
+      <p class="offer">{copy.offer}</p>
+      <a
+        class="video"
+        href={FREE_CALL_BY_LOCALE[locale]}
+        target="_blank"
+        rel="noopener"
+        data-event="free_call_click"
+        data-event-location="final_cta"
+      >
+        {copy.request}<span class="sr-only"> {locale === 'ca' ? 'per' : 'por'} WhatsApp</span>
+      </a>
+    </div>
+  </div>
+  <span class="botanical" aria-hidden="true"></span>
+</section>
+<Wave from="var(--cream)" to="var(--color-surface)" flip />
+
+<style>
+  .conversation {
+    text-align: center;
+    padding: 32px 20px;
+    color: #493426;
+  }
+  .conversation div {
+    margin-inline: auto;
+    max-width: 455px;
+  }
+  body #contacto .conversation h2 + p {
+    margin: 14px auto 22px;
+    font:
+      italic 20px/1.35 Georgia,
+      serif;
+    text-wrap: balance;
+    max-width: 40ch;
+  }
+  .conversation .btn-contact {
+    min-height: 54px;
+    padding: 12px 26px;
+  }
+  .conversation .offer {
+    font-size: 16px;
+    line-height: 1.45;
+    margin: 20px auto 0;
+    max-width: 36ch;
+    text-wrap: balance;
+  }
+  .conversation .video {
+    display: inline-block;
+    color: var(--plum);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    padding: 8px 0;
+  }
+  @media (min-width: 851px) {
+    #contacto {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+    }
+    .conversation div {
+      max-width: 560px;
+    }
+    body #contacto .conversation h2 + p {
+      max-width: 470px;
+    }
+    .conversation .offer {
+      max-width: 40ch;
+    }
+    .botanical {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      mask-image: linear-gradient(transparent, black 21%, black 78%, transparent);
+      mix-blend-mode: multiply;
+    }
+    .botanical::before,
+    .botanical::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 35vw;
+      aspect-ratio: 1;
+      background: center / contain no-repeat url('/watercolor/bloom.webp');
+      opacity: 0.32;
+      filter: saturate(0.67);
+      mask-image: linear-gradient(transparent 8%, black 29%, black 77%, transparent 93%);
+    }
+    .botanical::before {
+      left: -15vw;
+      transform: translateY(-46%) rotate(31deg);
+    }
+    .botanical::after {
+      right: -14vw;
+      transform: translateY(-49%) rotate(-32deg);
+    }
+  }
+  @media (max-width: 850px) {
+    .conversation {
+      padding: 30px 20px 20px;
+    }
+    body #contacto .conversation h2 + p {
+      font-size: 18px;
+    }
+    .conversation .btn-contact {
+      width: 100%;
+    }
+  }
+  .conversation .video:hover {
+    text-decoration-thickness: 2px;
+  }
+  @media (max-width: 359px) {
+    .conversation .btn-contact {
+      padding-inline: 10px;
+      font-size: 15px;
+    }
+  }
+  :global(.quick-contact.hide-floating-whatsapp > [data-event='whatsapp_click']) {
+    display: none;
+  }
+</style>
+<script>
+  const button = document.querySelector('.conversation .btn-contact');
+  const bar = document.querySelector('.quick-contact');
+  if (button && bar && 'IntersectionObserver' in window) {
+    // Keep the shortcut available when the header or mobile bar covers the button.
+    const observer = new IntersectionObserver(
+      ([entry]) => bar.classList.toggle('hide-floating-whatsapp', entry.intersectionRatio >= 0.5),
+      { rootMargin: '-80px 0px -80px', threshold: 0.5 }
+    );
+    observer.observe(button);
+  }
+</script>
